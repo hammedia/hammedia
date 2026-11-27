@@ -317,3 +317,15 @@
   .home-client-copy h1 { font-size: 1.875rem; }
   .home-client-media { height: 174px; }
 }
+
+.home-client-benefit {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  min-height: 44px;
+  color: var(--client-green);
+  font-size: .875rem;
+  font-weight: 730;
+  text-underline-offset: .22em;
+}
+.home-client-benefit:hover { color: #183e30; }
