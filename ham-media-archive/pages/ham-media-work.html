@@ -23,11 +23,14 @@
     <link rel="stylesheet" href="../assets/css/styles.css">
     <style>
       .work-film {
-        grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
-        align-items: center;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+        grid-template-areas: "intro video" "notes video";
+        align-items: start;
         gap: 1rem 1.6rem;
       }
+      .work-film-intro { grid-area: intro; }
       .work-film video {
+        grid-area: video;
         display: block;
         width: min(100%, 16.5rem);
         height: auto;
@@ -38,8 +41,20 @@
       }
       .work-film h2 { margin: 0 0 .55rem; }
       .work-film p { color: #332d26; }
+      .work-film-notes { grid-area: notes; }
+      .work-film-notes dl { margin: 0; }
+      .work-film-notes dt { font-weight: 700; }
+      .work-film-notes dd {
+        margin: .2rem 0 .85rem;
+        color: #332d26;
+        line-height: 1.7;
+      }
+      .work-film-notes .work-film-credit { font-size: .875rem; }
       @media (max-width: 42rem) {
-        .work-film { grid-template-columns: minmax(0, 1fr); }
+        .work-film {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: "intro" "video" "notes";
+        }
       }
     </style>
   </head>
@@ -67,14 +82,27 @@
       </section>
 
       <section class="portfolio-bridge work-film" id="sizl-ai-concept" aria-labelledby="sizl-title">
-        <div>
+        <div class="work-film-intro">
           <h2 id="sizl-title">시즐(SIZL) · AI 광고 콘셉트</h2>
-          <p id="sizl-disclosure">햄미디어가 독립적으로 만든 AI 광고 콘셉트 작품입니다. 시즐(SIZL)이 의뢰하거나 승인한 광고가 아니며, 공모전에는 출품하지 않았습니다. 영상·목소리·음악은 AI로 생성했습니다. SIZL 이름·로고·제품의 권리는 해당 기업에 있습니다.</p>
+          <p id="sizl-disclosure">시즐(SIZL)을 콘셉트로 햄미디어가 자체 기획한 44초 세로 AI 광고입니다.</p>
         </div>
         <video controls playsinline preload="metadata" width="1080" height="1920" aria-labelledby="sizl-title" aria-describedby="sizl-disclosure">
           <source src="/assets/videos/sizl-ai-concept.mp4" type="video/mp4">
           브라우저에서 영상을 재생할 수 없습니다.
         </video>
+        <div class="work-film-notes">
+          <dl>
+            <dt>과제</dt>
+            <dd>시즐을 처음 보는 사람도 말 한마디에 AI가 상황을 판단하고 공장 로봇을 움직이는 장면을 이해하게 하는 것.</dd>
+            <dt>아이디어</dt>
+            <dd>2층에서 로봇을 찍던 견학생이 휴대폰을 떨어뜨리고, 그 통로로 지게차가 다가옵니다. 근무자가 「시즐, 정리해 줘」 한마디를 하자 로봇 한 대는 지게차를 세우고, 다른 한 대는 휴대폰을 주워 돌려줍니다. 공장은 아무 일 없었다는 듯 다시 일하고, 놀란 건 견학생뿐입니다.</dd>
+            <dt>만든 방법</dt>
+            <dd>견학 동선과 카메라 자리를 3D(Blender)로 먼저 잡고, 그 콘티로 AI 영상을 만들었습니다. 근무자 대사는 AI 음성으로 다시 녹음했고, 대사·효과음·음악은 따로 나눠 섞었습니다. 처음 보는 분들에게 설명 없이 보여 드린 뒤, 짚어 주신 휴대폰 모양 차이를 컷마다 맞췄습니다.</dd>
+            <dt>사장님이 얻는 것</dt>
+            <dd>현장을 멈추거나 촬영팀을 부르지 않고도, 우리 제품이 현장에서 어떤 역할을 하는지 짧은 이야기로 보여 줄 수 있습니다.</dd>
+          </dl>
+          <p class="work-film-credit">영상·목소리·음악은 AI로 생성했습니다. SIZL 이름·로고·제품의 권리는 시즐에 있습니다.</p>
+        </div>
       </section>
 
       <section class="portfolio-evidence" aria-label="포트폴리오 증거 카드">
