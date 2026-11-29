@@ -21,6 +21,27 @@
 
   <script src="/assets/js/privacy-consent.js" data-measurement-id="G-TEBKMGWPQS"></script>
     <link rel="stylesheet" href="../assets/css/styles.css">
+    <style>
+      .work-film {
+        grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+        align-items: center;
+        gap: 1rem 1.6rem;
+      }
+      .work-film video {
+        display: block;
+        width: min(100%, 16.5rem);
+        height: auto;
+        aspect-ratio: 9 / 16;
+        justify-self: center;
+        border-radius: 14px;
+        background: #1b1a17;
+      }
+      .work-film h2 { margin: 0 0 .55rem; }
+      .work-film p { color: #332d26; }
+      @media (max-width: 42rem) {
+        .work-film { grid-template-columns: minmax(0, 1fr); }
+      }
+    </style>
   </head>
   <body class="world-body portfolio-body">
     <main class="world-page portfolio-page">
@@ -43,6 +64,17 @@
           <a class="room-soft-link" href="https://hammedia.co.kr/portfolio/" target="_blank" rel="noopener noreferrer">공식 포트폴리오 열기</a>
           <a class="room-soft-link" href="/academy/">HAM MEDIA Academy — 강의 안내 보기</a>
         </div>
+      </section>
+
+      <section class="portfolio-bridge work-film" id="sizl-ai-concept" aria-labelledby="sizl-title">
+        <div>
+          <h2 id="sizl-title">시즐(SIZL) · AI 광고 콘셉트</h2>
+          <p id="sizl-disclosure">햄미디어가 독립적으로 만든 AI 광고 콘셉트 작품입니다. 시즐(SIZL)이 의뢰하거나 승인한 광고가 아니며, 공모전에는 출품하지 않았습니다. 영상·목소리·음악은 AI로 생성했습니다. SIZL 이름·로고·제품의 권리는 해당 기업에 있습니다.</p>
+        </div>
+        <video controls playsinline preload="metadata" width="1080" height="1920" aria-labelledby="sizl-title" aria-describedby="sizl-disclosure">
+          <source src="/assets/videos/sizl-ai-concept.mp4" type="video/mp4">
+          브라우저에서 영상을 재생할 수 없습니다.
+        </video>
       </section>
 
       <section class="portfolio-evidence" aria-label="포트폴리오 증거 카드">
