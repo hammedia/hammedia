@@ -5,7 +5,7 @@
 <link rel="preload" href="/ham-media-archive/assets/fonts/Pretendard-Regular-academy.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/ham-media-archive/assets/fonts/Pretendard-Medium-academy.woff2" as="font" type="font/woff2" crossorigin>
 <meta charset="utf-8">
-<script src="/assets/js/privacy-consent.js" data-measurement-id="G-TEBKMGWPQS"></script>
+<script src="/assets/js/privacy-consent.js?v=20261130-quote-steps" data-measurement-id="G-TEBKMGWPQS"></script>
 <script>document.documentElement.classList.add('js');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>작업 문의 | HAM MEDIA</title>
@@ -59,7 +59,7 @@
     <div class="quote-form-intro">
       <h2 id="form-title">지금 알고 있는<br> 내용부터 적어주세요.</h2>
       <p>완성된 기획서가 없어도 괜찮습니다. 필요한 일과 결과를 짧게 적어주세요.</p>
-      <p class="form-note">‘선택’ 표시 외에는 모두 필수 항목입니다.</p>
+      <p class="form-note">‘맡기고 싶은 일’과 ‘연락처’만 필수입니다. 나머지는 아는 만큼만 적어 주세요.</p>
       <a class="quote-text-link" href="/services/#work">어떤 작업을 했는지 보기 →</a>
     </div>
     <form class="quote-form" id="quote-request-form" method="post" novalidate>
@@ -88,13 +88,13 @@
         <p class="field-error" id="q1-error"></p>
       </div>
       <div>
-        <label for="q2"><span class="field-num">2</span>받고 싶은 결과물</label>
-        <textarea id="q2" name="desired_result" maxlength="500" required aria-describedby="q2-error" placeholder="예: 유튜브에 올릴 영상 1편 / 고객이 예약할 수 있는 홈페이지"></textarea>
+        <label for="q2"><span class="field-num">2</span>받고 싶은 결과물 <span class="optional-label">(선택)</span></label>
+        <textarea id="q2" name="desired_result" maxlength="500" aria-describedby="q2-error" placeholder="예: 유튜브에 올릴 영상 1편 / 고객이 예약할 수 있는 홈페이지"></textarea>
         <p class="field-error" id="q2-error"></p>
       </div>
       <div>
-        <label for="q3"><span class="field-num">3</span>결과물을 쓸 사람과 환경</label>
-        <input id="q3" type="text" name="team_size_devices" maxlength="300" required aria-describedby="q3-error" placeholder="예: 직원 2명이 관리, 고객은 주로 휴대폰으로 봅니다">
+        <label for="q3"><span class="field-num">3</span>결과물을 쓸 사람과 환경 <span class="optional-label">(선택)</span></label>
+        <input id="q3" type="text" name="team_size_devices" maxlength="300" aria-describedby="q3-error" placeholder="예: 직원 2명이 관리, 고객은 주로 휴대폰으로 봅니다">
         <p class="field-error" id="q3-error"></p>
       </div>
       <div>
@@ -102,8 +102,8 @@
         <textarea id="q4" name="data_security" maxlength="500" placeholder="예: 고객 연락처는 외부 서버로 나가면 안 됩니다"></textarea>
       </div>
       <div>
-        <label for="q5"><span class="field-num">5</span>희망 일정과 이후 관리 필요 여부</label>
-        <input id="q5" type="text" name="timeline_maintenance" maxlength="300" required aria-describedby="q5-error" placeholder="예: 다음 달 오픈 전까지, 게시 후 관리는 상담 후 결정">
+        <label for="q5"><span class="field-num">5</span>희망 일정과 이후 관리 필요 여부 <span class="optional-label">(선택)</span></label>
+        <input id="q5" type="text" name="timeline_maintenance" maxlength="300" aria-describedby="q5-error" placeholder="예: 다음 달 오픈 전까지, 게시 후 관리는 상담 후 결정">
         <p class="field-error" id="q5-error"></p>
       </div>
       <div>
@@ -150,7 +150,7 @@
     const btnEl = document.getElementById("quote-submit-btn");
     const errorSummary = document.getElementById("quote-error-summary");
     const errorList = document.getElementById("quote-error-list");
-    const requiredFields = Array.from(form.querySelectorAll("[required]"));
+    const validatedFields = Array.from(form.querySelectorAll("[required], #q2, #q3, #q5"));
     const RATE_LIMIT_KEY = "ham_quote_last_submit_at";
     const RATE_LIMIT_MS = 10 * 60 * 1000;
 
@@ -169,9 +169,14 @@
       if (errorEl) errorEl.textContent = "";
     }
 
-    function validateRequiredFields() {
-      const invalidFields = requiredFields.filter((field) => !field.value.trim() || (field.maxLength>0 && field.value.length>field.maxLength));
-      requiredFields.forEach(clearFieldError);
+    function invalidField(field) {
+      return (field.required && !field.value.trim()) ||
+        (field.maxLength > 0 && field.value.length > field.maxLength);
+    }
+
+    function validateFields() {
+      const invalidFields = validatedFields.filter(invalidField);
+      validatedFields.forEach(clearFieldError);
       errorList.replaceChildren();
 
       invalidFields.forEach((field) => {
@@ -196,9 +201,9 @@
       return invalidFields.length === 0;
     }
 
-    requiredFields.forEach((field) => {
+    validatedFields.forEach((field) => {
       field.addEventListener("input", () => {
-        if (!field.value.trim() || (field.maxLength>0 && field.value.length>field.maxLength)) return;
+        if (invalidField(field)) return;
         clearFieldError(field);
         errorList.querySelector(`[data-field="${field.id}"]`)?.remove();
         if (!errorList.children.length) errorSummary.hidden = true;
@@ -209,7 +214,7 @@
       e.preventDefault();
       setMsg(null, "");
 
-      if (!validateRequiredFields()) return;
+      if (!validateFields()) return;
 
       if (form.website.value) {
         setMsg("ok", "감사합니다. 접수됐습니다.");
@@ -267,7 +272,7 @@
         setMsg("ok", "문의가 접수됐습니다. 입력하신 연락처로 내용을 확인하고 서면으로 답하겠습니다.");
         form.dispatchEvent(new Event("quote-submitted"));
         form.reset();
-        requiredFields.forEach(clearFieldError);
+        validatedFields.forEach(clearFieldError);
       } catch (error) {
         setMsg("err", "전송 중 문제가 발생했습니다. 작성한 내용은 그대로 있습니다. 잠시 후 다시 시도해 주세요.");
         console.error("quote_requests insert error:", error);

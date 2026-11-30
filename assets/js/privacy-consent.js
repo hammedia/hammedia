@@ -246,6 +246,20 @@
     }
   });
 
+  let quoteFormStarted = false;
+  document.addEventListener("input", (event) => {
+    const field = event.target;
+    if (quoteFormStarted || field.form?.id !== "quote-request-form" ||
+        !field.matches("textarea, input[type=text]:not([name=website])") || !field.value.trim()) return;
+    quoteFormStarted = true;
+    trackConversion("quote_form_start", { form_id: "quote_request" });
+  }, true);
+
+  document.addEventListener("submit", (event) => {
+    if (event.target.id !== "quote-request-form") return;
+    trackConversion("quote_submit_attempt", { form_id: "quote_request" });
+  }, true);
+
   // quote-submitted is dispatched only after a successful quote_requests POST.
   document.addEventListener("quote-submitted", (event) => {
     if (event.target.id !== "quote-request-form") return;
