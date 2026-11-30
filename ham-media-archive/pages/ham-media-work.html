@@ -29,15 +29,23 @@
         gap: 1rem 1.6rem;
       }
       .work-film-intro { grid-area: intro; }
-      .work-film video {
+      .work-film :is(video, iframe) {
         grid-area: video;
         display: block;
         width: min(100%, 16.5rem);
         height: auto;
         aspect-ratio: 9 / 16;
         justify-self: center;
+        border: 0;
         border-radius: 14px;
         background: #1b1a17;
+      }
+      .work-film-landscape {
+        grid-template-columns: minmax(0, 1fr) minmax(0, min(52%, 30rem));
+      }
+      .work-film-landscape video {
+        width: 100%;
+        aspect-ratio: 16 / 9;
       }
       .work-film h2 { margin: 0 0 .55rem; }
       .work-film p { color: #332d26; }
@@ -113,6 +121,59 @@
             <a class="room-soft-link" href="/quote/?service=video&amp;source=video-work-sizl">영상 견적 문의하기</a>
           </p>
           <p class="work-film-credit">영상·목소리·음악은 AI로 생성했습니다. SIZL 이름·로고·제품의 권리는 시즐에 있습니다.</p>
+        </div>
+      </section>
+
+      <section class="portfolio-bridge work-film" id="haetban-contest" aria-labelledby="haetban-title">
+        <div class="work-film-intro">
+          <h2 id="haetban-title">햇반 · 〈다녀왔습니다〉</h2>
+          <p id="haetban-disclosure">CJ제일제당 햇반 30주년 공모전 〈갓 지은 AI디어〉에 출품한 56초 세로 AI 광고입니다.</p>
+        </div>
+        <iframe src="https://www.youtube-nocookie.com/embed/0uS1jyH84NI?playsinline=1" title="햇반 〈다녀왔습니다〉 영상" width="1080" height="1920" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen aria-describedby="haetban-disclosure"></iframe>
+        <div class="work-film-notes">
+          <dl>
+            <dt>과제</dt>
+            <dd>「햇반이 지을 미래를 보여줘밥」이라는 주제에, 서른 해 동안 햇반이 우리 식탁에서 해 온 일을 한 장면 이야기로 답하는 것.</dd>
+            <dt>아이디어</dt>
+            <dd>매일 밤 지쳐 돌아오는 다온을 태오가 늘 같은 자리에서 「왔어? 고생했다」 하고 맞습니다. 그런데 그 자리에 있던 건 김이 오르는 햇반 하나였습니다. 몇 해 뒤, 다온이 누군가에게 같은 인사를 건넵니다. 끝 글귀는 「서른 해, 그리고 다음 밥상.」입니다.</dd>
+            <dt>만든 방법</dt>
+            <dd>화면 속 햇반은 대표가 편의점에서 직접 사 와 찍은 실물 사진에서 출발했습니다. 장면은 AI 영상으로 만들고, 인물은 햄미디어의 AI 동료 캐릭터로 얼굴을 고정했습니다. 목소리와 음악도 AI로 만들어 열두 번 고쳐 마감했습니다.</dd>
+            <dt>사장님이 얻는 것</dt>
+            <dd>우리 제품이 손님의 하루에서 하는 일을, 촬영 없이 짧은 이야기 한 편으로 보여 줄 수 있습니다.</dd>
+          </dl>
+          <p class="work-film-inquiry">
+            <span>우리 제품도 이렇게 보여 주고 싶다면</span>
+            <a class="room-soft-link" href="/quote/?service=video&amp;source=video-work-haetban">영상 견적 문의하기</a>
+          </p>
+          <p class="work-film-credit">영상·목소리·음악은 AI로 생성했습니다. 햇반 이름·로고·제품의 권리는 CJ제일제당에 있습니다.</p>
+        </div>
+      </section>
+
+      <section class="portfolio-bridge work-film work-film-landscape" id="seoulnight-contest" aria-labelledby="seoulnight-title">
+        <div class="work-film-intro">
+          <h2 id="seoulnight-title">서울의 밤 · 〈한 장 다음의 서울〉</h2>
+          <p id="seoulnight-disclosure">제12회 서울 29초영화제(주제 「서울의 밤은 계속된다!」)에 출품한 AI 단편 〈한 장 다음의 서울〉입니다.</p>
+        </div>
+        <video controls playsinline preload="metadata" width="1920" height="1080" aria-labelledby="seoulnight-title" aria-describedby="seoulnight-disclosure">
+          <source src="/assets/videos/seoulnight-v13j.mp4" type="video/mp4">
+          브라우저에서 영상을 재생할 수 없습니다.
+        </video>
+        <div class="work-film-notes">
+          <dl>
+            <dt>과제</dt>
+            <dd>서울에 처음 온 사람이 29초 만에 서울의 밤을 직접 걸어 보고 싶어지게 하는 것.</dd>
+            <dt>아이디어</dt>
+            <dd>낯선 서울의 밤, 메뉴·선물·갈 곳 같은 작은 고민을 폰에 묻자 그 답이 곧바로 실제 장면이 됩니다. 국수 한 입, 명동의 목도리, 남산, 청계천. 작은 걱정이 좋은 밤으로 이어집니다.</dd>
+            <dt>만든 방법</dt>
+            <dd>장면은 AI 영상으로 만들고, 인물은 햄미디어의 AI 동료 캐릭터로 얼굴을 고정했습니다. 대사는 등록한 AI 목소리로, 음악은 이 작품을 위해 AI로 새로 만든 곡으로 입혔습니다.</dd>
+            <dt>사장님이 얻는 것</dt>
+            <dd>우리 동네와 가게를 처음 오는 손님의 눈으로, 짧은 이야기 한 편에 담아 볼 수 있습니다.</dd>
+          </dl>
+          <p class="work-film-inquiry">
+            <span>우리 가게도 이렇게 보여 주고 싶다면</span>
+            <a class="room-soft-link" href="/quote/?service=video&amp;source=video-work-seoulnight">영상 견적 문의하기</a>
+          </p>
+          <p class="work-film-credit">영상·목소리·음악은 AI로 생성했습니다.</p>
         </div>
       </section>
 
