@@ -35,6 +35,29 @@
   word-break: keep-all;
 }
 
+.home-client-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .875rem;
+  margin-top: 6px;
+}
+
+.home-client-services a {
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  min-height: 44px;
+  color: var(--client-green);
+  font-size: .875rem;
+  font-weight: 730;
+  text-underline-offset: 4px;
+}
+
+.home-client-services a:focus-visible {
+  outline: 3px solid #256291;
+  outline-offset: 3px;
+}
+
 .home-client-case {
   display: flex;
   align-items: baseline;
