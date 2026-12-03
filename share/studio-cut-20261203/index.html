@@ -10,9 +10,9 @@
   <meta property="og:description" content="한 장 다음의 서울, 제철담은 마포바다, 그리고 당신이 맡길 다음 작품.">
   <title>HAM MEDIA — 작품 상영실과 제작 문의</title>
   <link rel="icon" type="image/png" href="/assets/tools/logo_10.png">
-  <link rel="stylesheet" href="./studio.css?v=credits-1">
+  <link rel="stylesheet" href="./studio.css?v=screening-detail-2">
   <link rel="stylesheet" href="./worlds.css">
-  <script src="./studio.js?v=credits-1" defer></script>
+  <script src="./studio.js?v=screening-detail-2" defer></script>
   <script src="./worlds.js" defer></script>
   <noscript><style>
     .strip-shell .strip,.proof-switch,.nav-toggle,.worlds-door,.worlds-cue,.worlds-caption{display:none!important}
@@ -24,7 +24,10 @@
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="mast">
   <div class="mast-inner wrap">
-    <div class="mast-name"><a class="brand" href="#main" aria-label="햄미디어 상영실 처음으로"><img class="studio-seal" src="/assets/tools/logo_10.png" width="44" height="44" alt="">HAM<span class="brand-light">MEDIA</span></a><p>영상·웹 제작 스튜디오</p></div>
+    <a class="brand" href="#main" aria-label="햄미디어 상영실 처음으로">
+      <span class="seal-mount"><img class="studio-seal" src="/assets/tools/logo_10.png" width="48" height="48" alt=""></span>
+      <span class="mast-name"><span>HAM<span class="brand-light">MEDIA</span></span><span class="mast-caption">영상·웹 제작 스튜디오</span></span>
+    </a>
     <nav class="mast-nav" id="main-nav" aria-label="주 메뉴"><a href="#screen">상영실</a><a href="#works">제작 사례</a><a href="#studio">스튜디오</a><a href="#worlds">델라카사</a></nav>
     <a class="mast-inquiry" href="./inquiry/?work=studio">제작 문의 <span aria-hidden="true">↗</span></a>
     <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button>
@@ -40,37 +43,37 @@
       <div class="screen-inner wrap">
         <div class="film-copy">
           <p class="onair"><span class="signal"></span>지금 상영 중 <i></i><span>AI 단편 · 서울 29초영화제 출품작</span></p>
-          <h1 id="film-title" aria-label="한 장 다음의 서울">한 장 다음의<br> 서울<span class="film-dot" aria-hidden="true">.</span></h1>
+          <h1 id="film-title">한 장 다음의<br> 서울</h1>
           <p class="film-en" lang="en">Seoul, one photo later</p>
           <p class="film-line">낯선 밤, 휴대폰에 물은 한마디가<br class="small-break"> 서울의 다음 장면이 됩니다.</p>
           <div class="film-actions">
-            <a class="watch" href="https://hammedia.co.kr/assets/videos/seoulnight-v13j.mp4" data-film="seoul"><span class="play-icon"></span>영화 보기 <span class="runtime">00:36</span></a>
+            <a class="watch" href="https://hammedia.co.kr/assets/videos/seoulnight-v13j.mp4" data-film="seoul"><span class="play-icon"></span>본편 보기 <span class="runtime">00:36</span></a>
             <a class="scene-inquiry" href="./inquiry/?work=seoul">이런 영상 문의 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="location" aria-hidden="true"><span class="crosshair"></span><span id="screen-location">남산 · 서울</span></div>
-        <button type="button" id="motion-toggle" class="motion-toggle" aria-label="장면 움직임 재생" hidden><span class="motion-glyph" aria-hidden="true">▶</span></button>
       </div>
     </div>
     <div class="strip-shell">
+      <div class="strip wrap">
+        <div class="strip-label"><span class="mono">CUT SELECT</span><b>장면 고르기</b></div>
+        <div class="takes" role="group" aria-label="영화 속 세 장면">
+          <button class="take" data-shot="0" type="button" aria-pressed="false"><img src="./media/thumb-01.webp" alt="" width="88" height="52"><span><small>00:11</small><b>명동</b></span></button>
+          <button class="take" data-shot="1" type="button" aria-pressed="true"><img src="./media/thumb-02.webp" alt="" width="88" height="52"><span><small>00:18</small><b>남산</b></span></button>
+          <button class="take" data-shot="2" type="button" aria-pressed="false"><img src="./media/thumb-03.webp?v=26s" alt="" width="88" height="52"><span><small>00:26</small><b>청계천</b></span></button>
+        </div>
+        <div class="shuttle" id="shuttle" hidden>
+          <button type="button" id="motion-toggle" class="motion-toggle" aria-controls="screen-motion"><span class="motion-glyph" aria-hidden="true">▶</span><span class="motion-label">무음 미리보기</span></button>
+          <output id="film-clock" for="film-scrub" aria-live="off">00:18 / 00:36</output>
+          <input id="film-scrub" type="range" aria-label="필름 넘겨보기" min="0" max="36.45" step=".1" value="18.5" aria-valuetext="18.5초">
+        </div>
+      </div>
       <div class="screen-credits wrap">
         <dl class="work-credits" id="credits-seoul" aria-label="한 장 다음의 서울 제작진과 출연">
           <div><dt>감독</dt><dd>함동민</dd></div>
           <div><dt>편집 · AI 동료</dt><dd>강이연 · 권태오</dd></div>
           <div><dt>출연 · AI 캐릭터</dt><dd>권태오 · 김다온 · 손건우 · 강이연</dd></div>
         </dl>
-      </div>
-      <div class="strip wrap">
-        <div class="strip-label"><span class="mono">CUT SELECT</span><b>장면 고르기</b></div>
-        <div class="takes" role="group" aria-label="영화 속 세 장면">
-          <button class="take" data-shot="0" type="button" aria-pressed="false"><img src="./media/thumb-01.webp" alt="" width="88" height="52"><span><small>00:11</small><b>명동</b></span></button>
-          <button class="take" data-shot="1" type="button" aria-pressed="true"><img src="./media/thumb-02.webp" alt="" width="88" height="52"><span><small>00:18</small><b>남산</b></span></button>
-          <button class="take" data-shot="2" type="button" aria-pressed="false"><img src="./media/thumb-03.webp" alt="" width="88" height="52"><span><small>00:23</small><b>청계천</b></span></button>
-        </div>
-        <div class="shuttle" id="shuttle" hidden>
-          <label for="film-scrub">필름 넘겨보기</label><output id="film-clock" for="film-scrub">00:18 / 00:36</output>
-          <input id="film-scrub" type="range" min="0" max="36.45" step=".1" value="18.5" aria-valuetext="18.5초">
-        </div>
       </div>
     </div>
   </section>
@@ -227,7 +230,13 @@
 </main>
 <footer class="footer">
   <div class="footer-inner wrap">
-    <div class="footer-identity"><a class="brand" href="#main" aria-label="햄미디어 상영실 처음으로"><img class="studio-seal" src="/assets/tools/logo_10.png" width="44" height="44" alt="">HAM<span class="brand-light">MEDIA</span></a><a href="mailto:hammedia002@gmail.com">hammedia002@gmail.com</a></div>
+    <div class="footer-identity">
+      <a class="brand" href="#main" aria-label="햄미디어 상영실 처음으로">
+        <span class="seal-mount"><img class="studio-seal" src="/assets/tools/logo_10.png" width="72" height="72" alt=""></span>
+        <span>HAM<span class="brand-light">MEDIA</span></span>
+      </a>
+      <a href="mailto:hammedia002@gmail.com">hammedia002@gmail.com</a>
+    </div>
     <nav aria-label="더 둘러보기"><a href="https://hammedia.co.kr/services/">서비스와 가격</a><a href="https://hammedia.co.kr/portfolio/">포트폴리오</a><a href="https://hammedia.co.kr/book/ai-partner/">책 · AI도 파트너입니다</a><a href="https://hammedia.co.kr/academy/">아카데미</a><a href="https://hammedia.co.kr/tools/">무료 도구</a><a href="https://hammedia.co.kr/privacy/">개인정보 안내</a></nav>
     <div class="langs"><a hreflang="en" lang="en" href="https://hammedia.co.kr/index_en.html">English ↗</a><a hreflang="ja" lang="ja" href="https://hammedia.co.kr/index_jp.html">日本語 ↗</a></div>
   </div>

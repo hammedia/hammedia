@@ -2,9 +2,9 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const shots = [
-    {time:11.5, place:'명동', alt:'명동 옷가게 앞, 두 사람이 빨간 목도리를 같이 두른다.', caption:'명동에서 고른 빨간 목도리. 두 사람이 한 장면에 들어옵니다.'},
-    {time:18.5, place:'남산', alt:'남산 전망대에 선 여행자 뒤로 서울의 저녁 불빛이 켜진다.', caption:'낯선 밤, 휴대폰에 물은 한마디가 서울의 다음 장면이 됩니다.'},
-    {time:23.5, place:'청계천', alt:'청계천 다리 위에 선 남자 뒤로 물가의 불빛이 길게 이어진다.', caption:'시끄러운 밤에 조용한 길을 물으면, 청계천 물가로 이어집니다.'}
+    {time:11.5, start:10, end:14.75, image:'seoul-01.webp', place:'명동', alt:'명동 옷가게 앞, 두 사람이 빨간 목도리를 같이 두른다.', caption:'명동에서 고른 빨간 목도리. 두 사람이 한 장면에 들어옵니다.'},
+    {time:18.5, start:17, end:21.75, image:'seoul-02.webp', place:'남산', alt:'남산 전망대에 선 여행자 뒤로 서울의 저녁 불빛이 켜진다.', caption:'낯선 밤, 휴대폰에 물은 한마디가 서울의 다음 장면이 됩니다.'},
+    {time:26, start:24, end:27.75, image:'seoul-03.webp?v=26s', place:'청계천', alt:'청계천 다리 난간에 손을 얹은 남자 뒤로 물길을 따라 불빛이 이어진다.', caption:'시끄러운 밤에 조용한 길을 물으면, 청계천 물가로 이어집니다.'}
   ];
   const archive = 'https://hammedia.co.kr/';
   const films = {
@@ -44,19 +44,28 @@
   const range = $('film-scrub');
   const clock = $('film-clock');
   const motionButton = $('motion-toggle');
+  const motionLabel = motionButton.querySelector('.motion-label');
+  const motionGlyph = motionButton.querySelector('.motion-glyph');
   const shotButtons = [...document.querySelectorAll('.take')];
+  const filmCaption = document.querySelector('.film-line');
+  const synopsis = filmCaption.textContent;
+  const locationLabel = $('screen-location');
+  let stillIndex = 1;
+  let shownPlace = shots[stillIndex].place;
   let wanted = 18.5;
   let seekVersion = 0;
   let isFilmView = false;
   let isScrubbing = false;
   let playRequested = false;
-  function cueLocation(time) {
-    if(time < 2 || time >= 34) return '상영실';
-    if(time < 8) return '야시장 · 서울';
-    if(time < 15) return '명동 · 서울';
-    if(time < 22) return '남산 · 서울';
-    if(time < 28) return '청계천 · 서울';
-    return '서울의 밤';
+  function showSceneAt(time) {
+    const shot = shots.find(s => time >= s.start && time < s.end);
+    const place = shot?.place ?? (time >= 4 && time < 7.75 ? '야시장' : '');
+    if (place === shownPlace) return;
+    shownPlace = place;
+    locationLabel.textContent = place ? place + ' · 서울' : '';
+    locationLabel.parentElement.hidden = !place;
+    filmCaption.textContent = shot?.caption ?? synopsis;
+    shotButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(shots[i] === shot)));
   }
   function drawClock(time) {
     const n = Math.max(0,Math.min(36.45,time));
@@ -64,12 +73,11 @@
     range.setAttribute('aria-valuetext', Math.round(n*10)/10+'초');
     range.style.setProperty('--progress', String(n/36.45*100)+'%');
     clock.value = '00:'+String(Math.floor(n)).padStart(2,'0')+' / 00:36';
-    $('screen-location').textContent=cueLocation(n);
+    showSceneAt(n);
   }
   function drawPlayButton(playing) {
-    motionButton.setAttribute('aria-label',playing?'무음 장면 멈추기':'무음 장면 재생');
-    motionButton.setAttribute('title',playing?'무음 장면 멈추기':'무음 장면 재생');
-    motionButton.querySelector('span').textContent=playing?'Ⅱ':'▶';
+    motionLabel.textContent=playing?'미리보기 멈추기':'무음 미리보기';
+    motionGlyph.textContent=playing?'Ⅱ':'▶';
   }
   function stopPreview() {
     playRequested=false; movie.pause(); drawPlayButton(false);
@@ -93,16 +101,15 @@
     if(movie.readyState>=1) apply(); else movie.addEventListener('loadedmetadata',apply,{once:true});
   }
   function selectShot(index) {
-    const shot=shots[index];const file='./media/seoul-0'+(index+1)+'.webp';
+    stillIndex=index;
+    const shot=shots[index];const file='./media/'+shot.image;
     stopPreview();seekVersion++;isFilmView=false;wanted=shot.time;
     movie.classList.remove('is-playing');phone.srcset=index===1?'./media/seoul-hero-mobile.webp':file;
     still.src=file;still.alt=shot.alt;
-    document.querySelector('.film-line').textContent=shot.caption;
-    shotButtons.forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)));
     drawClock(shot.time);
   }
   shotButtons.forEach((button,i)=>button.addEventListener('click',()=>selectShot(i)));
-  motionButton.hidden=false;$('shuttle').hidden=false;
+  $('shuttle').hidden=false;
   motionButton.addEventListener('click',()=>{
     if(!movie.paused || playRequested){stopPreview();return;}
     const time = wanted>=36.35?0:wanted;
@@ -111,7 +118,6 @@
   range.addEventListener('input',()=>{
     stopPreview();isScrubbing=true;
     const time=Number(range.value);drawClock(time);
-    shotButtons.forEach(item=>item.setAttribute('aria-pressed','false'));
     seekTo(time,false);
   });
   range.addEventListener('change',()=>{isScrubbing=false;});
@@ -121,13 +127,12 @@
   movie.addEventListener('timeupdate',()=>{
     if(isFilmView&&!movie.paused&&!isScrubbing) {
       wanted=movie.currentTime;drawClock(wanted);
-      shotButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(Math.abs(wanted-shots[i].time)<.6)));
     }
   });
   movie.removeAttribute('loop');
   movie.addEventListener('ended',()=>{wanted=36.45;drawClock(wanted);stopPreview();});
   movie.addEventListener('error',()=>{
-    stopPreview(); movie.classList.remove('is-playing'); $('shuttle').hidden=true; motionButton.hidden=true;
+    selectShot(stillIndex);$('shuttle').hidden=true;
   });
   if('IntersectionObserver' in window) new IntersectionObserver(entries=>{
     if(!entries[0].isIntersecting)stopPreview();
