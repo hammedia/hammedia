@@ -1,3 +1,108 @@
+.home-screening-entry {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(280px, 29vw, 430px);
+  overflow: hidden;
+  background: #181915;
+  color: #fffaf0;
+  text-decoration: none;
+}
+
+.home-screening-frame {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 28%;
+}
+
+.home-screening-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 25%;
+}
+
+.home-screening-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #181915 0%, rgba(24,25,21,.87) 12%, transparent 55%);
+}
+
+.home-screening-copy {
+  width: min(calc(100% - 48px), 1040px);
+  margin-inline: auto;
+  padding-block: 36px;
+  color: #fffaf0;
+}
+
+.home-screening-kicker {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: .8125rem;
+  font-weight: 650;
+}
+
+.home-screening-kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff875e;
+}
+
+#home-screening-title {
+  display: block;
+  width: fit-content;
+  max-width: 55%;
+  margin-block: 10px 8px;
+  font-size: clamp(36px, 4.5vw, 72px);
+  font-weight: 770;
+  line-height: 1.06;
+  letter-spacing: -.06em;
+  word-break: keep-all;
+}
+
+#home-screening-description {
+  display: block;
+  max-width: 48%;
+  color: #eee7d9;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+#home-screening-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 44px;
+  margin-top: 19px;
+  padding: 8px 18px;
+  border-radius: 24px;
+  background: #fff5de;
+  color: #22231e;
+  font-size: .9375rem;
+  font-weight: 740;
+}
+
+.home-screening-entry:hover #home-screening-action,
+.home-screening-entry:focus-visible #home-screening-action { background: #ffd49c; }
+.home-screening-entry:focus-visible { outline: 3px solid #ff9c65; outline-offset: -4px; }
+
+@media (max-width: 680px) {
+  .home-screening-entry { min-height: 0; }
+  .home-screening-frame { position: relative; inset: auto; height: clamp(145px, 44vw, 260px); }
+  .home-screening-frame img { object-position: 65% 22%; }
+  .home-screening-frame::after { background: linear-gradient(0deg, #181915, transparent 25%); }
+  .home-screening-copy { width: calc(100% - 40px); padding-block: 2px 20px; }
+  #home-screening-title { max-width: none; margin-block: 6px; font-size: clamp(31px, 8vw, 44px); }
+  #home-screening-description { max-width: none; font-size: .8125rem; }
+  #home-screening-action { margin-top: 12px; }
+}
+
 .home-client-hero {
   --client-ink: #232822;
   --client-quiet: #4e5b51;
