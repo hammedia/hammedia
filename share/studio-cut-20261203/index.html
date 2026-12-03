@@ -9,18 +9,22 @@
   <meta property="og:title" content="HAM MEDIA — 작품 상영실">
   <meta property="og:description" content="한 장 다음의 서울, 제철담은 마포바다, 그리고 당신이 맡길 다음 작품.">
   <title>HAM MEDIA — 작품 상영실과 제작 문의</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23ed522f'/%3E%3Cpath d='M9 9h5v8h11V9h5v22h-5v-9H14v9H9z' fill='%23171714'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./studio.css?v=oyster-1">
+  <link rel="icon" type="image/png" href="/assets/tools/logo_10.png">
+  <link rel="stylesheet" href="./studio.css?v=credits-1">
   <link rel="stylesheet" href="./worlds.css">
-  <script src="./studio.js?v=oyster-1" defer></script>
+  <script src="./studio.js?v=credits-1" defer></script>
   <script src="./worlds.js" defer></script>
-  <noscript><style>.takes,.strip-shell,.proof-switch,.nav-toggle,.worlds-door,.worlds-cue,.worlds-caption{display:none!important}@media(max-width:680px){.mast-inner{flex-wrap:wrap;padding-block:8px}.mast-nav{display:flex;position:static;order:1;margin:0;width:100%;gap:16px}.mast-nav a{font-size:12px}}</style></noscript>
+  <noscript><style>
+    .strip-shell .strip,.proof-switch,.nav-toggle,.worlds-door,.worlds-cue,.worlds-caption{display:none!important}
+    #case-mapobada [data-proof-copy][hidden]{display:block!important;margin-top:24px}
+    @media(max-width:680px){.mast-inner{flex-wrap:wrap;padding-block:8px}.mast-nav{display:flex;position:static;order:1;margin:0;width:100%;gap:16px}.mast-nav a{font-size:12px}}
+  </style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="mast">
   <div class="mast-inner wrap">
-    <div class="mast-name"><a class="brand" href="#main" aria-label="햄미디어 처음으로"><span class="splice" aria-hidden="true"><i></i><i></i><i></i></span>HAM<span class="brand-light">MEDIA</span></a><p>영상·웹 제작 스튜디오</p></div>
+    <div class="mast-name"><a class="brand" href="#main" aria-label="햄미디어 상영실 처음으로"><img class="studio-seal" src="/assets/tools/logo_10.png" width="44" height="44" alt="">HAM<span class="brand-light">MEDIA</span></a><p>영상·웹 제작 스튜디오</p></div>
     <nav class="mast-nav" id="main-nav" aria-label="주 메뉴"><a href="#screen">상영실</a><a href="#works">제작 사례</a><a href="#studio">스튜디오</a><a href="#worlds">델라카사</a></nav>
     <a class="mast-inquiry" href="./inquiry/?work=studio">제작 문의 <span aria-hidden="true">↗</span></a>
     <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button>
@@ -49,6 +53,13 @@
       </div>
     </div>
     <div class="strip-shell">
+      <div class="screen-credits wrap">
+        <dl class="work-credits" id="credits-seoul" aria-label="한 장 다음의 서울 제작진과 출연">
+          <div><dt>감독</dt><dd>함동민</dd></div>
+          <div><dt>편집 · AI 동료</dt><dd>강이연 · 권태오</dd></div>
+          <div><dt>출연 · AI 캐릭터</dt><dd>권태오 · 김다온 · 손건우 · 강이연</dd></div>
+        </dl>
+      </div>
       <div class="strip wrap">
         <div class="strip-label"><span class="mono">CUT SELECT</span><b>장면 고르기</b></div>
         <div class="takes" role="group" aria-label="영화 속 세 장면">
@@ -87,17 +98,27 @@
         <div data-proof-copy="interview">
           <p class="case-pitch">“까먹는 게 힘들었던 거예요.”</p>
           <p class="case-story">손님이 굴을 까느라 애쓰는 걸 보고, 김재민 대표는 껍데기 한쪽을 먼저 까서 내기 시작했습니다. 햄미디어가 가게에서 그 이야기를 듣고 영상에 담았습니다.</p>
+          <dl class="work-credits" id="credits-oyster" aria-label="굴 인터뷰 제작진">
+            <div><dt>인터뷰</dt><dd>김재민 대표</dd></div>
+            <div><dt>AI 동료</dt><dd><span>영상 편집 <b>강이연</b></span><span>소개 카드 <b>서유라</b></span></dd></div>
+          </dl>
           <p class="case-terms">현장 촬영과 인터뷰는 촬영할 내용에 맞춰 견적을 드립니다.</p>
           <div class="case-links"><a class="dark-link" href="https://pf.kakao.com/_xhiFiX/chat">카카오로 촬영 문의 <span aria-hidden="true">↗</span></a><a class="text-link" href="./inquiry/?work=mapobada-interview">글로 촬영 문의 <span aria-hidden="true">↗</span></a></div>
         </div>
         <div data-proof-copy="film" hidden>
           <p class="case-pitch">가게에서 보내온 사진이<br>겨울 메뉴 영상 한 편으로.</p>
           <p class="case-story">마포바다에서 받은 음식 사진을 엮어 제철 메뉴를 소개했습니다. 사장님이 사진과 문구를 보내 주시면 가게에서 쓸 짧은 세로 영상으로 편집해 드립니다.</p>
+          <dl class="work-credits" id="credits-mapobada" aria-label="겨울 한 상 제작진">
+            <div><dt>AI 동료</dt><dd>사진 릴스 편집 <b>강이연</b></dd></div>
+          </dl>
           <div class="case-links"><a class="dark-link" href="./inquiry/?work=mapobada-photo">사진 릴스 문의 <span aria-hidden="true">↗</span></a><a class="text-link" href="https://hammedia.co.kr/reels/#offer-title">가격과 제작 범위 <span aria-hidden="true">↗</span></a></div>
         </div>
         <div data-proof-copy="web" hidden>
           <p class="case-pitch">메뉴가 바뀌는 날,<br>홈페이지도 함께 바뀝니다.</p>
           <p class="case-story">손님은 제철 메뉴와 가격을 보고 그 자리에서 전화하거나 가게까지 오는 길을 찾을 수 있습니다.</p>
+          <dl class="work-credits" id="credits-mapobada-web" aria-label="마포바다 홈페이지 제작진">
+            <div><dt>AI 동료</dt><dd><span>초기 홈페이지 제작 <b>강태준</b></span><span>메뉴 화면 업데이트 <b>나지율</b></span></dd></div>
+          </dl>
           <div class="case-links"><a class="dark-link" href="./inquiry/?work=mapobada">우리 가게 홈페이지 문의 <span aria-hidden="true">↗</span></a><a class="text-link" href="https://mapobada.com/">실제 홈페이지 <span aria-hidden="true">↗</span></a></div>
         </div>
         <noscript><p class="case-links"><a class="text-link" href="https://hammedia.co.kr/reels/mapobada-winter.mp4">사진 릴스 보기 ↗</a><a class="text-link" href="https://mapobada.com/">가게 홈페이지 ↗</a></p></noscript>
@@ -108,12 +129,19 @@
         <a class="item-art sizl-art" data-film="sizl" href="https://hammedia.co.kr/assets/videos/sizl-ai-concept.mp4" aria-label="시즐 AI 광고 콘셉트 영상 재생"><img src="./media/sizl.webp" alt="공장 견학생의 휴대폰 화면 아래로 로봇과 작업장이 보인다." width="800" height="480" loading="lazy"><span class="length"><span class="play-mini"></span> 00:44</span></a>
         <p class="case-type">자체 기획 <span>/</span> AI 광고 콘셉트</p><h3>시즐, 정리해 줘.</h3>
         <p>휴대폰이 공장 바닥에 떨어집니다. 지게차가 다가오는 순간, 한마디에 두 로봇이 움직입니다.</p>
+        <dl class="work-credits" id="credits-sizl" aria-label="시즐 광고 콘셉트 제작진">
+          <div><dt>AI 동료</dt><dd><span>기획·편집 <b>권태오</b></span><span>대사·음향 점검 <b>서도윤</b></span></dd></div>
+        </dl>
         <a class="work-ask" href="./inquiry/?work=sizl">우리 제품을 이야기로 만들기 <span aria-hidden="true">↗</span></a>
       </article>
       <article class="work-item" id="case-music">
         <a class="item-art" data-film="music" href="https://www.youtube.com/watch?v=NjKU_TtXC8I" aria-label="이경주 공식 뮤직비디오 재생"><img src="./media/music.webp" alt="이경주 공식 뮤직비디오 인생에 재미가 붙었다의 실제 이미지" width="800" height="480" loading="lazy"><span class="length"><span class="play-mini"></span> 공식 MV</span></a>
         <p class="case-type">고객 작업 <span>/</span> 뮤직비디오 · 숏폼 편집</p><h3>인생에 재미가 붙었다</h3>
         <p>이경주의 실제 촬영과 AI 장면을 한 곡에 엮었습니다. 본편에서 숏폼 다섯 편까지 이어 만들었습니다.</p>
+        <dl class="work-credits" id="credits-music" aria-label="인생에 재미가 붙었다 제작진">
+          <div><dt>출연</dt><dd>이경주</dd></div>
+          <div><dt>AI 동료</dt><dd>영상 제작 <b>강이연</b></dd></div>
+        </dl>
         <a class="work-ask" href="./inquiry/?work=music">내가 가진 영상으로 문의하기 <span aria-hidden="true">↗</span></a>
       </article>
     </div>
@@ -171,6 +199,9 @@
         </div>
       </div>
       <p class="worlds-caption" data-worlds-caption aria-live="polite">문을 열면 안쪽 풍경과 다음 길이 보여요.</p>
+      <dl class="work-credits" id="credits-madang" aria-label="마당 1화 제작진">
+        <div><dt>마당 1화 · AI 동료</dt><dd><span>원문 <b>여보미</b></span><span>구성·제작 <b>민세아</b></span><span>영상 검수 <b>강이연</b></span></dd></div>
+      </dl>
     </div>
   </div>
   <noscript>
@@ -196,7 +227,7 @@
 </main>
 <footer class="footer">
   <div class="footer-inner wrap">
-    <div class="footer-identity"><a class="brand" href="#main"><span class="splice" aria-hidden="true"><i></i><i></i><i></i></span>HAM<span class="brand-light">MEDIA</span></a><a href="mailto:hammedia002@gmail.com">hammedia002@gmail.com</a></div>
+    <div class="footer-identity"><a class="brand" href="#main" aria-label="햄미디어 상영실 처음으로"><img class="studio-seal" src="/assets/tools/logo_10.png" width="44" height="44" alt="">HAM<span class="brand-light">MEDIA</span></a><a href="mailto:hammedia002@gmail.com">hammedia002@gmail.com</a></div>
     <nav aria-label="더 둘러보기"><a href="https://hammedia.co.kr/services/">서비스와 가격</a><a href="https://hammedia.co.kr/portfolio/">포트폴리오</a><a href="https://hammedia.co.kr/book/ai-partner/">책 · AI도 파트너입니다</a><a href="https://hammedia.co.kr/academy/">아카데미</a><a href="https://hammedia.co.kr/tools/">무료 도구</a><a href="https://hammedia.co.kr/privacy/">개인정보 안내</a></nav>
     <div class="langs"><a hreflang="en" lang="en" href="https://hammedia.co.kr/index_en.html">English ↗</a><a hreflang="ja" lang="ja" href="https://hammedia.co.kr/index_jp.html">日本語 ↗</a></div>
   </div>
@@ -204,7 +235,13 @@
 <dialog class="projection" id="projection" aria-labelledby="projection-title">
   <div class="projection-top"><span>HAM MEDIA <i>/</i> 상영실</span><button type="button" id="dismiss-film" aria-label="영상 닫기">닫기 <b aria-hidden="true">×</b></button></div>
   <div class="projector" id="projector"></div>
-  <div class="projection-info"><div><h2 id="projection-title"></h2><p id="projection-note"></p><a id="original" class="original" href="#">원본 열기 ↗</a></div><a class="watch" id="projection-ask" href="./inquiry/?work=studio">이런 작업 문의 ↗</a></div>
+  <div class="projection-info">
+    <div><h2 id="projection-title"></h2><p id="projection-note"></p>
+      <dl class="work-credits" id="projection-credits" aria-label="작품 크레디트"></dl>
+      <a id="original" class="original" href="#">원본 열기 ↗</a>
+    </div>
+    <a class="watch" id="projection-ask" href="./inquiry/?work=studio">이런 작업 문의 ↗</a>
+  </div>
 </dialog>
 </body>
 </html>

@@ -191,6 +191,8 @@
     const key=trigger.dataset.film;const film=films[key];if(!film)return;
     event.preventDefault();opener=trigger;stopPreview();
     $('projection-title').textContent=film.title;$('projection-note').textContent=film.description;
+    const credits = $('credits-' + key);
+    $('projection-credits').replaceChildren(...Array.from(credits?.children ?? [], row => row.cloneNode(true)));
     $('original').href=film.url;
     const next=$('projection-ask');
     next.href=film.nextHref || (key==='madang'?archive+'ham-media-archive/pages/colleagues.html#work-MADANG-EP01-V008-20261031':'./inquiry/?work='+key);
