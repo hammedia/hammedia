@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>작품에서 이어서 문의하기 | HAM MEDIA</title>
+  <meta name="description" content="작품에서 마음에 든 부분과 맡기고 싶은 일을 적어 주세요. 범위, 기간, 비용은 서면 견적으로 안내합니다.">
+  <link rel="icon" type="image/png" href="/assets/tools/logo_10.png">
+  <link rel="preload" href="/ham-media-archive/assets/fonts/Pretendard-Regular-academy.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/ham-media-archive/assets/fonts/Pretendard-Medium-academy.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./inquiry.css">
+  <script src="/assets/js/privacy-consent.js?v=20261203-studio-inquiry" data-measurement-id="G-TEBKMGWPQS"></script>
+  <script src="./inquiry.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <a class="wordmark" href="../#studio" data-return-to-work data-confirm-leave>HAM MEDIA</a>
+    <a class="back-link" href="../#studio" data-return-to-work data-confirm-leave>작품으로 돌아가기 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="quick-inquiry" aria-label="작품에서 이어서 문의">
+      <div class="selected-work" aria-live="polite">
+        <p class="eyebrow">보고 온 작품</p>
+        <h1 id="work-title">HAM MEDIA 작업실</h1>
+        <p id="work-description">작품에서 마음에 든 부분이나 필요한 결과를 떠오르는 대로 적어 주세요.</p>
+      </div>
+
+      <form class="inquiry-form quote-form" id="quote-request-form" aria-labelledby="form-title" novalidate>
+        <h2 id="form-title" class="form-heading">필요한 일과 회신 연락처만 남겨 주세요.</h2>
+        <div class="error-summary" id="error-summary" role="alert" tabindex="-1" hidden>
+          <strong>보내기 전에 확인해 주세요.</strong>
+          <p id="error-summary-copy"></p>
+        </div>
+
+        <div class="field-row">
+          <label for="daily-task">
+            <span>맡기고 싶은 일</span>
+            <span class="required-tag">필수</span>
+          </label>
+          <div class="field-control">
+            <textarea id="daily-task" name="daily_task" maxlength="500" required aria-describedby="daily-task-help daily-task-error" placeholder="예: 이 작품처럼 우리 가게도 메뉴와 찾아오는 길을 한눈에 보여주고 싶어요."></textarea>
+            <p class="field-help" id="daily-task-help">작품에서 마음에 든 점이나 필요한 결과를 한 줄로 적어도 괜찮아요.</p>
+            <p class="field-error" id="daily-task-error"></p>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label for="contact">
+            <span>회신 연락처</span>
+            <span class="required-tag">필수</span>
+          </label>
+          <div class="field-control">
+            <input id="contact" type="text" name="contact" maxlength="200" required autocomplete="off" aria-describedby="contact-help contact-error" placeholder="이메일 또는 전화번호">
+            <p class="field-help" id="contact-help">예: hello@example.com 또는 010-XXXX-XXXX. 상담 회신에만 사용합니다.</p>
+            <p class="field-error" id="contact-error"></p>
+          </div>
+        </div>
+
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">website</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form-actions">
+          <button class="submit-button" id="submit-button" type="submit" disabled>
+            <span id="submit-label">문의 보내기</span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="cancel-button" id="cancel-button" type="button">취소하고 작품 보기</button>
+        </div>
+        <p class="submit-status" id="submit-status" role="status" aria-live="polite"></p>
+        <p class="fallback-link">보내기 어렵다면 <a id="classic-quote-link" href="/quote/?source=studio-inquiry">기존 견적 폼으로 이동</a>하거나 <a href="mailto:hammedia002@gmail.com">이메일로 문의</a>해 주세요. 작성한 내용은 옮겨지지 않습니다.</p>
+        <noscript>
+          <p class="noscript-note">이 화면에서 문의를 보내려면 JavaScript가 필요합니다. 입력은 저장되거나 전송되지 않았습니다. <a href="/quote/?source=studio-inquiry">기존 견적 폼으로 이동</a>하거나 <a href="mailto:hammedia002@gmail.com">이메일로 문의해 주세요.</a></p>
+        </noscript>
+      </form>
+    </section>
+
+    <section class="more-context" aria-label="작업 범위와 문의 안내">
+      <details class="context-details">
+        <summary>이 작품에서 함께할 수 있는 일</summary>
+        <p id="work-scope">영상 · 소개 페이지 · 운영 자료 · AI 활용 · 교육</p>
+      </details>
+      <details class="context-details">
+        <summary>문의 뒤 진행과 개인정보 안내</summary>
+        <p class="detail-copy">사진이나 파일을 올리지 않아도 됩니다. 필요한 자료는 상담 뒤 확인합니다. 먼저 필요한 일을 듣고, 견적을 바꾸는 데 필요한 내용만 다시 여쭙겠습니다.</p>
+        <p class="detail-copy">요청하신 내용을 확인해 범위·기간·비용을 서면 견적으로 안내합니다. 진행하기로 하면 계약·청구와 결제 조건을 서면으로 확인한 뒤 시작합니다.</p>
+        <p class="privacy-note">
+          보내주신 연락처와 업무 내용은 요청하신 견적 상담과 계약 전 검토를 위해서만 사용하며, 상담 종료 후 6개월 이내 파기합니다.
+          자세한 내용과 삭제 요청 방법은 <a href="/privacy/">개인정보처리방침</a>에서 확인할 수 있습니다.
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark" href="../#studio" data-return-to-work data-confirm-leave>HAM MEDIA</a>
+    <a href="/privacy/">개인정보처리방침</a>
+  </footer>
+</body>
+</html>
