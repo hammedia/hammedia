@@ -2,6 +2,18 @@
   "use strict";
 
   const WORKS = {
+    "mapobada-interview": {
+      title: "마포바다 · 굴찜 현장 인터뷰",
+      description: "김재민 대표가 손님을 위해 굴 내는 방식을 바꾼 이야기를 가게에서 촬영했습니다.",
+      scope: "가게 현장 촬영과 인터뷰 편집. 촬영 장소와 담고 싶은 이야기에 맞춰 견적을 안내합니다.",
+      placeholder: "예: 우리 가게에서도 손님들께 들려주고 싶은 이야기가 있어요."
+    },
+    "mapobada-photo": {
+      title: "마포바다 · 겨울 메뉴 사진 릴스",
+      description: "가게에서 보내온 음식 사진으로 만든 짧은 메뉴 영상입니다.",
+      scope: "보내 주신 사진과 문구로 세로 영상을 편집합니다.",
+      placeholder: "예: 가게에서 찍은 사진으로 이번 겨울 메뉴를 소개하고 싶어요."
+    },
     mapobada: {
       title: "제철담은 마포바다",
       description: "가게 홈페이지에 메뉴·전화·길찾기를 모으고, 매장 영상과 온라인 운영물을 연결한 고객 작업입니다.",
@@ -41,7 +53,10 @@
   const requestedSource = params.get("source");
   const sourceLabel = requestedSource === "internal-test-studio-cut-20261203" ? requestedSource : "studio-inquiry";
   const requestSource = sourceLabel + "|work=" + workKey;
-  const returnTargets = { mapobada: "case-mapobada", sizl: "case-sizl", seoul: "screen", music: "case-music", studio: "studio" };
+  const returnTargets = {
+    "mapobada-interview": "case-mapobada", "mapobada-photo": "case-mapobada-photo",
+    mapobada: "case-mapobada-web", sizl: "case-sizl", seoul: "screen", music: "case-music", studio: "studio"
+  };
   const returnHref = "../#" + returnTargets[workKey];
 
   const form = document.getElementById("quote-request-form");

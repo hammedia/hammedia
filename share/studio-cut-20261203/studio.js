@@ -9,7 +9,16 @@
   const archive = 'https://hammedia.co.kr/';
   const films = {
     seoul: {title:'한 장 다음의 서울', url:archive+'assets/videos/seoulnight-v13j.mp4', description:'제12회 서울 29초영화제 출품작. 영상·목소리·음악은 AI로 만들었습니다.'},
-    mapobada: {title:'제철담은 마포바다 · 겨울 한 상', url:archive+'reels/mapobada-winter.mp4', description:'마포바다에서 받은 음식 사진으로 만든 실제 가게 영상입니다.'},
+    oyster: {
+      title:'마포바다 · 굴찜 하나 더',
+      url:'https://youtube.com/shorts/U3fMpY3KUXo',
+      embed:'https://www.youtube-nocookie.com/embed/U3fMpY3KUXo?autoplay=1&playsinline=1',
+      portrait:true,
+      description:'손님이 먹기 편하게 굴을 내는 법. 대흥동 가게에서 김재민 대표에게 들었습니다.',
+      nextHref:archive+'reels/#mapobada',
+      nextLabel:'촬영 안내·문의 ↗'
+    },
+    mapobada: {title:'제철담은 마포바다 · 겨울 한 상', url:archive+'reels/mapobada-winter.mp4', description:'마포바다에서 받은 음식 사진으로 만든 실제 가게 영상입니다.', nextHref:'./inquiry/?work=mapobada-photo', nextLabel:'사진 릴스 문의 ↗'},
     sizl: {title:'시즐 · AI 광고 콘셉트', url:archive+'assets/videos/sizl-ai-concept.mp4', description:'햄미디어가 자체 기획했습니다. 영상·목소리·음악은 AI로 만들었으며 SIZL 이름과 제품의 권리는 시즐에 있습니다.'},
     madang: {title:'마당 1화 · 마당에 먼저 앉아 보기', url:'https://www.youtube.com/watch?v=7Ial2qihfHs', embed:'https://www.youtube-nocookie.com/embed/7Ial2qihfHs?autoplay=1&playsinline=1', description:'햄미디어 동료들이 함께 만든 마당 첫 이야기입니다.'},
     music: {title:'이경주 · 인생에 재미가 붙었다', url:'https://www.youtube.com/watch?v=NjKU_TtXC8I', embed:'https://www.youtube-nocookie.com/embed/NjKU_TtXC8I?autoplay=1&playsinline=1', description:'실제 촬영 장면과 AI 장면을 엮은 이경주의 공식 뮤직비디오입니다.'}
@@ -126,22 +135,48 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreview();});
   const proofButtons=[...document.querySelectorAll('[data-proof]')];
   const art=$('mapo-art');
-  function setProof(web) {
-    const photo=$('mapo-image');art.classList.toggle('is-web',web);
-    if(web) {
-      delete art.dataset.film;art.href='https://mapobada.com/';
-      art.setAttribute('aria-label','제철담은 마포바다 실제 홈페이지 열기');
-      photo.src=archive+'services/assets/mapobada-home-desktop-20261108.webp';photo.alt='제철담은 마포바다 공개 홈페이지의 첫 화면';
-    } else {
-      art.dataset.film='mapobada';art.href=films.mapobada.url;
-      art.setAttribute('aria-label','제철담은 마포바다 계절 영상 재생');
-      photo.src='./media/mapobada.webp';photo.alt='레몬과 무순 곁에 회를 돌려 담은 마포바다의 실제 접시';
+  const photo=$('mapo-image');
+  const artAction=$('mapo-art-action');
+  const proofCopy=document.querySelectorAll('[data-proof-copy]');
+  const proofs={
+    interview:{
+      film:art.dataset.film, href:art.href, image:photo.getAttribute('src'), alt:photo.alt,
+      label:art.getAttribute('aria-label'), action:artAction.lastElementChild.textContent
+    },
+    film:{
+      film:'mapobada', href:films.mapobada.url, image:'./media/mapobada.webp',
+      alt:'레몬과 무순 곁에 회를 돌려 담은 마포바다의 실제 접시',
+      label:'마포바다 겨울 한 상 사진 릴스 재생', action:'사진 릴스 보기'
+    },
+    web:{
+      href:'https://mapobada.com/', image:archive+'services/assets/mapobada-home-desktop-20261108.webp',
+      alt:'제철담은 마포바다 공개 홈페이지의 첫 화면',
+      label:'제철담은 마포바다 실제 홈페이지 열기', action:'실제 홈페이지 열기'
     }
-    $('mapo-art-action').firstElementChild.textContent=web?'↗':'▶';
-    $('mapo-art-action').lastElementChild.textContent=web?'실제 홈페이지 열기':'가게 영상 보기';
-    proofButtons.forEach(button=>button.setAttribute('aria-pressed',String((button.dataset.proof==='web')===web)));
+  };
+  function setProof(key) {
+    const proof=proofs[key];
+    art.classList.toggle('is-interview',key==='interview');
+    art.classList.toggle('is-web',key==='web');
+    if(proof.film) art.dataset.film=proof.film;
+    else delete art.dataset.film;
+    art.href=proof.href;
+    art.setAttribute('aria-label',proof.label);
+    photo.src=proof.image;
+    photo.alt=proof.alt;
+    artAction.firstElementChild.textContent=proof.film?'▶':'↗';
+    artAction.lastElementChild.textContent=proof.action;
+    proofCopy.forEach(panel=>{panel.hidden=panel.dataset.proofCopy!==key;});
+    proofButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.proof===key)));
   }
-  proofButtons.forEach(button=>button.addEventListener('click',()=>setProof(button.dataset.proof==='web')));
+  proofButtons.forEach(button=>button.addEventListener('click',()=>setProof(button.dataset.proof)));
+  const proofHashes={'#case-mapobada':'interview','#case-mapobada-photo':'film','#case-mapobada-web':'web'};
+  function restoreProof() {
+    const selected=proofHashes[location.hash];
+    if(selected) setProof(selected);
+  }
+  restoreProof();
+  window.addEventListener('hashchange',restoreProof);
   const atlas=$('star-atlas');
   if(atlas){
     const openAtlas=()=>{if(location.hash==='#star-atlas')atlas.open=true;};
@@ -158,8 +193,9 @@
     $('projection-title').textContent=film.title;$('projection-note').textContent=film.description;
     $('original').href=film.url;
     const next=$('projection-ask');
-    next.href=key==='madang'?archive+'ham-media-archive/pages/colleagues.html#work-MADANG-EP01-V008-20261031':'./inquiry/?work='+key;
-    next.textContent=key==='madang'?'이 작품을 만든 동료 ↗':'이런 작업 문의 ↗';
+    next.href=film.nextHref || (key==='madang'?archive+'ham-media-archive/pages/colleagues.html#work-MADANG-EP01-V008-20261031':'./inquiry/?work='+key);
+    next.textContent=film.nextLabel || (key==='madang'?'이 작품을 만든 동료 ↗':'이런 작업 문의 ↗');
+    mount.classList.toggle('is-portrait',film.portrait===true);
     const player=document.createElement(film.embed?'iframe':'video');
     if(film.embed) {
       player.title=film.title;player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';player.allowFullscreen=true;player.src=film.embed;

@@ -10,9 +10,9 @@
   <meta property="og:description" content="한 장 다음의 서울, 제철담은 마포바다, 그리고 당신이 맡길 다음 작품.">
   <title>HAM MEDIA — 작품 상영실과 제작 문의</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23ed522f'/%3E%3Cpath d='M9 9h5v8h11V9h5v22h-5v-9H14v9H9z' fill='%23171714'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./studio.css">
+  <link rel="stylesheet" href="./studio.css?v=oyster-1">
   <link rel="stylesheet" href="./worlds.css">
-  <script src="./studio.js" defer></script>
+  <script src="./studio.js?v=oyster-1" defer></script>
   <script src="./worlds.js" defer></script>
   <noscript><style>.takes,.strip-shell,.proof-switch,.nav-toggle,.worlds-door,.worlds-cue,.worlds-caption{display:none!important}@media(max-width:680px){.mast-inner{flex-wrap:wrap;padding-block:8px}.mast-nav{display:flex;position:static;order:1;margin:0;width:100%;gap:16px}.mast-nav a{font-size:12px}}</style></noscript>
 </head>
@@ -71,18 +71,36 @@
     </header>
     <article class="mapo" id="case-mapobada">
       <div class="mapo-board">
-        <a class="mapo-art" id="mapo-art" data-film="mapobada" href="https://hammedia.co.kr/reels/mapobada-winter.mp4" aria-label="제철담은 마포바다 계절 영상 재생">
-          <img id="mapo-image" src="./media/mapobada.webp" alt="레몬과 무순 곁에 회를 돌려 담은 마포바다의 실제 접시" width="900" height="625" loading="lazy">
-          <span class="art-action" id="mapo-art-action"><span class="circle-play">▶</span><span>가게 영상 보기</span></span>
+        <a class="mapo-art is-interview" id="mapo-art" data-film="oyster" href="https://hammedia.co.kr/reels/#mapobada" aria-label="굴찜 껍데기를 왜 한쪽만 깠을까? 마포바다 현장 인터뷰 보기">
+          <img id="mapo-image" src="./media/mapobada-oyster-card.png" alt="‘굴찜 껍데기를 왜 한쪽만 깠을까?’ 열린 찜기 안에 한쪽 껍데기를 덜어낸 굴이 놓여 있다." width="1080" height="1080" loading="lazy">
+          <span class="art-action" id="mapo-art-action"><span class="circle-play" aria-hidden="true">▶</span><span>굴 인터뷰 보기</span></span>
         </a>
-        <div class="proof-switch" role="group" aria-label="마포바다 결과물 고르기"><button type="button" aria-pressed="true" data-proof="film">가게 영상</button><button type="button" aria-pressed="false" data-proof="web">가게 홈페이지</button></div>
+        <div class="proof-switch" role="group" aria-label="마포바다 작업 고르기">
+          <button type="button" aria-pressed="true" data-proof="interview">현장 인터뷰</button>
+          <button type="button" aria-pressed="false" data-proof="film" id="case-mapobada-photo">사진 릴스</button>
+          <button type="button" aria-pressed="false" data-proof="web" id="case-mapobada-web">가게 홈페이지</button>
+        </div>
       </div>
       <div class="case-copy">
-        <p class="case-type">고객 작업 <span>/</span> 가게 월간 운영</p>
+        <p class="case-type">고객 작업 <span>/</span> 대흥동 횟집</p>
         <h3>제철담은<br> 마포바다</h3>
-        <p class="case-pitch">메뉴가 바뀌는 날,<br>홈페이지도 함께 바뀝니다.</p>
-        <p class="case-story">대흥동 횟집의 음식 사진과 제철 소식을 영상과 웹으로 옮겼습니다. 손님은 메뉴와 가격을 고른 자리에서 전화하거나 길을 찾을 수 있습니다.</p>
-        <div class="case-links"><a class="dark-link" href="./inquiry/?work=mapobada">우리 가게 메뉴 홍보 문의하기 <span>↗</span></a><a class="text-link" href="https://mapobada.com/">실제 홈페이지 <span>↗</span></a></div>
+        <div data-proof-copy="interview">
+          <p class="case-pitch">“까먹는 게 힘들었던 거예요.”</p>
+          <p class="case-story">손님이 굴을 까느라 애쓰는 걸 보고, 김재민 대표는 껍데기 한쪽을 먼저 까서 내기 시작했습니다. 햄미디어가 가게에서 그 이야기를 듣고 영상에 담았습니다.</p>
+          <p class="case-terms">현장 촬영과 인터뷰는 촬영할 내용에 맞춰 견적을 드립니다.</p>
+          <div class="case-links"><a class="dark-link" href="https://pf.kakao.com/_xhiFiX/chat">카카오로 촬영 문의 <span aria-hidden="true">↗</span></a><a class="text-link" href="./inquiry/?work=mapobada-interview">글로 촬영 문의 <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div data-proof-copy="film" hidden>
+          <p class="case-pitch">가게에서 보내온 사진이<br>겨울 메뉴 영상 한 편으로.</p>
+          <p class="case-story">마포바다에서 받은 음식 사진을 엮어 제철 메뉴를 소개했습니다. 사장님이 사진과 문구를 보내 주시면 가게에서 쓸 짧은 세로 영상으로 편집해 드립니다.</p>
+          <div class="case-links"><a class="dark-link" href="./inquiry/?work=mapobada-photo">사진 릴스 문의 <span aria-hidden="true">↗</span></a><a class="text-link" href="https://hammedia.co.kr/reels/#offer-title">가격과 제작 범위 <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div data-proof-copy="web" hidden>
+          <p class="case-pitch">메뉴가 바뀌는 날,<br>홈페이지도 함께 바뀝니다.</p>
+          <p class="case-story">손님은 제철 메뉴와 가격을 보고 그 자리에서 전화하거나 가게까지 오는 길을 찾을 수 있습니다.</p>
+          <div class="case-links"><a class="dark-link" href="./inquiry/?work=mapobada">우리 가게 홈페이지 문의 <span aria-hidden="true">↗</span></a><a class="text-link" href="https://mapobada.com/">실제 홈페이지 <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <noscript><p class="case-links"><a class="text-link" href="https://hammedia.co.kr/reels/mapobada-winter.mp4">사진 릴스 보기 ↗</a><a class="text-link" href="https://mapobada.com/">가게 홈페이지 ↗</a></p></noscript>
       </div>
     </article>
     <div class="pair">
