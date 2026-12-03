@@ -1,0 +1,17 @@
+a.ham-header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-height: 44px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.ham-header-brand .ham-header-logo {
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}

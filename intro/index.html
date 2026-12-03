@@ -171,12 +171,19 @@ html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
 </style>
 <style>
   [role="button"][aria-label="건너뛰기"] { visibility: hidden !important; }
-  .intro-home-skip { position: fixed; z-index: 9999; top: max(20px, env(safe-area-inset-top)); right: max(22px, env(safe-area-inset-right)); padding: 8px 14px; border: 1px solid rgba(245,243,238,.5); border-radius: 16px; background: rgba(5,7,10,.75); color: #f5f3ee; font: 600 13px Inter, sans-serif; text-decoration: none; }
+  .intro-home-skip { position: fixed; z-index: 9999; top: max(16px, env(safe-area-inset-top)); right: max(22px, env(safe-area-inset-right)); color: #f5f3ee; font: 600 13px Inter, sans-serif; }
+  .intro-home-skip span { padding: 8px 14px; border: 1px solid rgba(245,243,238,.5); border-radius: 16px; background: rgba(5,7,10,.75); }
   .intro-home-skip:focus-visible { outline: 3px solid #f5f3ee; outline-offset: 3px; }
 </style>
+<link rel="stylesheet" href="/assets/css/header-brand.css?v=20261203">
 </head>
 <body>
-<a class="intro-home-skip" href="/?intro_done=1">건너뛰기 →</a>
+<header>
+  <a class="intro-home-skip ham-header-brand" href="/?intro_done=1" aria-label="회사 소개 건너뛰고 HAM MEDIA 홈으로">
+    <img class="ham-header-logo" src="/assets/tools/logo_10.png" width="40" height="40" alt="">
+    <span>건너뛰기 →</span>
+  </a>
+</header>
 <script>
   (() => {
     const returnTo = new URLSearchParams(location.search).get('return_to');
