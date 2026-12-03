@@ -197,12 +197,14 @@
       return;
     }
 
+    // 두 칸 문의에서 묻지 않은 상세 항목은 운영 접수표에 미기재로 보낸다.
+    const notProvided = "선택 항목 미기재";
     const payload = {
       daily_task: taskField.value.trim(),
-      desired_result: "",
-      team_size_devices: "",
+      desired_result: notProvided,
+      team_size_devices: notProvided,
       data_security: null,
-      timeline_maintenance: "",
+      timeline_maintenance: notProvided,
       contact: contactField.value.trim(),
       source: requestSource
     };

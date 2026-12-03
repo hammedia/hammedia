@@ -246,12 +246,14 @@
         if (origin.length + suffix.length > 80) origin = origin.replace(/\|a=[^|]*/, "");
         inquirySource = origin.slice(0, 80 - suffix.length) + suffix;
       }
+      // 운영 접수표의 필수 문자열과 화면에서 선택인 답을 구분한다.
+      const notProvided = "선택 항목 미기재";
       const payload = {
         daily_task: form.daily_task.value.trim(),
-        desired_result: form.desired_result.value.trim(),
-        team_size_devices: form.team_size_devices.value.trim(),
+        desired_result: form.desired_result.value.trim() || notProvided,
+        team_size_devices: form.team_size_devices.value.trim() || notProvided,
         data_security: form.data_security.value.trim() || null,
-        timeline_maintenance: form.timeline_maintenance.value.trim(),
+        timeline_maintenance: form.timeline_maintenance.value.trim() || notProvided,
         contact: form.contact.value.trim(),
         source: inquirySource,
       };
