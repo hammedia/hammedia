@@ -173,6 +173,9 @@ async function makeRoom() {
       world.camera.fov=innerWidth<500?57:45;
     }
     player.y=groundHeight(player.x,player.z);
+    // This visit stays at the plant. In the full shop Doyoon later walks to the counter.
+    // Keep the watering pose running until a guest actually chooses to approach.
+    if (host.state==='water' && host.stateT>8) host.stateT=2.6;
     world.step(dt,neutral);
     world.camera.position.copy(cam);world.camera.lookAt(target);world.camera.updateProjectionMatrix();
     waterStep();body.dataset.host=host.state;world.render();
