@@ -13,7 +13,7 @@ const hint = document.querySelector('#hint');
 const near = document.querySelector('#near');
 const places = [...document.querySelectorAll('[data-to]')];
 const actions = [...document.querySelectorAll('[data-select]')];
-const photographs = {garden:'../assets/doyoon-window.webp',film:'/share/studio-cut-20261203/media/seoul-02.webp',photos:'/share/studio-cut-20261203/worlds-media/dellacasa-interior.webp'};
+const photographs = {garden:'../assets/doyoon-welcome.webp',film:'/share/studio-cut-20261203/media/seoul-02.webp',photos:'/share/studio-cut-20261203/worlds-media/dellacasa-interior.webp'};
 const noMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let place = 'garden', close = false, angle = 0, targetAngle = 0, active = true;
 let live;
@@ -84,7 +84,9 @@ window.addEventListener('message',ev=>{
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();usePhotos();});
 
 async function makeRoom() {
-  const engine=await import('./engine/room-engine.js');
+  const [engine, { createDoyoonSmile }] = await Promise.all([
+    import('./engine/room-engine.js?v=smile-1'), import('./smile.js?v=1')
+  ]);
   const {createWorld,applyModelManifest,FLOOR_Y,groundHeight,DefaultLoadingManager,Vector3,Mesh,CylinderGeometry,MeshBasicMaterial,TextureLoader,SRGBColorSpace}=engine;
   const pictures={
     'stories-pens-ink-test.jpg':'star-pen.webp','stories-cameras-portrait.jpg':'star-camera.webp',
@@ -99,17 +101,18 @@ async function makeRoom() {
     return image?'/share/studio-cut-20261203/worlds-media/'+image:url;
   });
   const world=createWorld({canvas,quality:'low',calm:false});
-  const modelResponse=await fetch('models/doyoon.json');
+  const modelResponse=await fetch('models/doyoon.json?v=smile1');
   if (!modelResponse.ok) throw new Error('Missing Doyoon configuration');
   const loaded=await applyModelManifest(world.director,{doyoon:await modelResponse.json()},'./');
   if (!loaded[0]?.ok) throw new Error('Doyoon is unavailable');
   const host=world.director.byId.doyoon;
+  const smile = createDoyoonSmile(host.visual.root);
   for (const actor of world.director.actors) if (actor!==host) {actor.visible=false;actor.greetArmed=false;}
   world.director.car.visible=false;world.director.passer.visible=false;
   const neutral={forward:0,strafe:0,turn:0,lookYaw:0,lookPitch:0};
   const player=world.player;
   player.eye=1.52;player.seated=null;player.travel=null;
-  let distance=3.85, desiredDistance=3.85;
+  let distance=3.85, desiredDistance=3.85, portrait=0;
   const target=new Vector3(),cam=new Vector3();
   const waterGeometry=new CylinderGeometry(.009,.013,1,5);
   const waterMaterial=new MeshBasicMaterial({color:0xc8e9f5,transparent:true,opacity:.72,depthWrite:false});
@@ -144,7 +147,7 @@ async function makeRoom() {
   function change(next) {
     if (next==='garden') {
       host.state='water';host.stateT=2.6;host.greetArmed=true;
-      distance=desiredDistance=3.85;
+      distance=desiredDistance=3.85;portrait=0;
     }
   }
   function approach(inward) {
@@ -158,11 +161,15 @@ async function makeRoom() {
     angle=noMotion.matches?targetAngle:angle+(targetAngle-angle)*(1-Math.exp(-dt*9));
     if (place==='garden') {
       distance=noMotion.matches?desiredDistance:distance+(desiredDistance-distance)*(1-Math.exp(-dt*2.7));
-      const yaw=-.27+angle;
+      const aim = close ? 1 : 0;
+      portrait = noMotion.matches ? aim : portrait + (aim - portrait) * (1 - Math.exp(-dt * 2));
+      const yaw=-.27+.39*portrait+angle;
       player.x=host.x+Math.sin(yaw)*distance;player.z=host.z+Math.cos(yaw)*distance;player.yaw=yaw;
-      cam.set(player.x,groundHeight(player.x,player.z)+1.47,player.z);
-      target.set(host.x+.09,FLOOR_Y+1.11,host.z);
-      world.camera.fov=innerWidth<500?44:35;
+      // The visitor stays within greeting distance while the lens frames their shared glance.
+      const lensDistance=distance-.56*portrait;
+      cam.set(host.x+Math.sin(yaw)*lensDistance,groundHeight(player.x,player.z)+1.47+.16*portrait,host.z+Math.cos(yaw)*lensDistance);
+      target.set(host.x+.09*(1-portrait),FLOOR_Y+1.11+.38*portrait,host.z);
+      world.camera.fov=innerWidth<500?44-13*portrait:35-9*portrait;
     } else {
       const film=place==='film',side=film?1:-1;
       if (film) target.copy(screen.position);
@@ -177,6 +184,7 @@ async function makeRoom() {
     // Keep the watering pose running until a guest actually chooses to approach.
     if (host.state==='water' && host.stateT>8) host.stateT=2.6;
     world.step(dt,neutral);
+    smile(host.state==='encounter' ? host.stateT : -1, .65);
     world.camera.position.copy(cam);world.camera.lookAt(target);world.camera.updateProjectionMatrix();
     waterStep();body.dataset.host=host.state;world.render();
     if (!fpsStart) fpsStart=now;

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#201a15">
+  <title>도윤이 고개를 들 때 · 델라카사</title>
+  <link rel="stylesheet" href="./compare.css">
+  <script type="module" src="./compare.js"></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="https://hammedia.co.kr/ham-media-archive/dellacasa/">← 델라카사의 노란 문</a>
+    <header><p>델라카사 · 인사 장면 비교</p><h1>도윤이 고개를 들 때</h1></header>
+    <div id="selector" role="group" aria-label="비교할 인사 장면" hidden></div>
+    <div class="films">
+      <figure data-label="기존 인사"><video src="/ham-media-archive/dellacasa/assets/doyoon-window.mp4" poster="previous.webp" preload="metadata" playsinline muted controls aria-label="기존 인사"></video><figcaption>기존 인사</figcaption></figure>
+      <figure data-label="3D 표정"><video src="rig.mp4" poster="rig.webp" preload="metadata" playsinline muted controls aria-label="3D로 직접 움직인 표정"></video><figcaption>3D로 직접 움직인 표정</figcaption></figure>
+      <figure data-label="생성 영상"><video src="/ham-media-archive/dellacasa/assets/doyoon-welcome.mp4" poster="/ham-media-archive/dellacasa/assets/doyoon-welcome.webp" preload="metadata" playsinline muted controls aria-label="3D 동작에 입힌 생성 영상"></video><figcaption>3D 동작에 입힌 생성 영상</figcaption></figure>
+    </div>
+    <div id="transport" hidden>
+      <button id="play" type="button">함께 재생</button>
+      <button id="look" type="button">눈 맞추는 순간</button>
+      <label class="scrub"><span class="sr">장면 위치</span><input type="range" id="time" min="0" max="1000" step="1" value="0"><output id="seconds" for="time">0.0초</output></label>
+    </div>
+  </main>
+</body>
+</html>

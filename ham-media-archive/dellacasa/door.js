@@ -1,4 +1,4 @@
-import { createWindowVisit } from './window-visit.js?v=1';
+import { createWindowVisit } from './window-visit.js?v=smile1';
 (() => {
   'use strict';
   const query = new URLSearchParams(location.search);
@@ -7,7 +7,7 @@ import { createWindowVisit } from './window-visit.js?v=1';
     ko: {
       title: '델라카사', back: '홈으로', backScreen: '상영실로', lead: '함동민이 꾸몄던 신포점에 다시 불을 켰어요.', open: '노란 문 열기',
       yard: '델라카사의 마당', outside: '문 앞으로', encounter: '델라카사 창가에서 도윤 만나기',
-      take: '화분에 물을 주던 도윤이 멈추고 문 쪽을 바라봅니다.', replay: '인사 다시 보기', explore: '직접 둘러보기', sceneUnavailable: '지금은 3D 장면을 불러오지 못했어요. 창가의 인사와 작품을 볼 수 있어요.', shelf: '창가의 상영작', yardSeries: '마당 시리즈 · 첫 이야기', madang: '마당에 먼저 앉아 보기',
+      take: '화분에 물을 주던 도윤이 손을 멈추고, 찾아온 손님을 바라보며 웃습니다.', replay: '인사 다시 보기', explore: '직접 둘러보기', sceneUnavailable: '지금은 3D 장면을 불러오지 못했어요. 창가의 인사와 작품을 볼 수 있어요.', shelf: '창가의 상영작', yardSeries: '마당 시리즈 · 첫 이야기', madang: '마당에 먼저 앉아 보기',
       seoulSeries: 'AI 단편 · 36초', seoul: '한 장 다음의 서울', walks: '계속 둘러보기',
       stars: '아홉 별의 사진과 글', room: '3D 가게 전체 걷기', close: '닫기', original: '영상 원본 열기',
       youtube: '유튜브에서 보기', credits: '이 작품을 만든 동료', quote: '이런 영상 문의하기', home: '/'
@@ -15,7 +15,7 @@ import { createWindowVisit } from './window-visit.js?v=1';
     en: {
       title: 'Della Casa', back: 'Home', backScreen: 'Screening room', lead: 'The lights are on again at Dongmin Ham’s old Sinpo shop.', open: 'Open the yellow door',
       yard: 'The courtyard', outside: 'Front door', encounter: 'Meet Doyoon by the window at Della Casa',
-      take: 'Doyoon pauses while watering the plant and looks toward the door.', replay: 'Replay the greeting', explore: 'Look around', sceneUnavailable: 'The 3D view is unavailable. The greeting and films are still here.', shelf: 'Films by the window', yardSeries: 'Madang · Episode 1', madang: 'A seat in the courtyard',
+      take: 'Doyoon pauses watering his plant, meets your gaze and smiles.', replay: 'Replay the greeting', explore: 'Look around', sceneUnavailable: 'The 3D view is unavailable. The greeting and films are still here.', shelf: 'Films by the window', yardSeries: 'Madang · Episode 1', madang: 'A seat in the courtyard',
       seoulSeries: 'AI short · 36 sec', seoul: 'Seoul, one photo later', walks: 'Keep exploring',
       stars: 'Nine stars in words and photos', room: 'Walk through the whole 3D space', close: 'Close', original: 'Open the original film',
       youtube: 'Watch on YouTube', credits: 'Meet the makers', quote: 'Ask about a film', home: '/index_en.html'
@@ -23,7 +23,7 @@ import { createWindowVisit } from './window-visit.js?v=1';
     ja: {
       title: 'デルラカーサ', back: 'ホームへ', backScreen: '上映室へ', lead: 'ハム・ドンミンが手がけた新浦店に、また明かりが灯りました。', open: '黄色い扉を開ける',
       yard: 'デルラカーサの中庭', outside: '玄関に戻る', encounter: 'デルラカーサの窓辺でドユンに会う',
-      take: '鉢植えに水をやっていたドユンが手を止め、扉に目を向けます。', replay: '挨拶をもう一度', explore: '自分で見て回る', sceneUnavailable: '3Dを読み込めませんでした。窓辺の挨拶と作品はご覧いただけます。', shelf: '窓辺の上映作品', yardSeries: '中庭シリーズ・第1話', madang: '中庭に腰をおろして',
+      take: '鉢植えに水をやっていたドユンが手を止め、こちらを見てほほえみます。', replay: '挨拶をもう一度', explore: '自分で見て回る', sceneUnavailable: '3Dを読み込めませんでした。窓辺の挨拶と作品はご覧いただけます。', shelf: '窓辺の上映作品', yardSeries: '中庭シリーズ・第1話', madang: '中庭に腰をおろして',
       seoulSeries: 'AI短編・36秒', seoul: '一枚の写真、その先のソウル', walks: '散策を続ける',
       stars: '九つの星の写真と文章', room: '3Dで店内を歩く', close: '閉じる', original: '元の動画を開く',
       youtube: 'YouTubeで見る', credits: 'この作品を作った仲間', quote: 'このような映像を相談する', home: '/index_jp.html'

@@ -21,7 +21,7 @@ export function createWindowVisit(frame, lang, copy) {
     if (interactive) take.pause();
   }
   function playFromStart() {
-    if (!take.getAttribute('src')) take.src = 'assets/doyoon-window.mp4';
+    if (!take.getAttribute('src')) take.src = 'assets/doyoon-welcome.mp4';
     else take.currentTime = 0;
     take.play().catch(() => {});
   }
@@ -54,7 +54,7 @@ export function createWindowVisit(frame, lang, copy) {
     status.hidden = true;
     if (!frame.getAttribute('src')) {
       timer = setTimeout(unavailable, 10000);
-      frame.src = 'encounter/index.html?lang=' + lang;
+      frame.src = 'encounter/index.html?v=smile1&lang=' + lang;
     }
     frame.focus();
   });
@@ -65,7 +65,8 @@ export function createWindowVisit(frame, lang, copy) {
   return {
     open(autoplay) {
       showTake();
-      take.poster = 'assets/doyoon-window.webp';
+      const still = reduced.matches || navigator.connection?.saveData;
+      take.poster = still ? 'assets/doyoon-welcome.webp' : 'assets/doyoon-watering.webp';
       if (autoplay && !reduced.matches && !navigator.connection?.saveData) playFromStart();
     },
     close() {

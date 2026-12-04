@@ -92,8 +92,8 @@ h1:focus { outline: none }
   @keyframes settle { from {opacity:.45} to {opacity:1} }
 }
 .yard-place { min-width: 0 }
-#welcome-take { width: 100%; height: 100%; object-fit: cover; object-position: 55% center; display: block }
-@media (max-width: 700px) { #welcome-take { object-position: 62% center } }
+#welcome-take { width: 100%; height: 100%; object-fit: cover; object-position: 51% center; display: block }
+@media (max-width: 700px) { #welcome-take { object-position: 52% center } }
 .yard-controls { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--rule) }
 .yard-controls button { display: inline-flex; align-items: center; gap: 7px; min-height: 48px; padding: 4px 2px; background: none; border: 0; font-size: 14px }
 .yard-controls button:last-child { color: var(--gold) }

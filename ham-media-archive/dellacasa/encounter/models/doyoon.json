@@ -1,7 +1,7 @@
 {
-  "url": "models/doyoon.glb",
+  "url": "models/doyoon-smile.glb",
   "height": 1.84,
-  "sha256": "2e43e7b733d4152a7c47f649cb87098effe1296f5dbb267bfbf43c23471107ff",
+  "sha256": "8f112b29dbcaf604c9131830e21126572db429d324a09f6e0fd070b9d2904c1e",
   "fingerCurlAngle": 1.15,
   "fingerFlexFrame": "hand"
 }
