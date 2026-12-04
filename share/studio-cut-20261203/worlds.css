@@ -127,6 +127,7 @@
   color: #fffdf4;
   transition: border-color .18s, background .18s, transform .18s;
 }
+.yard-journey {grid-column: 1 / -1}
 .worlds-journey:hover {border-color: #f1d983;background: rgb(17 18 15 / .94);transform: translateY(-2px)}
 .worlds-journey > span:first-child {display: grid;gap: 3px}
 .worlds-journey strong {font-size: 14px;line-height: 1.35}

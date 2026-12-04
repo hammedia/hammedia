@@ -1,45 +1,101 @@
-:root{color-scheme:dark;--charcoal:#17120f;--cream:#fff0d9;--quiet:#e6d2b7;--yellow:#f5ca75;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;color:var(--cream);background:#19130f;word-break:keep-all}
-a{color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid #fff2b4;outline-offset:4px}
-[hidden]{display:none!important}
-.house{max-width:1050px;margin:auto;min-height:100svh;position:relative;isolation:isolate;background:#1d1510}
-.house-header{height:68px;margin-inline:24px;border-bottom:1px solid #eed9b64c;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:2}
-.brand{font-size:15px;font-weight:790;letter-spacing:-.045em;text-decoration:none}
-.home-link,.room-link{display:inline-flex;align-items:center;min-height:44px;gap:7px;font-size:13px;font-weight:650;color:var(--quiet);text-decoration:none}
-.home-link:hover,.room-link:hover{text-decoration:underline;text-underline-offset:4px}
-.welcome{padding:31px 20px 17px;text-align:center;position:relative;z-index:1}
-.arrival .welcome{padding-top:clamp(31px,6.6vh,56px)}
-.welcome h1{font-size:clamp(37px,11vw,67px);line-height:1.12;letter-spacing:-.08em;margin:0 0 9px;font-weight:710}
-.welcome p{font-size:14px;line-height:1.55;color:var(--quiet);margin:0}
-.door-button{display:grid;width:100%;justify-items:center;gap:0;position:relative;background:none;color:inherit;border:0;font:inherit;padding:0 0 21px;cursor:pointer}
-.door-button:focus-visible{outline-offset:-6px}
-.door-stage{width:100%;aspect-ratio:554/604;max-width:550px;position:relative;overflow:hidden;display:block;background:#35261b}
-.door-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1d1510 0%,transparent 10%,transparent 88%,#1d1510 100%);pointer-events:none}
-.door-stage img,.door-motion{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.door-motion{opacity:0}
-.house[data-state="moving"] .door-motion{opacity:1}
-.door-cta{margin-top:-7px;z-index:1;display:flex;align-items:center;justify-content:center;min-width:162px;min-height:52px;gap:21px;padding:10px 21px;border-radius:99px;background:var(--yellow);color:#2b1e14;font-size:16px;font-weight:780}
-.door-button:hover .door-cta{background:#ffdc91}
-.door-cta b{font-size:20px;line-height:1}
-.inside{text-align:center;padding:0 20px 28px;min-height:calc(100svh - 68px)}
-.house[data-state="open"]::before{content:"";z-index:-1;position:absolute;inset:0;background:linear-gradient(180deg,#1a120ddc 0%,#1a120da8 52%,#1a120df5 92%),url('assets/door-open.webp') 60% center/cover no-repeat}
-.inside .welcome{padding:clamp(54px,12.5vh,110px) 0 24px}
-.inside h1{font-size:clamp(33px,8.8vw,62px)}
-.inside h1:focus{outline:none}
-.episode{margin:0 auto;text-decoration:none;max-width:580px;border:1px solid #ab88618a;border-radius:10px;display:block;position:relative;overflow:hidden;background:#3b2a1b;text-align:left}
-.episode img{width:100%;height:auto;display:block}
-.episode-label{position:absolute;top:11px;left:11px;border-radius:4px;padding:5px 8px;background:#231a14ee;color:#fff0d9;font-size:12px;font-weight:700}
-.episode-play{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--yellow);color:#2b1e14;min-height:50px;font-size:15px;font-weight:780}
-.episode:hover .episode-play{background:#ffdc91}
-.episode-play span{font-size:11px}
-.room-link{margin-top:13px}
-@media(min-width:740px){
-  .house-header{margin-inline:34px}
-  .door-stage::after{background:linear-gradient(180deg,#1d1510,transparent 10%,transparent 87%,#1d1510),linear-gradient(90deg,#1d1510,transparent 18%,transparent 82%,#1d1510)}
+:root {
+  color-scheme: dark;
+  --paper: #f6eddf;
+  --muted: #c8bbad;
+  --gold: #f5c768;
+  --rule: #514337;
+  --house: #1b1713;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  line-height: 1.5;
+  background: var(--house);
+  color: var(--paper);
 }
-@media(prefers-reduced-motion:no-preference){
-  .house[data-state="open"] .inside{animation:reveal .28s ease-out both}
-  @keyframes reveal{from{opacity:0}to{opacity:1}}
+* { box-sizing: border-box }
+body { margin: 0; min-width: 260px; background: radial-gradient(ellipse at 68% 26%, #30271e, var(--house) 67%) }
+[hidden] { display: none !important }
+a { color: inherit; text-decoration: none }
+button { cursor: pointer; font: inherit; color: inherit }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
+h1:focus { outline: none }
+.house { max-width: 1440px; margin: auto; padding: 0 clamp(18px,5vw,82px) 36px; min-height: 100svh }
+.house-header, .inside-heading, .walks, .film-dialog header, .film-links { display: flex; align-items: center; justify-content: space-between; gap: 14px }
+.house-header { min-height: 68px; border-bottom: 1px solid var(--rule) }
+.brand, .return-link, .outside, .walks a, .film-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px }
+.brand { font-size: 15px; font-weight: 750; letter-spacing: -.045em }
+.brand img { width: 31px; height: 31px; padding: 3px; border-radius: 50%; background: #f1ecdf; object-fit: contain }
+.return-link, .outside, .walks, .film-links { font-size: 14px; color: var(--muted) }
+.return-link:hover, .outside:hover, .walks a:hover, .film-links a:hover { color: var(--paper); text-decoration: underline; text-underline-offset: .25em }
+.arrival { max-width: 1040px; margin: 0 auto; padding-block: clamp(24px,6vh,68px); display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: clamp(30px,5vw,78px) }
+.arrival-copy h1, .inside h1, .shelf h2, .film-dialog h2 { word-break: keep-all; overflow-wrap: break-word; text-wrap: balance }
+.arrival-copy h1 { margin: 0 0 12px; font-family: Georgia, "AppleMyungjo", "Nanum Myeongjo", serif; font-weight: 500; font-size: clamp(52px,7vw,100px); letter-spacing: -.085em; line-height: 1.13 }
+.arrival-copy p { font-size: clamp(16px,1.7vw,22px); color: var(--muted); margin: 0; letter-spacing: -.035em }
+.door-button { position: relative; display: block; isolation: isolate; border-radius: 3px }
+.door-stage { position: relative; display: block; overflow: hidden; aspect-ratio: 554 / 604; background: #423020; border-radius: inherit }
+.door-stage::after { position: absolute; content: ""; inset: 0; background: linear-gradient(0deg,#1c1009a8,transparent 36%); pointer-events: none }
+.door-stage img, .door-motion { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; display: block }
+.door-motion { opacity: 0 }
+.house[data-state="moving"] .door-motion { opacity: 1 }
+.door-cta { display: inline-flex; align-items: center; gap: 25px; position: absolute; bottom: 6%; left: 50%; transform: translateX(-50%); min-height: 49px; padding: 10px 23px; border-radius: 40px; white-space: nowrap; color: #2b2013; background: var(--gold); font-weight: 700; font-size: 16px }
+.door-button:hover .door-cta { background: #ffdb91 }
+.door-cta b { font-size: 20px; line-height: 1 }
+.inside-heading { padding: clamp(20px,3.4vw,48px) 0 clamp(15px,2.2vw,28px) }
+.inside h1 { font: 500 clamp(34px,5vw,66px)/1.16 Georgia,"AppleMyungjo","Nanum Myeongjo",serif; letter-spacing: -.07em; margin: 0 }
+.outside { white-space: nowrap }
+.yard-layout { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(235px, .85fr); gap: clamp(22px,4vw,64px); align-items: start }
+.yard-window { position: relative; isolation: isolate; overflow: hidden; border-radius: 3px; height: clamp(500px,59vh,650px); background: #302923 url("/share/studio-cut-20261203/worlds-media/dellacasa-interior.webp") center/cover no-repeat }
+.yard-window iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent }
+.shelf { min-width: 0 }
+.shelf h2 { margin: 0 0 13px; font-size: 20px; line-height: 1.28; letter-spacing: -.045em; font-weight: 650 }
+.program { margin: 0; padding: 0; list-style: none; display: grid; gap: clamp(16px,2.6vh,26px) }
+.film-choice { display: grid; position: relative; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; min-width: 0 }
+.print { grid-column: 1 / -1; aspect-ratio: 2.35; width: 100%; display: block; overflow: hidden; border-radius: 2px; background: #302920; margin-bottom: 7px }
+.print img { display: block; width: 100%; height: 100%; object-fit: cover }
+.film-type { font-size: 12px; color: var(--muted); grid-column: 1 }
+.film-choice strong { font-size: clamp(16px,1.45vw,21px); font-weight: 620; letter-spacing: -.045em; grid-column: 1; grid-row: 3; line-height: 1.35 }
+.play-mark { grid-column: 2; grid-row: 2 / 4; font-size: 14px; color: var(--gold) }
+.film-choice:hover strong { text-decoration: underline; text-underline-offset: .2em }
+.walks { margin-block-start: 24px; padding-top: 9px; border-top: 1px solid var(--rule); justify-content: flex-start; flex-wrap: wrap; gap: 4px 27px }
+.walks a span:last-child, .film-links a::after { color: var(--gold) }
+.film-dialog { width: min(92vw, 900px); max-height: 94svh; color: var(--paper); background: #201b16; padding: 16px clamp(14px,2vw,24px); border: 1px solid #77624b; border-radius: 5px; overflow: auto }
+.film-dialog::backdrop { background: #0a0806d9 }
+.film-dialog header { margin-bottom: 12px }
+.film-dialog h2 { margin: 0; font-size: clamp(19px,3vw,29px); letter-spacing: -.04em }
+.dismiss { background: transparent; border: 0; min-width: 54px; min-height: 44px; font-size: 15px }
+.dismiss span[aria-hidden] { font-size: 22px; vertical-align: middle }
+.film-screen { width: 100%; aspect-ratio: 16 / 9; background: #080807 }
+.film-screen video, .film-screen iframe { width: 100%; height: 100%; border: 0; display: block }
+.film-links { font-size: 13px; margin-top: 8px; flex-wrap: wrap; gap: 0 10px }
+.film-links a::after { content: "↗" }
+@media (max-width: 730px) {
+  .house { padding-bottom: 24px }
+  .house-header { min-height: 58px }
+  .arrival { grid-template-columns: 1fr; gap: 18px; padding: 22px 0 0; max-width: 480px }
+  .arrival-copy h1 { font-size: clamp(39px,11vw,55px); margin: 0 0 5px }
+  .arrival-copy p { font-size: 15px }
+  .door-stage { max-height: 67svh; min-height: 240px }
+  .inside-heading { padding: 17px 0 12px; gap: 6px }
+  .inside h1 { font-size: clamp(27px,7vw,41px) }
+  .outside { font-size: 12px }
+  .yard-layout { grid-template-columns: minmax(0,1fr); gap: 22px }
+  .yard-window { height: clamp(395px,54svh,505px) }
+  .shelf h2 { font-size: 19px; margin-bottom: 12px }
+  .program { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px }
+  .print { aspect-ratio: 16/10; margin-bottom: 4px }
+  .film-choice { column-gap: 2px }
+  .film-choice strong { font-size: 16px }
+  .film-type { font-size: 11px }
+  .play-mark { font-size: 10px }
+  .walks { margin-block-start: 18px }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .inside:not([hidden]) { animation: settle .28s ease-out }
+  @keyframes settle { from {opacity:.45} to {opacity:1} }
+}
+.yard-place { min-width: 0 }
+#welcome-take { width: 100%; height: 100%; object-fit: cover; object-position: 55% center; display: block }
+@media (max-width: 700px) { #welcome-take { object-position: 62% center } }
+.yard-controls { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--rule) }
+.yard-controls button { display: inline-flex; align-items: center; gap: 7px; min-height: 48px; padding: 4px 2px; background: none; border: 0; font-size: 14px }
+.yard-controls button:last-child { color: var(--gold) }
+.yard-controls button[aria-pressed=true] { text-decoration: underline; text-underline-offset: 5px }
+#yard-status { font-size: 14px; color: var(--muted) }

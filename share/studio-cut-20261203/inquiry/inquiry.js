@@ -57,7 +57,13 @@
     "mapobada-interview": "case-mapobada", "mapobada-photo": "case-mapobada-photo",
     mapobada: "case-mapobada-web", sizl: "case-sizl", seoul: "screen", music: "case-music", studio: "studio"
   };
-  const returnHref = "../#" + returnTargets[workKey];
+  const fromYard = workKey === "seoul" && params.get("via") === "dellacasa";
+  const yard = new URL("/ham-media-archive/dellacasa/", location.origin);
+  if (params.get("from") === "screening") yard.searchParams.set("from", "screening");
+  if (["en", "ja"].includes(params.get("lang"))) yard.searchParams.set("lang", params.get("lang"));
+  yard.hash = "shelf-seoul";
+  const returnHref = fromYard ? yard.href : "../#" + returnTargets[workKey];
+  if (fromYard) document.querySelector(".selected-work .eyebrow").textContent = "델라카사 창가에서 본 작품";
 
   const form = document.getElementById("quote-request-form");
   const taskField = document.getElementById("daily-task");

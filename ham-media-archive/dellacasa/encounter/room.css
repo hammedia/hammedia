@@ -1,0 +1,19 @@
+:root{color-scheme:dark;font:500 14px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#30251c;color:#fff6e9}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden}
+[hidden]{display:none!important}
+#view,#view img,#view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#view img{object-fit:cover;object-position:62% center;pointer-events:none}
+#view canvas{touch-action:pan-y;outline-offset:-4px;cursor:grab}
+#view canvas:active{cursor:grabbing}
+body:not([data-render="3d"]) canvas{visibility:hidden}
+#hint{position:absolute;left:12px;top:8px;margin:0;background:#1e1917d9;color:#fff8ee;padding:6px 10px;border-radius:4px;font-size:12px;max-width:90%;pointer-events:none}
+.controls{position:absolute;inset:auto 0 0;padding:30px 10px 10px;display:grid;gap:8px;justify-items:center;background:linear-gradient(0deg,#17130fd9,transparent);pointer-events:none}
+.controls a,.controls button{color:inherit;cursor:pointer;font:inherit;text-decoration:none;min-height:44px;padding:7px 13px;display:inline-flex;align-items:center;justify-content:center;pointer-events:auto}
+.controls nav{display:inline-flex;max-width:100%;border:1px solid #f3e7cf66;background:#201b17eb;border-radius:25px;pointer-events:auto}
+.controls nav button{background:none;border:0;border-radius:25px;white-space:nowrap}
+.controls nav [aria-pressed="true"]{color:#302214;background:#f3d28b}
+#actions{display:flex;gap:7px}
+#actions a,#near{border-radius:6px;background:#1d1916e8;border:1px solid #f1dfbda6;min-height:42px}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #ffcf6d}
+@media(max-width:350px){.controls nav button{padding-inline:10px}.controls{padding-inline:4px}}

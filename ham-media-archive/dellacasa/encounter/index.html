@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>델라카사 · 창가 산책</title>
+  <link rel="stylesheet" href="room.css">
+  <script type="module" src="room.js"></script>
+</head>
+<body data-render="loading" data-place="garden">
+  <div id="view">
+    <img id="still" src="../assets/doyoon-window.webp" alt="">
+    <canvas id="garden" tabindex="0" aria-label="시점 돌리기. 드래그하거나 좌우 방향키를 누르세요."></canvas>
+  </div>
+  <p id="hint" role="status">창가를 불러오는 중…</p>
+  <div class="controls">
+    <div id="actions">
+      <button id="near" type="button" hidden>가까이 인사하기</button>
+      <a data-select="madang" href="../#film-madang" hidden>마당 1화 보기</a>
+      <a data-select="screening" href="../#film-seoul" hidden>서울 단편 보기</a>
+      <a data-select="stars" href="/share/studio-cut-20261203/#star-atlas" hidden>아홉 별 열기</a>
+    </div>
+    <nav aria-label="마당에서 둘러볼 곳">
+      <button type="button" data-to="garden" aria-pressed="true">화분 곁</button>
+      <button type="button" data-to="film" aria-pressed="false">상영 벽</button>
+      <button type="button" data-to="photos" aria-pressed="false">사진 선반</button>
+    </nav>
+  </div>
+</body>
+</html>

@@ -1,57 +1,90 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="델라카사의 노란 문을 열고 마당 첫 이야기와 3D 공간을 만나보세요.">
-<link rel="canonical" href="https://hammedia.co.kr/ham-media-archive/dellacasa/">
-<link rel="icon" href="/favicon.ico" type="image/x-icon">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://hammedia.co.kr/ham-media-archive/dellacasa/">
-<meta property="og:title" content="델라카사 · HAM MEDIA">
-<meta property="og:description" content="노란 문 너머, 마당의 첫 이야기가 기다려요.">
-<meta property="og:image" content="https://hammedia.co.kr/ham-media-archive/dellacasa/assets/door-closed.webp">
-<meta name="twitter:card" content="summary_large_image">
-<title>델라카사 · HAM MEDIA</title>
-<link rel="stylesheet" href="dellacasa.css">
-<script src="door.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="델라카사의 노란 문을 열어 보세요. 물 주던 도윤과 인사를 나누고, 창가에서 햄미디어의 작품을 한 편 골라 보세요.">
+  <link rel="canonical" href="https://hammedia.co.kr/ham-media-archive/dellacasa/">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hammedia.co.kr/ham-media-archive/dellacasa/">
+  <meta property="og:title" content="델라카사 · HAM MEDIA">
+  <meta property="og:description" content="노란 문 너머, 물 주던 도윤이 손님을 맞이합니다.">
+  <meta property="og:image" content="https://hammedia.co.kr/ham-media-archive/dellacasa/assets/door-closed.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>델라카사 · HAM MEDIA</title>
+  <link rel="stylesheet" href="dellacasa.css?v=visit5">
+  <script type="module" src="door.js?v=visit5"></script>
 </head>
 <body>
 <div class="house" data-state="closed">
   <header class="house-header">
-    <a class="brand" aria-label="HAM MEDIA" href="/">HAM MEDIA</a>
-    <a class="home-link" href="/"><span data-copy="home">홈 바로 보기</span> <span aria-hidden="true">↗</span></a>
+    <a class="brand" href="/" aria-label="HAM MEDIA"><img src="/assets/tools/logo_10.png" width="40" height="40" alt=""><span>HAM MEDIA</span></a>
+    <a class="return-link" href="/"><span aria-hidden="true">←</span> <span data-copy="back">홈으로</span></a>
   </header>
   <main>
     <section class="arrival" aria-labelledby="door-title">
-      <div class="welcome">
-        <h1 id="door-title" data-copy="title">델라카사</h1>
-        <p data-copy="lead">노란 문 너머, 마당의 첫 이야기가 기다려요.</p>
+      <div class="arrival-copy">
+        <h1 id="door-title" tabindex="-1" data-copy="title">델라카사</h1>
+        <p data-copy="lead">함동민이 꾸몄던 신포점에 다시 불을 켰어요.</p>
       </div>
-      <button class="door-button" type="button" aria-controls="inside" aria-expanded="false" hidden>
+      <a class="door-button" href="https://hammedia.dellacasa.chatgpt.site/" aria-controls="inside">
         <span class="door-stage" aria-hidden="true">
-          <img class="closed-door" src="assets/door-closed.webp" alt="" width="554" height="604">
-          <video class="door-motion" src="assets/door-opening.mp4" muted playsinline preload="none" tabindex="-1" disablepictureinpicture></video>
+          <img class="closed-door" src="assets/door-closed.webp" alt="" width="554" height="604" fetchpriority="high">
+          <video class="door-motion" muted playsinline preload="none" tabindex="-1" disablepictureinpicture></video>
         </span>
-        <span class="door-cta"><span data-copy="open">문 열기</span> <b aria-hidden="true">→</b></span>
-      </button>
+        <span class="door-cta"><span data-copy="open">노란 문 열기</span><b aria-hidden="true">→</b></span>
+      </a>
     </section>
     <section class="inside" id="inside" aria-labelledby="inside-title" hidden>
-      <div class="welcome">
-        <h1 id="inside-title" tabindex="-1" data-copy="welcome">편하게 둘러보세요</h1>
-        <p data-copy="inside">마당에서 이야기가 시작됩니다.</p>
+      <div class="inside-heading">
+        <h1 id="inside-title" tabindex="-1" data-copy="yard">델라카사의 마당</h1>
+        <a class="outside" href="#door" data-copy="outside">문 앞으로</a>
       </div>
-      <a class="episode" href="https://www.youtube.com/watch?v=7Ial2qihfHs">
-        <img src="assets/madang-ep01.jpg" alt="" width="950" height="534">
-        <span class="episode-label" data-copy="episode">마당 1화</span>
-        <span class="episode-play"><span aria-hidden="true">▶</span> <span data-copy="play">작품 보기</span></span>
-      </a>
-      <a class="room-link" href="https://hammedia.dellacasa.chatgpt.site/"><span data-copy="room">3D 공간 둘러보기</span> <span aria-hidden="true">↗</span></a>
+      <div class="yard-layout">
+        <div class="yard-place">
+          <div class="yard-window" id="yard-window">
+            <video id="welcome-take" muted playsinline preload="none" disablepictureinpicture aria-label="화분에 물을 주던 도윤이 멈추고 문 쪽을 바라봅니다."></video>
+            <iframe id="encounter" title="델라카사 창가에서 도윤 만나기" allow="autoplay" hidden></iframe>
+          </div>
+          <div class="yard-controls">
+            <button type="button" id="take-replay" aria-controls="yard-window"><span aria-hidden="true">↺</span> <span data-copy="replay">인사 다시 보기</span></button>
+            <button type="button" id="look-around" aria-controls="yard-window" aria-pressed="false"><span data-copy="explore">직접 둘러보기</span> <span aria-hidden="true">↗</span></button>
+          </div>
+          <p id="yard-status" role="status" hidden></p>
+        </div>
+        <aside class="shelf" aria-labelledby="shelf-title" id="shelf">
+          <h2 id="shelf-title" data-copy="shelf">창가의 상영작</h2>
+          <ul class="program">
+            <li><a class="film-choice" data-film="madang" href="https://www.youtube.com/watch?v=7Ial2qihfHs">
+              <span class="print"><img src="assets/madang-ep01.jpg" alt="" width="950" height="534" loading="lazy"></span>
+              <span class="film-type" data-copy="yardSeries">마당 시리즈 · 첫 이야기</span>
+              <strong data-copy="madang">마당에 먼저 앉아 보기</strong><span class="play-mark" aria-hidden="true">▶</span>
+            </a></li>
+            <li><a class="film-choice" data-film="seoul" href="/assets/videos/seoulnight-v13j.mp4">
+              <span class="print"><img src="/share/studio-cut-20261203/media/seoul-02.webp" alt="" width="1920" height="1080" loading="lazy"></span>
+              <span class="film-type" data-copy="seoulSeries">AI 단편 · 36초</span>
+              <strong data-copy="seoul">한 장 다음의 서울</strong><span class="play-mark" aria-hidden="true">▶</span>
+            </a></li>
+          </ul>
+        </aside>
+      </div>
+      <nav class="walks" aria-label="계속 둘러보기" data-label="walks">
+        <a id="stars-link" href="/share/studio-cut-20261203/#star-atlas"><span data-copy="stars">아홉 별의 사진과 글</span> <span aria-hidden="true">↗</span></a>
+        <a href="https://hammedia.dellacasa.chatgpt.site/"><span data-copy="room">3D 가게 전체 걷기</span> <span aria-hidden="true">↗</span></a>
+      </nav>
     </section>
-    <noscript>
-      <p class="room-link"><a href="https://www.youtube.com/watch?v=7Ial2qihfHs">YouTube에서 마당 1화 보기 ↗</a><br><a href="https://hammedia.dellacasa.chatgpt.site/">3D 공간 둘러보기 ↗</a></p>
-    </noscript>
+    <noscript><nav class="walks" aria-label="델라카사 둘러보기">
+      <a href="https://www.youtube.com/watch?v=7Ial2qihfHs">마당 1화 보기</a>
+      <a href="/share/studio-cut-20261203/">작품 상영실</a>
+      <a href="https://hammedia.dellacasa.chatgpt.site/">3D 가게 전체 걷기</a>
+    </nav></noscript>
   </main>
 </div>
+<dialog class="film-dialog" aria-labelledby="film-title">
+  <header><h2 id="film-title"></h2><button type="button" class="dismiss"><span data-copy="close">닫기</span> <span aria-hidden="true">×</span></button></header>
+  <div class="film-screen" id="film-screen"></div>
+  <div class="film-links"><a id="film-original"></a><a id="film-next"></a></div>
+</dialog>
 </body>
 </html>
