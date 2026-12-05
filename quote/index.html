@@ -39,7 +39,7 @@
     <div>
       <p class="eyebrow">작업 문의</p>
       <h1 id="quote-title">어떤 일을<br> 끝내고 싶으세요?</h1>
-      <p class="lede">맡길 일과 받고 싶은 결과를 알려주세요.<br>범위와 기간, 비용을 서면 견적으로 답합니다.</p>
+      <p class="lede">맡길 일과 답변 받을 연락처만 적어 주세요.<br>필요한 내용을 확인한 뒤, 작업 범위와 제작 기간, 비용을 서면 견적으로 안내합니다.</p>
       <a class="button" href="#quote-form">문의 작성하기</a>
     </div>
     <figure class="quote-portrait">
@@ -62,8 +62,8 @@
   <section id="quote-form" class="section quote-form-section" aria-labelledby="form-title">
     <div class="quote-form-intro">
       <h2 id="form-title">지금 알고 있는<br> 내용부터 적어주세요.</h2>
-      <p>완성된 기획서가 없어도 괜찮습니다. 필요한 일과 결과를 짧게 적어주세요.</p>
-      <p class="form-note">‘맡기고 싶은 일’과 ‘연락처’만 필수입니다. 나머지는 아는 만큼만 적어 주세요.</p>
+      <p>예: 매장 소개 영상이 필요합니다. / 홈페이지 제작을 맡기고 싶습니다.</p>
+      <p class="form-note">‘맡기고 싶은 일’과 ‘연락처’는 필수, 나머지 네 질문은 선택입니다.</p>
       <a class="quote-text-link" href="/services/#work">어떤 작업을 했는지 보기 →</a>
     </div>
     <form class="quote-form" id="quote-request-form" method="post" novalidate>
@@ -87,34 +87,34 @@
         <ul id="quote-error-list"></ul>
       </div>
       <div>
-        <label for="q1"><span class="field-num">1</span>맡기고 싶은 일</label>
-        <textarea id="q1" name="daily_task" maxlength="500" required aria-describedby="q1-error" placeholder="예: 매장 소개 영상이 필요합니다 / 홈페이지를 새로 만들고 싶습니다"></textarea>
+        <label for="q1"><span class="field-num">1</span>맡기고 싶은 일 (필수)</label>
+        <textarea id="q1" name="daily_task" maxlength="500" required aria-describedby="q1-error" placeholder="예: 매장 소개 영상이 필요합니다"></textarea>
         <p class="field-error" id="q1-error"></p>
       </div>
       <div>
-        <label for="q2"><span class="field-num">2</span>받고 싶은 결과물 <span class="optional-label">(선택)</span></label>
+        <label for="qc"><span class="field-num">2</span>연락처 (필수)</label>
+        <input id="qc" type="text" name="contact" maxlength="200" required aria-describedby="qc-note qc-error" placeholder="이메일 또는 전화번호">
+        <p class="field-error" id="qc-error"></p>
+        <p class="form-note" id="qc-note">견적 회신 용도로만 사용, 홍보에는 쓰지 않습니다.</p>
+      </div>
+      <div>
+        <label for="q2">받고 싶은 결과물 <span class="optional-label">(선택)</span></label>
         <textarea id="q2" name="desired_result" maxlength="500" aria-describedby="q2-error" placeholder="예: 유튜브에 올릴 영상 1편 / 고객이 예약할 수 있는 홈페이지"></textarea>
         <p class="field-error" id="q2-error"></p>
       </div>
       <div>
-        <label for="q3"><span class="field-num">3</span>결과물을 쓸 사람과 환경 <span class="optional-label">(선택)</span></label>
+        <label for="q3">결과물을 쓸 사람과 환경 <span class="optional-label">(선택)</span></label>
         <input id="q3" type="text" name="team_size_devices" maxlength="300" aria-describedby="q3-error" placeholder="예: 직원 2명이 관리, 고객은 주로 휴대폰으로 봅니다">
         <p class="field-error" id="q3-error"></p>
       </div>
       <div>
-        <label for="q4"><span class="field-num">4</span>다룰 자료와 보안 조건 (밖으로 나가면 안 되는 자료) <span class="optional-label">(선택)</span></label>
+        <label for="q4">다룰 자료와 보안 조건 (밖으로 나가면 안 되는 자료) <span class="optional-label">(선택)</span></label>
         <textarea id="q4" name="data_security" maxlength="500" placeholder="예: 고객 연락처는 외부 서버로 나가면 안 됩니다"></textarea>
       </div>
       <div>
-        <label for="q5"><span class="field-num">5</span>희망 일정과 이후 관리 필요 여부 <span class="optional-label">(선택)</span></label>
+        <label for="q5">희망 일정과 이후 관리 필요 여부 <span class="optional-label">(선택)</span></label>
         <input id="q5" type="text" name="timeline_maintenance" maxlength="300" aria-describedby="q5-error" placeholder="예: 다음 달 오픈 전까지, 게시 후 관리는 상담 후 결정">
         <p class="field-error" id="q5-error"></p>
-      </div>
-      <div>
-        <label for="qc"><span class="field-num">+</span>연락처</label>
-        <input id="qc" type="text" name="contact" maxlength="200" required aria-describedby="qc-note qc-error" placeholder="이메일 또는 전화번호">
-        <p class="field-error" id="qc-error"></p>
-        <p class="form-note" id="qc-note">견적 회신 용도로만 사용, 홍보에는 쓰지 않습니다.</p>
       </div>
       <div style="height:0; width:0; overflow:hidden; opacity:0;" aria-hidden="true">
         <label for="website">website</label>
