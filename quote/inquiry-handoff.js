@@ -9,7 +9,12 @@
     hammedia:{name:'HAM MEDIA 자사 홈페이지',href:'/services/#web-hammedia',text:'HAM MEDIA 자사 홈페이지 사례를 보고 문의합니다.\n글과 작업 사례를 살리면서 서비스와 문의로 이어지는 웹사이트를 만들고 싶습니다.'}
   };
   const caseId=params.get('case');
-  const caseStudy=params.get('service')==='page'&&Object.hasOwn(cases,caseId||'')?cases[caseId]:null;
+  const experience=['day100-service','day100-ending'].includes(source);
+  const caseStudy=experience?{
+    name:'〈문을 열고, 백일〉 체험형 콘텐츠',
+    href:source==='day100-ending'?'/examples/open-door-day-100/':'/services/interactive-content/',
+    text:''
+  }:params.get('service')==='page'&&Object.hasOwn(cases,caseId||'')?cases[caseId]:null;
   const selected=source.replace(/^service-menu-/,'');
   const service=source.startsWith('service-menu-')&&Object.hasOwn(names,selected);
   const star=window.HamStarContext?.get();
@@ -24,7 +29,7 @@
     return;
   }
   draft=draft?.version===1?draft:{version:1,drafts:[]};
-  const signature=(window.HamStarContext?.signature(star)||'')+(caseStudy?'|case='+caseId:'');
+  const signature=(window.HamStarContext?.signature(star)||'')+(experience?'|experience=day100':caseStudy?'|case='+caseId:'');
   const original=caseStudy?caseStudy.text:service?draft.drafts.find(row=>Array.isArray(row)&&row[0]===selected)?.[1]:'';
   const caseBox=document.getElementById('inquiry-case');
   if(caseStudy&&caseBox){
@@ -35,11 +40,15 @@
   if(typeof original!=='string') return;
   const ids=['q1','q2','q3','q4','q5','qc'];
   const fields=ids.map(id=>document.getElementById(id));
+  if(experience){
+    fields[0].placeholder='예: 주방 상담 전, 고객이 아일랜드 크기에 따른 동선을 골라 볼 웹 체험을 만들고 싶습니다.';
+  }
   document.getElementById('inquiry-original').hidden=!service;
   document.getElementById('inquiry-original').open=original.length>fields[0].maxLength;
   document.getElementById('inquiry-original-text').textContent=original;
   fields.forEach(field=>{if(!field.value){const restored=(draft.quoteContext||'')===signature?draft.quote?.[field.id]:null;if(field.id==='q1')field.value=draft.quoteOriginal===original&&typeof restored==='string'?restored:original;else if(typeof restored==='string')field.value=restored;}});
   function report(){
+    if(experience){status.textContent='어떤 업종에서 고객이 망설이는 선택을 보여주고 싶은지 알려주세요.';return;}
     if(caseStudy){status.textContent='원하는 일에 맞게 고쳐주세요. 아직 전송되지 않았습니다.';return;}
     if(!service){status.textContent='출발 정보를 이어받았습니다. 아래 내용을 확인하고 적어주세요. 아직 전송되지 않았습니다.';return;}
     status.textContent=fields[0].value.length>fields[0].maxLength

@@ -200,6 +200,11 @@
           !['customer', 'experience', 'clarify', 'direct'].includes(scene)) return;
       trackConversion(`academy_${action}`, { academy_scene: scene });
     },
+    trackInteractive(action) {
+      if (!["/examples/open-door-day-100/", "/services/interactive-content/"].includes(toolPath) ||
+          !["preview_choice", "story_start", "story_finish", "inquiry_open"].includes(action)) return;
+      trackConversion(`interactive_${action}`, { experience: "open_door_day_100" });
+    },
     openAnalyticsChoice() {
       returnFocus = document.activeElement;
       showBanner(true);

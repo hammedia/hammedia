@@ -74,7 +74,7 @@
       <label style="display:flex;align-items:center;gap:.6rem;margin-top:1rem"><input id="star-context-include" type="checkbox" style="width:auto">이 출발 정보도 문의와 함께 보내기</label>
       <p style="font-size:.85rem">아래에 적는 내용은 그대로 보내며, 출발 정보를 빼도 문의할 수 있습니다.</p>
     </fieldset>
-    <aside id="inquiry-case" class="inquiry-case" aria-label="보고 온 웹사이트 사례" hidden>
+    <aside id="inquiry-case" class="inquiry-case" aria-label="보고 온 제작 사례" hidden>
       <p class="eyebrow">보고 온 사례</p>
       <strong id="inquiry-case-name"></strong>
       <a id="inquiry-case-link">사례 다시 보기 →</a>
@@ -142,7 +142,7 @@
   <a href="/privacy/">개인정보처리방침</a>
 </footer>
   <script src="/assets/js/star-inquiry-context.js?v=20261114-source-service" defer></script>
-  <script src="inquiry-handoff.js?v=20261018-1" defer></script>
+  <script src="inquiry-handoff.js?v=20261209-day100" defer></script>
   <script type="module">
 
     const SUPABASE_URL = "https://jhdcznxbebekgninpdnt.supabase.co";
@@ -239,8 +239,9 @@
         ? "service-case-" + caseId : null;
       const baseSource = caseSource || params.get("source") || null;
       const contextSource = window.HamStarContext?.source(baseSource) ?? baseSource;
-      let inquirySource = caseSource && contextSource?.startsWith("star-platform|")
-        ? caseSource + contextSource.slice("star-platform".length) : contextSource;
+      const retainOrigin = caseSource || (["day100-service", "day100-ending"].includes(baseSource) ? baseSource : null);
+      let inquirySource = retainOrigin && contextSource?.startsWith("star-platform|")
+        ? retainOrigin + contextSource.slice("star-platform".length) : contextSource;
       // Keep the selected service alongside the origin in the existing source field.
       // The notification displays 80 characters; retain origin, service, star and help first.
       const service = params.get("service");
