@@ -111,7 +111,17 @@
     }
     .price-note { margin-top: .65rem; font-size: .9rem; color: var(--muted); }
     .lead { margin-top: 1.3rem; max-width: 27em; font-size: clamp(1.06rem, 2vw, 1.25rem); }
-    .action { margin-top: 1.4rem; }
+    .photo-sample { margin-top: 1rem; }
+    .photo-sample summary {
+      width: fit-content;
+      padding: .55rem .35rem .55rem 0;
+      color: var(--green);
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .photo-sample figure { width: min(100%, 17rem); margin-top: .35rem; }
+    .photo-sample figcaption { margin: .5rem 0 0; color: var(--muted); font-size: .9rem; }
+    .action { margin-top: 1rem; }
     .chat-link {
       display: inline-flex;
       align-items: center;
@@ -136,7 +146,7 @@
     .timing { margin-top: .55rem; font-size: .875rem; color: var(--muted); }
     .quote { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .65rem; }
     .example { grid-area: example; width: min(100%, 21rem); justify-self: center; }
-    .example video {
+    .example video, .photo-sample video {
       display: block;
       width: 100%;
       height: auto;
@@ -184,11 +194,24 @@
       <p class="price-note">첫 세 주문에 적용하는 기본가 · 부가세 포함</p>
       <p class="lead">사장님이 가진 가게 사진으로 메뉴나 가게 소식을 전하는 릴스를 만들어 드려요.</p>
 
+      <details class="photo-sample" id="photo-reel-sample">
+        <summary>사진으로 만든 실제 릴스 보기</summary>
+        <figure>
+          <video controls playsinline preload="none" width="720" height="1280"
+            poster="/reels/mapobada-winter-poster.jpg" aria-label="마포바다 겨울 한 상 사진 릴스"
+            aria-describedby="photo-sample-description">
+            <source src="/reels/mapobada-winter.mp4" type="video/mp4">
+            <a href="/reels/mapobada-winter.mp4">마포바다 겨울 한 상 영상 보기</a>
+          </video>
+          <figcaption id="photo-sample-description">마포바다 ‘겨울 한 상’. 가게가 보내 준 겨울 메뉴 사진에 장면마다 한 문장씩 붙여 만든 릴스예요.</figcaption>
+        </figure>
+      </details>
+
       <div class="action">
         <a class="chat-link" href="https://pf.kakao.com/_xhiFiX/chat">
           카톡으로 상담하기 <span aria-hidden="true">↗</span>
         </a>
-        <p class="payment">알리고 싶은 메뉴나 소식을 알려주세요. 상담에서 가격과 완료일을 안내해 드립니다. 진행이 정해지면 계좌이체로 결제하실 수 있어요.</p>
+        <p class="payment">알리고 싶은 메뉴나 소식 한 가지만 먼저 알려주세요. 게시일이 정해졌다면 함께 적어 주세요. 상담에서 가격과 완료일을 안내해 드립니다. 진행이 정해지면 계좌이체로 결제하실 수 있어요.</p>
       </div>
     </section>
 
@@ -215,7 +238,6 @@
         <div><dt>영상</dt><dd>15~30초 세로 MP4 한 편 · 자막과 배경음악 포함</dd></div>
         <div><dt>작업</dt><dd>작업일 기준 5일 · 수정 1회</dd></div>
       </dl>
-      <a href="/reels/mapobada-winter.mp4">사진 릴스 사례 보기 · 마포바다 겨울 한 상</a>
       <p class="timing">사진과 문구를 모두 받은 날부터 계산하며, 답변을 기다리는 날은 작업일에서 뺍니다.</p>
       <a class="quote" href="/quote/">여러 편이나 더 큰 작업은 서면 견적 문의</a>
     </section>
@@ -241,5 +263,11 @@
       <a href="/privacy/">개인정보처리방침</a>
     </div>
   </footer>
+  <script>
+    const photoSample = document.getElementById('photo-reel-sample');
+    photoSample.addEventListener('toggle', () => {
+      if (!photoSample.open) photoSample.querySelector('video').pause();
+    });
+  </script>
 </body>
 </html>
