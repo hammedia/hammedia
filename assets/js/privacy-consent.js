@@ -239,10 +239,16 @@
       trackConversion("contact_click", { contact_type: "kakao" });
     } else if (url.hostname === "tally.so" && url.pathname === "/r/vGK44d") {
       trackConversion("contact_click", { contact_type: "form", form_id: "academy_interest" });
-    } else if (url.hostname === "hammedia-payment.vercel.app" && url.pathname.replace(/\/$/, "") === "/book") {
-      trackConversion("book_purchase_click", {
-        purchase_type: url.searchParams.get("gift") === "1" ? "gift" : "self",
-      });
+    } else {
+      const cardCheckout = url.origin === "https://hammedia-payment.vercel.app" &&
+        ["/book", "/book/ai-partner"].includes(url.pathname.replace(/\/$/, ""));
+      const englishBookCheckout = link.hasAttribute("data-book-paypal") &&
+        url.origin === "https://www.paypal.com" && url.pathname.startsWith("/ncp/payment/");
+      if (cardCheckout || englishBookCheckout) {
+        trackConversion("book_purchase_click", {
+          purchase_type: cardCheckout && url.searchParams.get("gift") === "1" ? "gift" : "self",
+        });
+      }
     }
   });
 
