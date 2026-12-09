@@ -17,6 +17,8 @@
   };
   const toolPath = location.pathname.replace(/index\.html$/, "").replace(/\/?$/, "/");
   const toolName = toolNames[toolPath];
+  const gameLocation = toolPath === "/examples/open-door-day-100/"
+    ? location.origin + toolPath : null;
   let toolVisitTracked = false;
   const allowedValues = new Set(["granted", "denied"]);
   const language = (document.documentElement.lang || "ko").toLowerCase();
@@ -78,6 +80,7 @@
       window.gtag = function () { window.dataLayer.push(arguments); };
     }
     window.gtag("js", new Date());
+    if (gameLocation) window.gtag("set", { page_location: gameLocation });
     window.gtag("config", measurementId, {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,

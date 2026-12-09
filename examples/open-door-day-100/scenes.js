@@ -103,15 +103,14 @@ export function matchCount(choices) {
   return scenes.reduce((count, scene, index) => count + Number(choices[index] === scene.fit), 0);
 }
 
-export function fromShare(search) {
-  const packed = new URLSearchParams(search).get("room");
+export function fromShare(params) {
+  const packed = params.get("room");
   return /^[01]{10}$/.test(packed ?? "") ? [...packed].map(Number) : null;
 }
 
 export function toShare(base, choices) {
   const url = new URL(base);
   url.search = "";
-  url.hash = "";
-  url.searchParams.set("room", choices.join(""));
+  url.hash = "room=" + choices.join("");
   return url.href;
 }

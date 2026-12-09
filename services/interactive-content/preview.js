@@ -1,9 +1,9 @@
-import { scenes } from "/examples/open-door-day-100/scenes.js";
+import { scenes } from "/examples/open-door-day-100/scenes.js?v=2";
 
 const directory = "/examples/open-door-day-100/assets/";
 const frames = [
   { file: "entry-storage.webp", alt: "수납장 옆 택배 상자 위에 장바구니를 내려놓는 서윤" },
-  { file: "entry-seat.webp", alt: "현관 옆 선반의 내려놓는 자리를 쓰는 서윤" },
+  { file: "entry-seat.webp", alt: "우산과 열쇠를 둘 자리가 마련된 현관에서 신발을 신는 서윤" },
 ];
 const group = document.querySelector("#sample-choices");
 const buttons = [...group.querySelectorAll("button")];

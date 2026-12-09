@@ -1,4 +1,4 @@
-import { afterArt, alternateArt, chapters, cover, fromShare, matchCount, maxRounds, scenes, sheets, toShare } from "./scenes.js";
+import { afterArt, alternateArt, chapters, cover, fromShare, matchCount, maxRounds, scenes, sheets, toShare } from "./scenes.js?v=2";
 
 const main = document.querySelector("#main");
 const modal = document.querySelector("#modal");
@@ -17,6 +17,8 @@ let typingFrame;
 let modalOpener;
 const effects = new Map();
 const asset = (name) => `./assets/${name}`;
+const shareParams = new URLSearchParams(location.hash.slice(1));
+const legacyParams = new URLSearchParams(location.search);
 const sceneTimers = new Set();
 const pacing = {
   briefText: 170,
@@ -185,7 +187,10 @@ function prefetch() {
 }
 
 function clearedAddress() {
-  if (new URLSearchParams(location.search).has("room")) history.replaceState(null, "", location.pathname);
+  const current = new URL(location.href);
+  if (new URLSearchParams(current.hash.slice(1)).has("room")) current.hash = "";
+  current.searchParams.delete("room");
+  if (current.href !== location.href) history.replaceState(null, "", current);
 }
 
 function home(focus = true) {
@@ -548,12 +553,12 @@ main.addEventListener("click", (event) => {
 });
 
 syncAudioButton();
-const shared = fromShare(location.search);
+const shared = fromShare(shareParams) ?? fromShare(legacyParams);
 if (shared) {
   choices = shared;
   summary();
 } else {
-  if (new URLSearchParams(location.search).has("room")) {
+  if (shareParams.has("room") || legacyParams.has("room")) {
     clearedAddress();
     notice.textContent = "이 결과 주소를 열 수 없어 시작 화면을 보여 드려요.";
   }
