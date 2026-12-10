@@ -73,6 +73,24 @@
     next.addEventListener('click', () => render((current + 1) % steps.length));
   }
 
+  const shopSignPrompt = document.getElementById('shop-sign-prompt');
+  if (shopSignPrompt) {
+    const copyButton = document.getElementById('shop-sign-copy');
+    const copyStatus = document.getElementById('shop-sign-status');
+    copyButton.hidden = false;
+    shopSignPrompt.addEventListener('input', () => { copyStatus.textContent = ''; });
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(shopSignPrompt.value);
+        copyStatus.textContent = '문장을 복사했습니다.';
+      } catch {
+        shopSignPrompt.focus();
+        shopSignPrompt.select();
+        copyStatus.textContent = '문장을 선택했습니다. 복사 메뉴를 눌러 주세요.';
+      }
+    });
+  }
+
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const revealTargets = document.querySelectorAll('.evidence-card, .hour-flow li, .method-steps article');
   revealTargets.forEach((target) => target.setAttribute('data-reveal', ''));
