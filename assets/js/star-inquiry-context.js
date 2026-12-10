@@ -58,11 +58,12 @@
   function source(base){
     const c=get();
     if(!c || !c.include)return base;
-    // Keep the validated video campaign source when it fits the existing 69-character source contract.
+    // Preserve known campaign sources within the existing 69-character source contract.
     const menuSource=/^service-menu-(video|page|document|monthly|automation)$/.test(base||'');
     const videoSource=/^video-[a-z0-9_-]{1,30}$/.test(base||'');
+    const academySource=/^academy-(workshop(-hero|-youtube-10min)?|classroom-workshop|shop-sign-practice)$/.test(base||'');
     const homeSource=base==='home-featured';
-    const prefix=menuSource||videoSource||homeSource?base:'star-platform';
+    const prefix=menuSource||videoSource||academySource||homeSource?base:'star-platform';
     const star='|s='+c.star;
     const article='|a='+(c.article?CODES[c.star][c.article]:'room');
     const help='|h='+c.help;
