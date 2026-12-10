@@ -24,6 +24,15 @@
   }
   const productVideoSources=['video-product-structure','naver-heypcb-product-explainer'];
   const productExperience=source==='video-propeller-experience';
+  if(source==='video-audio-product-series'){
+    document.getElementById('form-title').textContent='제품 숏폼 제작 문의';
+    document.getElementById('inquiry-example').textContent='먼저 보여 줄 제품 하나와 손님이 자주 묻는 질문을 적어 주세요. 공개 가능한 제품 사진이나 소개 영상이 있다면 아래에 함께 적어 주세요.';
+    const examplesLink=document.getElementById('inquiry-examples-link');
+    examplesLink.href='/services/#case-audio-product-series';
+    examplesLink.textContent='오디오 제품 숏폼 사례 다시 보기 →';
+    document.getElementById('q1').placeholder='예: 스피커를 책상에 두면 어떤 크기인지 사진과 영상으로 설명하고 싶습니다';
+    document.getElementById('q2').placeholder='예: 유튜브 쇼츠에 올릴 제품 소개 영상 1편';
+  }
   if(productVideoSources.includes(source)||productExperience){
     document.getElementById('form-title').textContent=productExperience?'제품 설명 영상·체험 문의':'제품 설명 영상 문의';
     document.getElementById('inquiry-example').textContent='고객에게 보여 주고 싶은 제품의 동작이나 구조를 한 가지 적어 주세요. 공개할 수 있는 사진이나 제품 소개 페이지가 있다면 아래에 함께 적어 주세요.';
