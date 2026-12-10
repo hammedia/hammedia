@@ -4,6 +4,16 @@
   const names={video:'영상 제작',page:'소개 페이지',document:'문서·책 편집',monthly:'월간 운영',automation:'반복 업무 정리'};
   const params=new URLSearchParams(location.search);
   const source=params.get('source')||'';
+  const shopWebsiteSources=['home-featured','naver-restaurant-homepage-guide'];
+  if(shopWebsiteSources.includes(source)){
+    document.getElementById('form-title').textContent='가게 홈페이지 문의';
+    document.getElementById('inquiry-example').textContent='손님이 홈페이지에서 먼저 확인했으면 하는 것을 한 가지 적어 주세요. 지금 쓰는 메뉴판이나 예약 주소가 있다면 함께 적어 주세요.';
+    document.getElementById('q1').placeholder='예: 모임 손님이 인원과 예산을 고르면 한 상 가격을 볼 수 있게 하고 싶습니다';
+    document.getElementById('q2').placeholder='예: 메뉴와 가격을 보고 네이버 예약으로 갈 수 있는 모바일 홈페이지';
+    const examplesLink=document.getElementById('inquiry-examples-link');
+    examplesLink.href='/services/#web-mapobada';
+    examplesLink.textContent='마포바다 홈페이지 사례 다시 보기 →';
+  }
   const academyLinks={
     'academy-workshop':'/academy/',
     'academy-workshop-hero':'/academy/',
