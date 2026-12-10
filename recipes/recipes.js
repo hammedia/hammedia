@@ -26,7 +26,9 @@
         btn.textContent = ok ? '복사했어요' : '선택됐어요 · 길게 눌러 복사';
         if (ok) btn.dataset.done = '1';
         setTimeout(() => { btn.textContent = label; delete btn.dataset.done; }, 2200);
-        track('recipe_prompt_copy', { step: box.dataset.step || '' });
+        const step = box.dataset.step || '';
+        track('recipe_prompt_copy', { step });
+        if (ok) track('recipe_prompt_copied', { step });
       });
     }
     if (more && pre) {
