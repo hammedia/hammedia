@@ -361,7 +361,7 @@ function summary() {
         <p>식탁과 아일랜드, 수납과 동선처럼 고객이 고민하는 장면을 알려주세요. 고객이 직접 골라 보고 상담으로 이어지는 웹 체험을 함께 만듭니다.</p>
       </div>
       <div class="production-links">
-        <a class="primary" href="/quote/?source=day100-ending#quote-form" data-interactive-inquiry>우리 고객을 위한 체험 만들기 <span aria-hidden="true">↗</span></a>
+        <a class="primary" href="/quote/?source=day100-ending#quote-request-form" data-interactive-inquiry>우리 고객을 위한 체험 만들기 <span aria-hidden="true">↗</span></a>
         <a class="production-more" href="/services/interactive-content/#interactive-use-title">체험형 콘텐츠 제작 범위 보기</a>
       </div>
     </div>
