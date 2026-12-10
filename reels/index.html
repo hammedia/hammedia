@@ -20,7 +20,7 @@
   <meta property="og:image:alt" content="마포바다 사진 릴스 ‘겨울 한 상’의 제철 해산물 차림">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Service", "name": "가게 사진 릴스 제작", "serviceType": "릴스·숏폼 영상 제작", "url": "https://hammedia.co.kr/reels/", "description": "가게 사진 4~8장으로 15~30초 세로 릴스 한 편을 만듭니다. 자막과 배경음악 포함, 작업일 5일, 수정 1회.", "provider": {"@type": "Organization", "name": "HAM MEDIA", "url": "https://hammedia.co.kr/"}, "areaServed": "KR"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "어떤 사진을 보내면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "가게 사진 4~8장이면 됩니다. 음식점이라면 테이블에 다 차린 모습, 손님이 궁금해할 메뉴 한 가지의 가까운 모습, 처음 오는 분이 알아볼 가게 입구를 권합니다. 초점이 맞고 지금도 실제로 내는 메뉴의 사진이면 좋습니다."}}, {"@type": "Question", "name": "무엇을 받게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "15~30초 세로 MP4 한 편입니다. 자막과 배경음악이 들어가며, 넣을 문구는 최대 4개까지 받습니다."}}, {"@type": "Question", "name": "얼마나 걸리나요?", "acceptedAnswer": {"@type": "Answer", "text": "사진과 문구를 모두 받은 날부터 작업일 기준 5일이고, 수정은 1회 포함입니다. 답변을 기다리는 날은 작업일에서 뺍니다."}}, {"@type": "Question", "name": "가격은 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "한 편 59,000원부터이며 부가세 포함입니다. 첫 세 주문에 적용하는 기본가이고, 여러 편이나 더 큰 작업은 서면 견적으로 안내합니다."}}, {"@type": "Question", "name": "사진이 아직 준비되지 않았어요.", "acceptedAnswer": {"@type": "Answer", "text": "첫 문의는 사진이 다 준비되지 않아도 됩니다. 현장 촬영과 인터뷰는 가게와 촬영 내용에 맞춰 별도로 견적을 안내합니다."}}]}]</script>
-  <script src="/assets/js/privacy-consent.js" data-measurement-id="G-TEBKMGWPQS" defer></script>
+  <script src="/assets/js/privacy-consent.js?v=20261210-reels-order" data-measurement-id="G-TEBKMGWPQS" defer></script>
   <style>
     @font-face {
       font-family: Pretendard;
@@ -122,6 +122,7 @@
     .photo-sample figure { width: min(100%, 17rem); margin-top: .35rem; }
     .photo-sample figcaption { margin: .5rem 0 0; color: var(--muted); font-size: .9rem; }
     .action { margin-top: 1rem; }
+    .action-choice { display: flex; flex-wrap: wrap; gap: .55rem; }
     .chat-link {
       display: inline-flex;
       align-items: center;
@@ -136,6 +137,12 @@
       text-decoration: none;
     }
     .chat-link:hover { background: var(--green-deep); }
+    .chat-link--secondary {
+      border: 1px solid var(--green);
+      background: transparent;
+      color: var(--green);
+    }
+    .chat-link--secondary:hover { background: #e8eee8; }
     .payment { max-width: 31em; margin-top: .55rem; font-size: .9rem; color: var(--muted); }
     .scope { grid-area: scope; padding-top: 1.1rem; border-top: 1px solid var(--line); }
     .scope h2, .example h2 { font-size: 1.2rem; font-weight: 500; line-height: 1.4; }
@@ -173,6 +180,13 @@
     }
     @media (max-width: 24.5rem) {
       .chat-link { width: 100%; }
+      .action-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .action-choice .chat-link {
+        gap: .25em;
+        padding-inline: .45rem;
+        font-size: .875rem;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -192,7 +206,7 @@
         <span class="price">59,000원부터</span>
       </h1>
       <p class="price-note">첫 세 주문에 적용하는 기본가 · 부가세 포함</p>
-      <p class="lead">사장님이 가진 가게 사진으로 메뉴나 가게 소식을 전하는 릴스를 만들어 드려요.</p>
+      <p class="lead">가게 사진 4~8장으로 메뉴나 가게 소식을 담은 15~30초 릴스를 만들어 드려요.</p>
 
       <details class="photo-sample" id="photo-reel-sample">
         <summary>사진으로 만든 실제 릴스 보기</summary>
@@ -208,12 +222,12 @@
       </details>
 
       <div class="action">
-        <a class="chat-link" href="https://pf.kakao.com/_xhiFiX/chat">
-          카톡으로 상담하기 <span aria-hidden="true">↗</span>
-        </a>
-        <p class="payment">알리고 싶은 메뉴나 소식 한 가지만 먼저 알려주세요. 게시일이 정해졌다면 함께 적어 주세요. 상담에서 가격과 완료일을 안내해 드립니다. 진행이 정해지면 계좌이체로 결제하실 수 있어요.</p>
-        <a class="quote" href="https://kmong.com/gig/867096" aria-describedby="market-order-note">크몽에서 한 편 주문하기 <span aria-hidden="true">↗</span></a>
-        <p class="payment" id="market-order-note">가게 사진 4~8장과 넣을 문구를 준비해 주세요. 사진과 문구가 모두 모인 날부터 5작업일이며, 크몽 구매 수수료는 주문 화면에 표시됩니다.</p>
+        <div class="action-choice">
+          <a class="chat-link" href="https://kmong.com/gig/867096" aria-describedby="market-order-note">크몽에서 한 편 주문하기 <span aria-hidden="true">↗</span></a>
+          <a class="chat-link chat-link--secondary" href="https://pf.kakao.com/_xhiFiX/chat" aria-describedby="chat-order-note">카톡으로 상담하기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="payment" id="market-order-note">사진과 넣을 문구를 보내면 5작업일. 크몽 구매 수수료는 주문 화면에서 확인하세요.</p>
+        <p class="payment" id="chat-order-note">사진이나 문구 준비 전이라면 알리고 싶은 메뉴와 희망 게시일을 먼저 알려 주세요. 카톡 상담으로 진행이 정해지면 계좌이체로 결제하실 수 있어요.</p>
       </div>
     </section>
 

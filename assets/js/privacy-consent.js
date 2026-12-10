@@ -265,6 +265,8 @@
       trackConversion("contact_click", { contact_type: "email" });
     } else if (location.pathname === "/reels/" && url.origin === "https://pf.kakao.com" && url.pathname === "/_xhiFiX/chat") {
       trackConversion("contact_click", { contact_type: "kakao" });
+    } else if (location.pathname === "/reels/" && url.origin === "https://kmong.com" && url.pathname === "/gig/867096") {
+      trackConversion("marketplace_product_click", { marketplace: "kmong", product: "photo_reels" });
     } else if (url.hostname === "tally.so" && url.pathname === "/r/vGK44d") {
       trackConversion("contact_click", { contact_type: "form", form_id: "academy_interest" });
     } else {
