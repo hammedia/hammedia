@@ -23,6 +23,33 @@
     document.getElementById('q3').placeholder='예: 매장 직원 8명, 각자 노트북 사용';
     document.getElementById('q5').placeholder='예: 1월 둘째 주 평일 오후';
   }
+  const editingCases={
+    'video-services-editing':{
+      title:'촬영해 둔 자료 편집 문의',
+      example:'예: 휴대폰으로 촬영한 매장 영상과 사진을 30초 소개 영상으로 만들고 싶습니다',
+      href:'/services/#case-existing-footage'
+    },
+    'video-expert-interview':{
+      title:'촬영해 둔 인터뷰 편집 문의',
+      example:'예: 40분 인터뷰에서 손님이 자주 묻는 질문을 골라 3분 영상으로 만들고 싶습니다',
+      href:'/services/#case-expert-interview'
+    },
+    'video-material-reuse':{
+      title:'여러 채널에 쓸 영상 편집 문의',
+      example:'예: 같은 행사 영상에서 홈페이지용 영상과 인스타 릴스 한 편을 만들고 싶습니다',
+      href:'/services/#content-flow'
+    }
+  };
+  if(Object.hasOwn(editingCases,source)){
+    const editingCase=editingCases[source];
+    document.getElementById('form-title').textContent=editingCase.title;
+    document.getElementById('inquiry-example').textContent='이미 가진 영상·사진과 만들고 싶은 결과를 한 줄로 적어 주세요. 원본 분량과 희망 공개일은 아는 만큼 적어 주세요.';
+    document.getElementById('q1').placeholder=editingCase.example;
+    document.getElementById('q4').placeholder='예: 인터뷰 영상 40분, 외부 공개에서 빼야 할 장면 2곳';
+    const examplesLink=document.getElementById('inquiry-examples-link');
+    examplesLink.href=editingCase.href;
+    examplesLink.textContent='보고 온 편집 사례 다시 보기 →';
+  }
   const productVideoSources=['video-product-structure','naver-heypcb-product-explainer'];
   const productExperience=source==='video-propeller-experience';
   if(source==='video-audio-product-series'){
