@@ -994,7 +994,7 @@ function buildRoomHouse() {
   }
 
   function syncArticleHash(articleId = "") {
-    if (referenceRouting && routingReady) return;
+    if (referenceRouting) return;
     const currentArticleId = decodeURIComponent(window.location.hash.replace(/^#/, ""));
 
     if (!articleId) {
@@ -1665,6 +1665,7 @@ function buildRoomHouse() {
       if (photo) return { type: "photo", id: photo[1], index: Number(photo[2]) - 1, depth: 0 };
       const target = document.getElementById(hash);
       if (recordLinks && photoFigures.includes(target)) return { type: "photo", id: photoPanel.id, index: photoFigures.indexOf(target), photoId: target.id, depth: 0 };
+      if (articlePanels.includes(target)) return { type: "article", id: hash, depth: 0 };
       const parentArticle = target?.closest(".room-article-panel");
       if (parentArticle && target !== parentArticle && articlePanels.includes(parentArticle)) {
         return { type: "article", id: parentArticle.id, anchor: hash, depth: 0 };
@@ -1673,7 +1674,6 @@ function buildRoomHouse() {
       if (parentPanel && target !== parentPanel && panels.includes(parentPanel)) {
         return { type: "panel", id: parentPanel.id, anchor: hash, depth: 0 };
       }
-      if (articlePanels.some(panel => panel.id === hash)) return { type: "article", id: hash, depth: 0 };
       if (panels.some(panel => panel.id === hash)) return { type: "panel", id: hash, depth: 0 };
       if (target?.matches("[data-star-experience]")) return { type: "anchor", id: hash, depth: 0 };
       return { type: "home", depth: 0 };
