@@ -71,6 +71,21 @@
     }
   }
 
+  function getGameCampaign() {
+    if (!gameLocation) return {};
+    const params = new URLSearchParams(location.search);
+    const source = params.get("utm_source");
+    if (params.get("utm_campaign") !== "day100_20261210" ||
+        params.get("utm_medium") !== "social" ||
+        !["x", "threads"].includes(source)) return {};
+    // Send only fixed labels for the published campaign, never the raw URL.
+    return {
+      campaign_source: source,
+      campaign_medium: "social",
+      campaign_name: "day100_20261210",
+    };
+  }
+
   function loadAnalytics() {
     if (measurementId) window[`ga-disable-${measurementId}`] = false;
     if (!measurementId) return;
@@ -86,6 +101,7 @@
     window.gtag("js", new Date());
     if (gameLocation) window.gtag("set", { page_location: gameLocation });
     window.gtag("config", measurementId, {
+      ...getGameCampaign(),
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
     });
