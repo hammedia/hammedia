@@ -113,6 +113,7 @@ h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.12;letter-spacing:0}h2{font-famil
 .demo-actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:18px 0}.demo-actions button{font:inherit;cursor:pointer}.demo-actions .primary-action{border:0;font-weight:700}.demo-actions .text-action{border:0;background:none;color:var(--ink);min-height:44px;text-decoration:underline}
 #demo-finish{border-top:1px solid var(--line);padding-top:24px}#demo-finish .try-note{margin-top:16px}
 .entry-more{display:flex;flex-wrap:wrap;gap:12px 26px;padding-block:20px;border-top:1px solid var(--line)}.entry-more a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-underline-offset:4px}
+.workbook-order{display:inline-flex;align-items:center;min-height:44px}
 .entry-reference summary{cursor:pointer;padding-block:16px;min-height:44px}.entry-reference .hero-quote{min-height:0;max-width:740px;padding-block:24px}
 .try-scene button:focus-visible,.try-scene a:focus-visible,.entry-return a:focus-visible{outline:3px solid var(--accent-deep);outline-offset:4px}
 @media(max-width:760px){.hero.hero-entry{padding-block:26px}.hero-entry h1{font-size:clamp(1.9rem,8.2vw,2.6rem)}.scene-choices{grid-template-columns:1fr;gap:12px}.scene-choices button{padding:16px}.try-scene{padding-top:28px}.demo-line p{font-size:17px}.demo-actions{display:grid}.entry-more{display:grid;gap:4px}}

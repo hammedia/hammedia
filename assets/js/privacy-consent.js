@@ -257,7 +257,8 @@
   }
 
   const marketplaceProducts = {
-    "/reels/": { "/gig/867096": "photo_reels" },
+    "/reels/": { "/gig/867096": "photo_reels", "/gig/903166": "menu_board" },
+    "/academy/": { "/gig/900337": "book_design" },
     "/services/": { "/gig/903166": "menu_board", "/gig/900337": "book_design" },
   };
 
