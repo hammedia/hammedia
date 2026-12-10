@@ -57,10 +57,16 @@
       title:'여러 채널에 쓸 영상 편집 문의',
       example:'예: 같은 행사 영상에서 홈페이지용 영상과 인스타 릴스 한 편을 만들고 싶습니다',
       href:'/services/#content-flow'
+    },
+    'video-work-NjKU_TtXC8I':{
+      title:'가지고 있는 영상 편집 문의',
+      example:'예: 촬영해 둔 골프 연습 영상에서 공 맞는 소리를 살려 짧은 소개 영상으로 만들고 싶습니다',
+      href:'/services/#case-lee-music-video'
     }
   };
-  if(Object.hasOwn(editingCases,source)){
-    const editingCase=editingCases[source];
+  const editingCaseSource=source==='threads-music-video'?'video-work-NjKU_TtXC8I':source;
+  if(Object.hasOwn(editingCases,editingCaseSource)){
+    const editingCase=editingCases[editingCaseSource];
     document.getElementById('form-title').textContent=editingCase.title;
     document.getElementById('inquiry-example').textContent='이미 가진 영상·사진과 만들고 싶은 결과를 한 줄로 적어 주세요. 원본 분량과 희망 공개일은 아는 만큼 적어 주세요.';
     document.getElementById('q1').placeholder=editingCase.example;
