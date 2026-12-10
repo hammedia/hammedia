@@ -256,17 +256,26 @@
     trackConversion("tool_visit", { tool_name: toolName, tool_path: toolPath });
   }
 
+  const marketplaceProducts = {
+    "/reels/": { "/gig/867096": "photo_reels" },
+    "/services/": { "/gig/903166": "menu_board", "/gig/900337": "book_design" },
+  };
+
   document.addEventListener("click", (event) => {
     const link = event.target.closest?.("a[href]");
     if (!link) return;
     let url;
     try { url = new URL(link.href, location.href); } catch { return; }
+    const pagePath = location.pathname.replace(/\/index\.html$/, "/");
+    const marketplaceProduct = url.origin === "https://kmong.com"
+      ? marketplaceProducts[pagePath]?.[url.pathname]
+      : null;
     if (url.protocol === "mailto:") {
       trackConversion("contact_click", { contact_type: "email" });
     } else if (location.pathname === "/reels/" && url.origin === "https://pf.kakao.com" && url.pathname === "/_xhiFiX/chat") {
       trackConversion("contact_click", { contact_type: "kakao" });
-    } else if (location.pathname === "/reels/" && url.origin === "https://kmong.com" && url.pathname === "/gig/867096") {
-      trackConversion("marketplace_product_click", { marketplace: "kmong", product: "photo_reels" });
+    } else if (marketplaceProduct) {
+      trackConversion("marketplace_product_click", { marketplace: "kmong", product: marketplaceProduct });
     } else if (url.hostname === "tally.so" && url.pathname === "/r/vGK44d") {
       trackConversion("contact_click", { contact_type: "form", form_id: "academy_interest" });
     } else {
