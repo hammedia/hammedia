@@ -8,13 +8,20 @@
     mapobada:{name:'마포바다 홈페이지',href:'/services/#web-mapobada',text:'마포바다 홈페이지 사례를 보고 문의합니다.\n우리 가게의 소개와 메뉴, 찾아오는 길을 한곳에서 볼 수 있는 웹사이트를 만들고 싶습니다.'},
     hammedia:{name:'HAM MEDIA 자사 홈페이지',href:'/services/#web-hammedia',text:'HAM MEDIA 자사 홈페이지 사례를 보고 문의합니다.\n글과 작업 사례를 살리면서 서비스와 문의로 이어지는 웹사이트를 만들고 싶습니다.'}
   };
+  const recipes={
+    'recipe-old-photo-restore':{name:'AI 실전 레시피 · 오래된 가족사진 복원',href:'/recipes/old-photo-restore/',text:'사진 복원 레시피를 보고 문의합니다.\n복원하고 싶은 사진: [장수, 흑백/컬러, 손상 정도]\n원하는 결과: [복원본 파일 / 앨범 / 가족 영상]'},
+    'recipe-dog-emoticon':{name:'AI 실전 레시피 · 강아지 이모티콘',href:'/recipes/dog-emoticon/',text:'강아지 이모티콘 레시피를 보고 문의합니다.\n만들고 싶은 것: [표정 그림 / 반려동물 영상 / 가게 마스코트]'},
+    'recipe-store-photo-reels':{name:'AI 실전 레시피 · 가게 사진으로 홍보',href:'/recipes/store-photo-reels/',text:'가게 홍보 레시피를 보고 문의합니다.\n업종과 알리고 싶은 소식: [예: 횟집, 겨울 메뉴]\n가지고 있는 사진·영상: [대략 몇 장]'},
+    'recipe-hub':{name:'AI 실전 레시피',href:'/recipes/',text:''}
+  };
   const caseId=params.get('case');
   const experience=['day100-service','day100-ending'].includes(source);
+  const recipe=Object.hasOwn(recipes,source)?recipes[source]:null;
   const caseStudy=experience?{
     name:'〈문을 열고, 백일〉 체험형 콘텐츠',
     href:source==='day100-ending'?'/examples/open-door-day-100/':'/services/interactive-content/',
     text:''
-  }:params.get('service')==='page'&&Object.hasOwn(cases,caseId||'')?cases[caseId]:null;
+  }:recipe?recipe:params.get('service')==='page'&&Object.hasOwn(cases,caseId||'')?cases[caseId]:null;
   const selected=source.replace(/^service-menu-/,'');
   const service=source.startsWith('service-menu-')&&Object.hasOwn(names,selected);
   const star=window.HamStarContext?.get();
@@ -29,7 +36,7 @@
     return;
   }
   draft=draft?.version===1?draft:{version:1,drafts:[]};
-  const signature=(window.HamStarContext?.signature(star)||'')+(experience?'|experience=day100':caseStudy?'|case='+caseId:'');
+  const signature=(window.HamStarContext?.signature(star)||'')+(experience?'|experience=day100':recipe?'|recipe='+source:caseStudy?'|case='+caseId:'');
   const original=caseStudy?caseStudy.text:service?draft.drafts.find(row=>Array.isArray(row)&&row[0]===selected)?.[1]:'';
   const caseBox=document.getElementById('inquiry-case');
   if(caseStudy&&caseBox){

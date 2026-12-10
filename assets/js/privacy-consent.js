@@ -14,6 +14,10 @@
     "/tools/dev-literacy/": "dev_literacy",
     "/tools/experience-sheet/": "experience_sheet",
     "/tools/golf-lessons/": "golf_lessons",
+    "/recipes/": "recipes_hub",
+    "/recipes/old-photo-restore/": "recipe_old_photo_restore",
+    "/recipes/dog-emoticon/": "recipe_dog_emoticon",
+    "/recipes/store-photo-reels/": "recipe_store_photo_reels",
   };
   const toolPath = location.pathname.replace(/index\.html$/, "").replace(/\/?$/, "/");
   const toolName = toolNames[toolPath];

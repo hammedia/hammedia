@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f3330">
+  <title>오래된 가족사진 AI 복원 방법 · 사진 복원 프롬프트 무료 | HAM MEDIA AI 실전 레시피</title>
+  <meta name="description" content="접히고 긁히고 바랜 옛날 가족사진을 AI로 복원하는 방법. 얼굴이 바뀌지 않게 하는 사진 복원 프롬프트를 무료로 드리고, 직접 시험한 전후 결과와 넘어진 곳까지 보여 드립니다.">
+  <link rel="canonical" href="https://hammedia.co.kr/recipes/old-photo-restore/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HAM MEDIA">
+  <meta property="og:title" content="옛날 가족사진, 얼굴은 그대로 두고 상처만 지우기">
+  <meta property="og:description" content="사진 복원 프롬프트 무료 · 직접 시험한 전후 결과와 AI가 몰래 바꾸는 것 확인법">
+  <meta property="og:url" content="https://hammedia.co.kr/recipes/old-photo-restore/">
+  <meta property="og:image" content="https://hammedia.co.kr/recipes/assets/restore-after.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/tools/logo_10.png">
+  <link rel="stylesheet" href="/assets/css/recipes.css?v=20261210b">
+  <script src="/assets/js/privacy-consent.js?v=20261210-recipes" data-measurement-id="G-TEBKMGWPQS"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"HowTo","name":"오래된 가족사진 AI로 복원하기","description":"얼굴·표정·구도는 그대로 두고 접힘·긁힘·얼룩·변색만 지우는 AI 사진 복원 방법","totalTime":"PT15M","tool":[{"@type":"HowToTool","name":"이미지 편집이 되는 AI 채팅(예: ChatGPT, Gemini)"},{"@type":"HowToTool","name":"휴대폰 스캔 앱 또는 스캐너"}],"supply":[{"@type":"HowToSupply","name":"내가 사용해도 되는 가족사진 1장"}],"step":[{"@type":"HowToStep","name":"사진을 평평하게 찍거나 스캔하기","text":"빛 반사 없이 사진 전체가 보이게 정면에서 찍습니다."},{"@type":"HowToStep","name":"손상 위치를 적기","text":"접힘, 긁힘, 얼룩, 찢김, 바랜 색이 어디에 있는지 한 줄씩 적습니다."},{"@type":"HowToStep","name":"복원 프롬프트에 넣기","text":"프롬프트의 대괄호를 채우고 사진과 함께 AI에 넣습니다."},{"@type":"HowToStep","name":"원본과 겹쳐 확인하기","text":"얼굴을 같은 위치로 잘라 나란히 보고, 달라진 것이 있으면 한 가지만 고쳐 다시 만듭니다."}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"AI 사진 복원은 무료로 할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"이미지 편집이 되는 AI 채팅 서비스 중 무료 사용량이 있는 곳에서 시도할 수 있습니다. 하루 횟수와 화질은 서비스마다 다릅니다."}},{"@type":"Question","name":"복원하면 얼굴이 바뀌지 않나요?","acceptedAnswer":{"@type":"Answer","text":"그냥 '복원해줘'라고 하면 AI가 얼굴을 더 매끈하게 바꾸는 일이 생깁니다. 그대로 둘 것을 목록으로 적은 프롬프트를 쓰고, 결과를 원본과 같은 위치로 잘라 나란히 확인하세요."}},{"@type":"Question","name":"흑백 사진을 컬러로 바꿔도 되나요?","acceptedAnswer":{"@type":"Answer","text":"할 수 있지만 AI가 고른 색은 실제 색이 아닐 수 있습니다. 복원본과 따로 '추정 채색본'으로 저장하고, 가족이 기억하는 색만 확정하세요."}}]}
+  </script>
+</head>
+<body class="recipe-page" data-recipe="old-photo-restore">
+  <a class="r-skip" href="#main">본문으로 이동</a>
+  <header class="r-wrap r-nav">
+    <a href="/"><img src="/assets/tools/logo_10.png" alt="" width="34" height="34"> HAM MEDIA</a>
+    <nav aria-label="주요 메뉴">
+      <a href="/recipes/">AI 실전 레시피</a>
+      <a href="/tools/prompt-gallery/">프롬프트 갤러리</a>
+      <a href="/book/ai-partner/">책</a>
+      <a href="/quote/?source=recipe-old-photo-restore#quote-form" data-recipe-action="nav_quote">맡기기</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="r-wrap"><p class="r-crumb"><a href="/recipes/">AI 실전 레시피</a> › 오래된 가족사진 복원</p></div>
+    <section class="r-wrap r-hero" aria-labelledby="title">
+      <div>
+        <p class="r-label">AI 실전 레시피 · 사진 복원</p>
+        <h1 id="title">옛날 가족사진,<br>얼굴은 그대로 두고<br>상처만 지우기</h1>
+        <p class="r-lede">“복원해줘” 한마디면 AI는 얼굴까지 고쳐 버립니다. 무엇을 그대로 둘지 먼저 적어 주는 사진 복원 프롬프트로, 우리 가족 그 사람 그 순간을 지킵니다.</p>
+        <ul class="r-facts">
+          <li><b>준비</b>사진 1장</li>
+          <li><b>시간</b>약 15분</li>
+          <li><b>비용</b>무료 사용량 안에서 가능</li>
+        </ul>
+        <div class="r-hero-actions">
+          <a class="r-btn" href="#steps">지금 따라 하기</a>
+          <a class="r-btn ghost" href="#prompt">프롬프트 바로 복사</a>
+        </div>
+      </div>
+      <figure class="r-result">
+        <div class="r-compare">
+          <figure><img src="/recipes/assets/restore-before.webp" width="960" height="723" alt="접힌 자국, 물얼룩, 찢긴 모서리가 있고 붉게 바랜 1970년대풍 가족사진"><span>복원 전</span></figure>
+          <figure><img src="/recipes/assets/restore-after.webp" width="960" height="723" alt="같은 가족사진에서 접힘과 얼룩이 지워지고 색이 돌아온 복원 결과" fetchpriority="high"><span>복원 후</span></figure>
+        </div>
+        <figcaption><b>HAM MEDIA가 2026년 12월 10일 이 페이지의 프롬프트로 직접 시험한 결과입니다.</b> 실제 가족의 사진을 쓰지 않으려고 입력 사진은 AI로 만든 가상 인물의 손상 사진입니다.</figcaption>
+      </figure>
+    </section>
+
+    <section class="r-section r-soft" aria-labelledby="prep-title">
+      <div class="r-wrap">
+        <p class="r-label">시작 전에</p>
+        <h2 id="prep-title">준비물은 세 가지</h2>
+        <dl class="r-prep">
+          <div><dt>사진</dt><dd>내가 쓸 수 있는 가족사진 1장. 다른 사람이 나온 사진이면 가족에게 먼저 물어보세요. 사진을 AI에 올리는 순간 그 회사 서버로 보내진다는 점도 기억하세요.</dd></div>
+          <div><dt>AI</dt><dd>사진을 넣고 고칠 수 있는 AI 채팅. ChatGPT, Gemini처럼 이미지 편집이 되는 곳이면 됩니다. 무료 사용량과 화질은 서비스마다 다릅니다.</dd></div>
+          <div><dt>확인할 눈</dt><dd>원본과 결과를 나란히 볼 휴대폰 사진 앱. 마지막 확인은 AI가 아니라 그 얼굴을 아는 사람이 합니다.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="r-section" id="steps" aria-labelledby="steps-title">
+      <div class="r-narrow">
+        <p class="r-label">따라 하기</p>
+        <h2 id="steps-title">네 단계면 됩니다</h2>
+        <ol class="r-steps">
+          <li>
+            <h3>사진을 평평하게 찍습니다</h3>
+            <p>액자에서 꺼내 밝은 창가에서 정면으로 찍습니다. 형광등 반사가 생기면 각도를 조금 바꾸세요. 휴대폰 메모 앱이나 스캔 앱의 ‘문서 스캔’ 기능을 쓰면 비뚤어진 사진도 반듯하게 펴 줍니다.</p>
+            <p class="r-tip">반사광은 AI가 ‘손상’이 아니라 ‘원래 있던 빛’으로 읽습니다. 찍을 때 없애는 게 가장 쉽습니다.</p>
+          </li>
+          <li>
+            <h3>상처가 어디 있는지 적습니다</h3>
+            <p>“오른쪽 위 대각선으로 접힌 자국, 왼쪽 아래 갈색 물얼룩, 전체에 잔긁힘, 붉게 바램”처럼 위치와 종류를 한 줄로 씁니다. 몇 명이 나오는지도 셉니다. 우리 시험 사진에는 이렇게 적었습니다.</p>
+          </li>
+          <li id="prompt">
+            <h3>프롬프트의 대괄호만 채워 사진과 함께 넣습니다</h3>
+            <p>아래 프롬프트를 복사해 <b>[ ]</b> 안만 바꾸세요. 나머지 ‘그대로 둘 것’ 목록은 지우지 않는 게 핵심입니다.</p>
+            <div class="r-prompt" data-step="restore">
+              <div class="r-prompt-head"><span>사진 복원 프롬프트</span><button class="r-copy" type="button">복사하기</button></div>
+<pre>[첨부한 사진]은 새 장면을 만들기 위한 참고 이미지가 아니라, 그대로 고쳐야 하는 유일한 편집 대상이다.
+
+[입력]
+- 인원 수: [예: 4명 (어른 2명, 아이 2명)]
+- 손상 유형과 위치: [예: 오른쪽 위 접힌 자국, 왼쪽 아래 물얼룩, 전체 잔긁힘, 붉게 바랜 색]
+- 복원 강도: [약하게 / 중간 / 강하게]
+- 색상 처리: [원본 유지 / 원본 색 복구]
+- 가족이 확인한 특징: [예: 아버지 왼쪽 눈썹 위 점 / 없으면 "없음"]
+
+[목표]
+지정된 긁힘, 접힘, 먼지, 얼룩, 변색, 작은 찢김만 지우거나 완화한다. 남아 있는 선과 질감으로 확실히 이어지는 작은 결손만 보수한다. 선명함보다 원본과 같은 사람·같은 순간을 우선한다.
+
+[반드시 그대로 둘 것]
+- 인원 수와 각 사람의 신원
+- 얼굴 너비와 길이, 눈 사이 거리, 눈·코·입 위치, 턱선, 귀와 머리 윤곽
+- 나이, 비대칭, 주름, 점, 흉터, 피부결
+- 표정, 입 모양, 치아 보임, 시선
+- 몸 비율, 자세, 손 위치와 보이는 손가락
+- 옷의 종류·무늬·주름, 소품, 배경 물건의 수와 위치
+- 카메라 각도와 거리, 크롭과 배율, 구도
+- 촬영 당시의 조명, 인화 입자, 시대감
+
+[정보가 없을 때]
+원본에 없는 얼굴 세부, 손, 사람, 물건, 글자, 배경은 새로 만들지 않는다. 남은 윤곽이 없는 결손은 그럴듯한 물건으로 채우지 말고 인화지나 주변 질감으로만 메운다. 덜 선명하더라도 원본에 더 가까운 쪽을 택한다.
+
+[하지 말 것]
+다른 사람 얼굴, 평균적인 얼굴, 회춘, 피부 보정, 대칭화, 큰 눈, 더 환한 미소, 화장, 체형 보정, 다른 옷, 새 소품, 새 사람, 배경 확장, 스튜디오 조명, 영화 같은 색보정, 글자·날짜·액자·워터마크.
+
+[출력]
+복원된 사진 한 장만. 전후 비교 화면을 만들지 않는다. 비율·크롭·배율은 원본과 똑같이.</pre>
+              <button class="r-more" type="button" aria-expanded="false">전체 보기</button>
+            </div>
+            <p class="r-tip">흑백을 컬러로 바꾸고 싶다면 복원이 끝난 뒤 <b>따로</b> 요청하세요. 한 번에 시키면 AI가 색을 고르며 얼굴까지 다시 그리기 쉽습니다.</p>
+          </li>
+          <li>
+            <h3>원본과 같은 자리를 잘라 나란히 봅니다</h3>
+            <p>전체 화면으로 보면 다 비슷해 보입니다. 얼굴 부분을 <b>같은 위치</b>로 잘라 두 장을 나란히 놓으세요. 다른 점이 보이면 그 한 가지만 고쳐 달라고 다시 요청합니다.</p>
+            <div class="r-prompt" data-step="fix">
+              <div class="r-prompt-head"><span>한 가지만 고치기</span><button class="r-copy" type="button">복사하기</button></div>
+<pre>방금 결과를 첨부한 원본과 비교하면 [예: 사진이 원본보다 조금 확대되고 오른쪽으로 밀렸어 / 어머니 입꼬리가 더 올라갔어]. 이 한 가지만 원본과 같게 고치고, 나머지 복원 결과는 그대로 유지해줘.</pre>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="r-section r-soft" aria-labelledby="falls-title">
+      <div class="r-wrap">
+        <p class="r-label">우리가 넘어진 곳</p>
+        <h2 id="falls-title">직접 해 보니 이런 데서 걸렸습니다</h2>
+        <figure class="r-result" style="margin-top:1.2rem">
+          <img src="/recipes/assets/restore-face-zoom.webp" width="1024" height="420" alt="원본과 복원본을 같은 좌표로 잘라 나란히 놓은 얼굴 확대. 복원본 쪽 얼굴이 조금 더 크고 오른쪽으로 옮겨져 있다" loading="lazy">
+          <figcaption><b>같은 좌표로 자른 얼굴.</b> 왼쪽 원본, 오른쪽 복원본. 사람과 표정은 같지만, 복원본은 사진 전체가 살짝 확대되고 오른쪽으로 밀려 있었습니다. 전체 화면에서는 보이지 않던 차이입니다.</figcaption>
+        </figure>
+        <div class="r-falls">
+          <div class="r-fall">
+            <div class="bad"><h3>사진이 몰래 커졌다</h3><p>12월 10일 시험에서 얼굴은 지켜졌지만, 결과가 원본보다 조금 확대되고 옆으로 밀렸습니다. 액자에 다시 넣거나 원본과 겹쳐 쓰면 어긋납니다.</p></div>
+            <div class="good"><h3>같은 자리를 잘라 비교</h3><p>얼굴을 같은 위치로 잘라 나란히 보면 바로 드러납니다. “비율·크롭·배율은 원본과 똑같이”를 프롬프트 끝에 두고, 그래도 어긋나면 4단계의 ‘한 가지만 고치기’로 그 점만 다시 요청합니다.</p></div>
+          </div>
+          <div class="r-fall">
+            <div class="bad"><h3>찢겨 없어진 곳을 지어낸다</h3><p>모서리가 찢겨 나가면 AI는 그 자리에 나무나 사람 어깨를 ‘그럴듯하게’ 그려 넣고 싶어 합니다. 원래 없던 것이 가족 기록에 섞입니다.</p></div>
+            <div class="good"><h3>윤곽 없는 곳은 질감으로만</h3><p>“남은 윤곽이 없는 결손은 인화지나 주변 질감으로만 메운다”는 한 줄을 넣었습니다. 이번 시험에서 찢긴 왼쪽 위 모서리는 새 물건 없이 사진 테두리로만 채워졌습니다.</p></div>
+          </div>
+          <div class="r-fall">
+            <div class="bad"><h3>‘복원해줘’ 한마디의 결과</h3><p>짧게 요청하면 AI는 손상만이 아니라 피부를 매끈하게, 눈을 크게, 웃음을 환하게 ‘개선’하기 쉽습니다. 보기엔 좋아도 우리 아버지가 아닙니다.</p></div>
+            <div class="good"><h3>그대로 둘 것을 먼저 적기</h3><p>지울 것보다 지킬 것을 길게 씁니다. 점·주름·비대칭·치아까지 적힌 목록이 AI의 손을 묶습니다. 프롬프트가 긴 이유입니다.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="r-section" aria-labelledby="check-title">
+      <div class="r-narrow">
+        <p class="r-label">잘 됐는지 확인</p>
+        <h2 id="check-title">저장하기 전에 네 가지만</h2>
+        <ul class="r-check">
+          <li>사람 수가 같고, 얼굴을 같은 위치로 잘라 봐도 같은 사람이다</li>
+          <li>점·주름·치아처럼 그 사람다운 부분이 지워지지 않았다</li>
+          <li>찢긴 자리에 원래 없던 물건·사람·글자가 생기지 않았다</li>
+          <li>원본 파일은 따로 보관했고, 복원본에는 ‘AI 복원’이라고 적어 두었다</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="r-section r-dark" aria-labelledby="next-title">
+      <div class="r-wrap">
+        <p class="r-label">다음 걸음</p>
+        <h2 id="next-title">한 장이 되면, 그다음은</h2>
+        <div class="r-ladder">
+          <div class="r-rung">
+            <p class="r-label">무료로 더</p>
+            <h3>다른 레시피와 프롬프트 갤러리</h3>
+            <p>어린 나와 지금의 나를 한 장에, 가족 기록 상자 같은 사진 작업 20가지를 대괄호만 바꿔 쓰는 요청문으로 모았습니다.</p>
+            <a class="r-btn gold" href="/tools/prompt-gallery/" data-recipe-action="gallery">프롬프트 갤러리</a>
+          </div>
+          <div class="r-rung">
+            <p class="r-label">더 깊게 배우기</p>
+            <h3>AI에게 원하는 결과를 받는 법</h3>
+            <p>이 프롬프트가 왜 이렇게 생겼는지, AI에게 일을 맡기고 고쳐 받는 방법을 책 한 권으로 풀었습니다. <span class="price">1장 무료 · 전체 9,900원</span></p>
+            <a class="r-btn gold" href="/book/ai-partner/" data-recipe-action="book_ai_partner">《AI도 파트너입니다》</a>
+          </div>
+          <div class="r-rung">
+            <p class="r-label">맡기기</p>
+            <h3>여러 장, 또는 영상까지</h3>
+            <p>앨범 한 권 분량의 복원이나 부모님 칠순·추모 영상처럼 손이 많이 가는 일은 맡겨 주세요. 범위와 기간, 비용을 서면으로 먼저 답합니다.</p>
+            <a class="r-btn gold" href="/quote/?source=recipe-old-photo-restore#quote-form" data-recipe-action="quote">문의 남기기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="r-section" aria-labelledby="faq-title">
+      <div class="r-narrow r-faq">
+        <p class="r-label">자주 묻는 것</p>
+        <h2 id="faq-title">사진 복원, 이게 궁금했어요</h2>
+        <details><summary>AI 사진 복원은 무료로 할 수 있나요?</summary><p>이미지 편집이 되는 AI 채팅 서비스 중 무료 사용량이 있는 곳에서 시도할 수 있습니다. 하루 횟수와 화질은 서비스마다 다르고 자주 바뀌니, 쓰는 날 그 서비스의 안내를 확인하세요.</p></details>
+        <details><summary>복원하면 얼굴이 바뀌지 않나요?</summary><p>짧게 요청하면 바뀌기 쉽습니다. 그대로 둘 것을 목록으로 적은 프롬프트를 쓰고, 결과를 원본과 같은 위치로 잘라 나란히 확인하세요. 마지막 판단은 그 얼굴을 아는 가족이 합니다.</p></details>
+        <details><summary>흑백 사진을 컬러로 바꿔도 되나요?</summary><p>할 수 있지만 AI가 고른 색은 실제 색이 아닐 수 있습니다. 복원본과 따로 ‘추정 채색본’으로 저장하고, 가족이 기억하는 색만 확정하세요.</p></details>
+        <details><summary>돌아가신 분 사진을 올려도 괜찮을까요?</summary><p>사진은 AI 회사 서버로 보내집니다. 쓰는 서비스의 자료 처리 설정(학습 사용 여부)을 먼저 확인하고, 가족과 함께 정하세요. 걱정된다면 얼굴이 없는 부분부터 시험해 보셔도 됩니다.</p></details>
+      </div>
+    </section>
+
+    <section class="r-section r-soft" aria-labelledby="more-title">
+      <div class="r-wrap">
+        <p class="r-label">다른 레시피</p>
+        <h2 id="more-title">이런 것도 해 보세요</h2>
+        <div class="r-cards">
+          <a class="r-card" href="/recipes/dog-emoticon/"><img src="/tools/prompt-gallery/assets/coco-stamps-v2.webp" alt="반려견 코코의 표정 스티커 12장" loading="lazy" width="1536" height="1024"><div><span class="meta">사진 1장 · 10분</span><h3>우리 강아지 이모티콘 만들기</h3><p>정면 사진 한 장으로 표정 12장.</p><span class="go">레시피 보기 →</span></div></a>
+          <a class="r-card" href="/recipes/store-photo-reels/"><img src="/reels/mapobada-oyster.jpg" alt="마포바다 굴 요리 릴스 표지" loading="lazy"><div><span class="meta">사진 몇 장 · 30분</span><h3>가게 사진으로 홍보 릴스</h3><p>찍어 둔 사진으로 15초 영상.</p><span class="go">레시피 보기 →</span></div></a>
+          <a class="r-card" href="/recipes/"><img src="/tools/prompt-gallery/assets/ham-story.webp" alt="어린 시절과 지금의 내가 한 장면에서 만나는 사진" loading="lazy"><div><span class="meta">전체 보기</span><h3>AI 실전 레시피 전체</h3><p>하고 싶은 일부터 고르세요.</p><span class="go">목록으로 →</span></div></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="r-wrap r-footer">
+    <p><a href="/">HAM MEDIA</a> · AI로 직접 만들어 보고, 넘어진 곳까지 적어 두는 실전 레시피</p>
+    <p>이 페이지의 전후 사진은 AI로 만든 가상 인물 사진을 입력으로 쓴 시험 결과입니다. · <a href="/privacy/">개인정보처리방침</a></p>
+  </footer>
+  <script src="/recipes/recipes.js?v=20261210" defer></script>
+</body>
+</html>
