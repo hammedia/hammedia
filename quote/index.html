@@ -239,7 +239,9 @@
         ? "service-case-" + caseId : null;
       const baseSource = caseSource || params.get("source") || null;
       const contextSource = window.HamStarContext?.source(baseSource) ?? baseSource;
-      const retainOrigin = caseSource || (["day100-service", "day100-ending"].includes(baseSource) ? baseSource : null);
+      const isWorkSource = /^video-work-[A-Za-z0-9_-]{11}$/.test(baseSource || "");
+      const retainOrigin = caseSource ||
+        (isWorkSource || ["day100-service", "day100-ending"].includes(baseSource) ? baseSource : null);
       let inquirySource = retainOrigin && contextSource?.startsWith("star-platform|")
         ? retainOrigin + contextSource.slice("star-platform".length) : contextSource;
       // Keep the selected service alongside the origin in the existing source field.
