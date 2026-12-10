@@ -9,7 +9,8 @@
     'academy-workshop-hero':'/academy/',
     'academy-workshop-youtube-10min':'/academy/#shop-sign-practice',
     'academy-shop-sign-practice':'/academy/#shop-sign-practice',
-    'academy-classroom-workshop':'/academy/classroom/'
+    'academy-classroom-workshop':'/academy/classroom/',
+    'naver-ai-workshop':'/academy/#shop-sign-practice'
   };
   if(Object.hasOwn(academyLinks,source)){
     document.getElementById('form-title').textContent='팀·기관 AI 교육 문의';
