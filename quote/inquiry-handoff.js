@@ -14,6 +14,15 @@
     examplesLink.href='/services/#web-mapobada';
     examplesLink.textContent='마포바다 홈페이지 사례 다시 보기 →';
   }
+  const monthlyOperations=source==='service-menu-monthly';
+  if(monthlyOperations){
+    document.getElementById('form-title').textContent='가게 월간 운영 문의';
+    document.getElementById('inquiry-example').textContent='메뉴·가격·영업시간·가게 소식 중 자주 바뀌는 것 한 가지를 알려 주세요. 지금 쓰는 채널을 아시면 함께 적어 주세요.';
+    document.getElementById('q1').placeholder='예: 메뉴와 가격이 바뀔 때 네이버와 매장 메뉴판에 같이 반영하고 싶습니다';
+    const examplesLink=document.getElementById('inquiry-examples-link');
+    examplesLink.href='/services/#case-mapobada-detail';
+    examplesLink.textContent='마포바다 월간 운영 사례 다시 보기 →';
+  }
   const academyLinks={
     'academy-workshop':'/academy/',
     'academy-workshop-hero':'/academy/',
@@ -112,11 +121,14 @@
   const form=document.getElementById('quote-request-form');
   let draft;
   try { draft=JSON.parse(sessionStorage.getItem(key)); } catch {}
-  status.hidden=false;
   if(service&&(draft?.version!==1||draft.selected!==selected||!Array.isArray(draft.drafts))){
-    status.textContent=`${names[selected]} 문의입니다. 이어받은 본문이 없으니 아래에 적어주세요.`;
+    if(!monthlyOperations){
+      status.hidden=false;
+      status.textContent=`${names[selected]} 문의입니다. 이어받은 본문이 없으니 아래에 적어주세요.`;
+    }
     return;
   }
+  status.hidden=false;
   draft=draft?.version===1?draft:{version:1,drafts:[]};
   const signature=(window.HamStarContext?.signature(star)||'')+(experience?'|experience=day100':recipe?'|recipe='+source:caseStudy?'|case='+caseId:'');
   const original=caseStudy?caseStudy.text:service?draft.drafts.find(row=>Array.isArray(row)&&row[0]===selected)?.[1]:'';
