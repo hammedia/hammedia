@@ -4,6 +4,24 @@
   const names={video:'영상 제작',page:'소개 페이지',document:'문서·책 편집',monthly:'월간 운영',automation:'반복 업무 정리'};
   const params=new URLSearchParams(location.search);
   const source=params.get('source')||'';
+  const academyLinks={
+    'academy-workshop':'/academy/',
+    'academy-workshop-hero':'/academy/',
+    'academy-workshop-youtube-10min':'/academy/#shop-sign-practice',
+    'academy-shop-sign-practice':'/academy/#shop-sign-practice',
+    'academy-classroom-workshop':'/academy/classroom/'
+  };
+  if(Object.hasOwn(academyLinks,source)){
+    document.getElementById('form-title').textContent='팀·기관 AI 교육 문의';
+    document.getElementById('inquiry-example').textContent='참여할 분이 수업에서 함께 해 보고 싶은 일을 한 가지 적어 주세요. 예상 인원과 희망일을 알고 계시면 아래에 함께 적어 주세요.';
+    const examplesLink=document.getElementById('inquiry-examples-link');
+    examplesLink.href=academyLinks[source];
+    examplesLink.textContent='교육과 실습 다시 보기 →';
+    document.getElementById('q1').placeholder='예: 매장 직원들과 손님이 자주 묻는 질문에 답하는 글을 만들어 보고 싶습니다';
+    document.getElementById('q2').placeholder='예: 수업에서 만든 안내 문구 한 장을 매장에서 직접 써 보고 싶습니다';
+    document.getElementById('q3').placeholder='예: 매장 직원 8명, 각자 노트북 사용';
+    document.getElementById('q5').placeholder='예: 1월 둘째 주 평일 오후';
+  }
   const cases={
     mapobada:{name:'마포바다 홈페이지',href:'/services/#web-mapobada',text:'마포바다 홈페이지 사례를 보고 문의합니다.\n우리 가게의 소개와 메뉴, 찾아오는 길을 한곳에서 볼 수 있는 웹사이트를 만들고 싶습니다.'},
     hammedia:{name:'HAM MEDIA 자사 홈페이지',href:'/services/#web-hammedia',text:'HAM MEDIA 자사 홈페이지 사례를 보고 문의합니다.\n글과 작업 사례를 살리면서 서비스와 문의로 이어지는 웹사이트를 만들고 싶습니다.'}
