@@ -22,6 +22,23 @@
     document.getElementById('q3').placeholder='예: 매장 직원 8명, 각자 노트북 사용';
     document.getElementById('q5').placeholder='예: 1월 둘째 주 평일 오후';
   }
+  const productVideoSources=['video-product-structure','naver-heypcb-product-explainer'];
+  const productExperience=source==='video-propeller-experience';
+  if(productVideoSources.includes(source)||productExperience){
+    document.getElementById('form-title').textContent=productExperience?'제품 설명 영상·체험 문의':'제품 설명 영상 문의';
+    document.getElementById('inquiry-example').textContent='고객에게 보여 주고 싶은 제품의 동작이나 구조를 한 가지 적어 주세요. 공개할 수 있는 사진이나 제품 소개 페이지가 있다면 아래에 함께 적어 주세요.';
+    const examplesLink=document.getElementById('inquiry-examples-link');
+    examplesLink.href=productExperience?'/examples/constant-speed-propeller/':'/services/#product-explainer';
+    examplesLink.textContent=productExperience?'프로펠러 체험 다시 보기 →':'모터 설명 영상 예시 다시 보기 →';
+    document.getElementById('q1').placeholder=productExperience
+      ?'예: 고객이 손잡이를 움직여 부품의 작동을 비교해 볼 수 있게 만들고 싶습니다'
+      :'예: 손잡이를 돌리면 안쪽 부품이 어떻게 움직이는지 보여 주고 싶습니다';
+    document.getElementById('q2').placeholder=productExperience
+      ?'예: 설명회에서 참석자가 휴대폰으로 직접 써 볼 수 있는 체험'
+      :'예: 제품 소개 페이지에서 볼 수 있는 40초 영상';
+    document.getElementById('q3').placeholder='예: 제품을 처음 쓰는 고객, 주로 휴대폰에서 봅니다';
+    document.getElementById('q4').placeholder='예: 공개 제품 소개 주소 / 외부에 공개할 수 없는 도면';
+  }
   const cases={
     mapobada:{name:'마포바다 홈페이지',href:'/services/#web-mapobada',text:'마포바다 홈페이지 사례를 보고 문의합니다.\n우리 가게의 소개와 메뉴, 찾아오는 길을 한곳에서 볼 수 있는 웹사이트를 만들고 싶습니다.'},
     hammedia:{name:'HAM MEDIA 자사 홈페이지',href:'/services/#web-hammedia',text:'HAM MEDIA 자사 홈페이지 사례를 보고 문의합니다.\n글과 작업 사례를 살리면서 서비스와 문의로 이어지는 웹사이트를 만들고 싶습니다.'}
