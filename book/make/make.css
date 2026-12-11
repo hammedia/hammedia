@@ -1,0 +1,10 @@
+.book-make h1{word-break:keep-all}
+.bm-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .9rem;margin:1.2rem 0}
+.bm-price b{font-size:clamp(2rem,6vw,2.8rem);line-height:1.1}
+.bm-covers{position:relative;margin:0;aspect-ratio:1/1;max-width:500px;width:100%;justify-self:center}
+.bm-covers img{position:absolute;width:54%;height:auto;box-shadow:0 14px 34px rgba(20,30,28,.24)}
+.bm-covers img:first-child{right:0;top:0}
+.bm-covers img:last-child{left:0;bottom:0}
+.bm-list{padding-left:1.2rem;line-height:1.9}
+.bm-ask{color:#dfe6df;max-width:52ch}
+.bm-ask a{color:#f4ca77}

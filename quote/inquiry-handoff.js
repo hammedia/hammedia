@@ -109,6 +109,7 @@
     'recipe-old-photo-restore':{name:'AI 실전 레시피 · 오래된 가족사진 복원',href:'/recipes/old-photo-restore/',text:'사진 복원 레시피를 보고 문의합니다.\n복원하고 싶은 사진: [장수, 흑백/컬러, 손상 정도]\n원하는 결과: [복원본 파일 / 앨범 / 가족 영상]'},
     'recipe-dog-emoticon':{name:'AI 실전 레시피 · 강아지 이모티콘',href:'/recipes/dog-emoticon/',text:'강아지 이모티콘 레시피를 보고 문의합니다.\n만들고 싶은 것: [표정 그림 / 반려동물 영상 / 가게 마스코트]'},
     'recipe-store-photo-reels':{name:'AI 실전 레시피 · 가게 사진으로 홍보',href:'/recipes/store-photo-reels/',text:'가게 홍보 레시피를 보고 문의합니다.\n업종과 알리고 싶은 소식: [예: 횟집, 겨울 메뉴]\n가지고 있는 사진·영상: [대략 몇 장]'},
+    'book-make':{name:'강의자료로 책 만들기 · 100쪽까지 49만 원',href:'/book/make/',text:'책 만들기를 보고 문의합니다.\n가지고 있는 자료: [슬라이드/글/일기, 몇 쪽]\n필요한 날짜: [언제까지]'},
     'recipe-hub':{name:'AI 실전 레시피',href:'/recipes/',text:''}
   };
   const caseId=params.get('case');
