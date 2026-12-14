@@ -238,12 +238,16 @@
       const caseSource = params.get("service") === "page" && ["mapobada", "hammedia"].includes(caseId)
         ? "service-case-" + caseId : null;
       const baseSource = caseSource || params.get("source") || null;
+      // The printed QR and the book service share the same URL. Only count direct case referrals.
+      const bookExample = baseSource === "book-make" && document.referrer &&
+        new URL(document.referrer).origin === location.origin &&
+        new URL(document.referrer).pathname === "/work/book-making/";
       const contextSource = window.HamStarContext?.source(baseSource) ?? baseSource;
       const isWorkSource = /^video-work-[A-Za-z0-9_-]{11}$/.test(baseSource || "");
-      const retainOrigin = caseSource ||
+      const retainOrigin = (bookExample ? "work-book-making" : null) || caseSource ||
         (isWorkSource || ["day100-service", "day100-ending"].includes(baseSource) ? baseSource : null);
       let inquirySource = retainOrigin && contextSource?.startsWith("star-platform|")
-        ? retainOrigin + contextSource.slice("star-platform".length) : contextSource;
+        ? retainOrigin + contextSource.slice("star-platform".length) : (bookExample ? "work-book-making" : contextSource);
       // Keep the selected service alongside the origin in the existing source field.
       // The notification displays 80 characters; retain origin, service, star and help first.
       const service = params.get("service");
