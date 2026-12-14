@@ -192,7 +192,20 @@
     #photo-order { margin-top: 1.6rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
     #photo-order h2 { font-size: 1.4rem; margin-bottom: .5rem; }
     #photo-order img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
-    #photo-order .chat-link { margin: .8rem 0; }
+    #photo-order .action-choice {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      gap: .85rem 1rem;
+      margin: .85rem 0;
+    }
+    #photo-order .action-choice > div {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .45rem;
+    }
+    #photo-order .action-choice p { margin: 0; }
+    #photo-order .chat-link { margin-top: auto; }
   </style>
 </head>
 <body>
@@ -240,17 +253,22 @@
         <p>가게를 알리거나 보험 설계사님 자신을 소개하고 싶으세요? 폰 사진 4~8장에 자막과 음악을 넣어 30초 이내 세로 영상 한 편으로 만들어 드려요.</p>
         <p data-reel-offer hidden><strong>두 방법 모두 상품가 15,000원</strong> · 2026년 12월 31일까지 선착순 10명</p>
         <div class="action-choice">
-          <a class="chat-link chat-link--secondary" href="https://pf.kakao.com/_xhiFiX/chat" aria-describedby="photo-kakao-note">카톡으로 사진 보내기 <span aria-hidden="true">↗</span></a>
-          <a class="chat-link" href="https://kmong.com/gig/867096?utm_source=hammedia&amp;utm_medium=website&amp;utm_campaign=restaurant_reels_20261210&amp;utm_content=photo_order" aria-describedby="photo-kmong-note">크몽에서 사진 상품 보기 <span aria-hidden="true">↗</span></a>
+          <div>
+            <p class="payment" id="photo-kakao-note"><strong>채팅 시간 평일 9~18시.</strong> 사진이 아직 없어도 “설계사 소개 영상 한 편 문의합니다”라고 보내 주세요.</p>
+            <a class="chat-link chat-link--secondary" href="https://pf.kakao.com/_xhiFiX/chat" aria-describedby="photo-kakao-note photo-kakao-payment">카톡으로 문의하기 <span aria-hidden="true">↗</span></a>
+          </div>
+          <div>
+            <p class="payment" id="photo-kmong-note">음식점 상품이 열리면 <strong>STANDARD</strong>에서 ‘사진으로 릴스 1편’<strong data-reel-offer hidden> 15,000원</strong>을 고르세요. 구매하려면 로그인이 필요해요. 결제 수수료 4.5%는 별도예요.</p>
+            <a class="chat-link" href="https://kmong.com/gig/867096?utm_source=hammedia&amp;utm_medium=website&amp;utm_campaign=restaurant_reels_20261210&amp;utm_content=photo_order" aria-describedby="photo-kmong-note">크몽에서 사진 상품 보기 <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <p id="photo-kakao-note"><strong>카톡</strong>에서 사진과 알릴 내용 한 줄을 보내 주세요. 진행이 정해지면 계좌이체로 결제하실 수 있어요. 세금계산서가 필요하면 주문할 때 말씀해 주세요.</p>
-        <p id="photo-kmong-note"><strong>크몽</strong>에서 방문 촬영이 먼저 보이면 <strong>STANDARD</strong>를 누르세요. ‘사진으로 릴스 1편’과 금액을 확인한 뒤 ‘구매하기’를 누르세요. 크몽 결제 수수료 4.5%는 별도예요.</p>
+        <p id="photo-kakao-payment"><strong>카톡</strong>에서 사진과 알릴 내용 한 줄을 보내 주세요. 진행이 정해지면 계좌이체로 결제하실 수 있어요. 세금계산서가 필요하면 주문할 때 말씀해 주세요.</p>
         <details lang="en">
           <summary>How to order in English</summary>
           <p>Send 4–8 phone photos for one vertical reel up to 30 seconds, with captions and music. This service is also available for insurance agents who want to introduce themselves.</p>
           <p data-reel-offer hidden>The service price is KRW 15,000 for the first ten orders through December 31, 2026.</p>
-          <p>Use “카톡으로 사진 보내기” above to send your photos and one line about what you want to share on KakaoTalk. Once we confirm your order in chat, you can pay by bank transfer. Let us know if you need a tax invoice.</p>
-          <p>Use “크몽에서 사진 상품 보기” to open Kmong, select <strong>STANDARD</strong> for one reel from your photos, and check the price before buying. Kmong adds a 4.5% checkout fee.</p>
+          <p>KakaoTalk chat hours are weekdays, 9 a.m. to 6 p.m. Korea time. Insurance agents can ask about an introduction reel before sending photos. Use “카톡으로 문의하기” above to send your photos and one line about what you want to share. Once we confirm your order in chat, you can pay by bank transfer. Let us know if you need a tax invoice.</p>
+          <p>“크몽에서 사진 상품 보기” opens a listing for restaurants. Select <strong>STANDARD</strong> for one reel from your photos and check the price before buying. Sign in to order. Kmong adds a 4.5% checkout fee.</p>
         </details>
         <a data-reel-offer hidden href="/reels/photo-order.png"><img src="/reels/photo-order.png" width="1080" height="1350" alt="사진 4~8장으로 자막과 음악을 넣은 30초 이내 세로 릴스 한 편 주문하기. 안내 원본 보기"></a>
       </section>
