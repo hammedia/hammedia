@@ -62,8 +62,8 @@
     const menuSource=/^service-menu-(video|page|document|monthly|automation)$/.test(base||'');
     const videoSource=/^video-[a-z0-9_-]{1,30}$/.test(base||'');
     const academySource=/^academy-(workshop(-hero|-youtube-10min)?|classroom-workshop|shop-sign-practice)$/.test(base||'');
-    const homeSource=base==='home-featured';
-    const prefix=menuSource||videoSource||academySource||homeSource?base:'star-platform';
+    const discoverySource=base==='home-featured'||base==='ig-ad-mapobada-1215';
+    const prefix=menuSource||videoSource||academySource||discoverySource?base:'star-platform';
     const star='|s='+c.star;
     const article='|a='+(c.article?CODES[c.star][c.article]:'room');
     const help='|h='+c.help;

@@ -68,7 +68,10 @@
 }
 
 .mapo-case-price strong {
-  font-size: 1.25rem;
+  display: inline-block;
+  margin-top: 4px;
+  font-size: clamp(1rem, 4.5vw, 1.25rem);
+  font-weight: 750;
 }
 
 .mapo-case-price small {
@@ -77,15 +80,31 @@
   font-size: .8rem;
 }
 
+.mapo-case-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  margin-top: 10px;
+}
+
 .mapo-case-next a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: 4px;
   color: #fff;
+  font-size: .9rem;
   font-weight: 750;
   text-decoration: underline;
   text-underline-offset: .2em;
+}
+
+.mapo-case-next .mapo-case-inquire {
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #eaf2ff;
+  color: #142956;
+  text-decoration: none;
 }
 
 .mapo-case-next a:focus-visible {

@@ -15,8 +15,12 @@
     examplesLink.textContent='마포바다 홈페이지 사례 다시 보기 →';
   }
   const monthlyOperations=source==='service-menu-monthly';
-  if(monthlyOperations){
-    document.getElementById('form-title').textContent='가게 월간 운영 문의';
+  const mapobadaAd=source==='ig-ad-mapobada-1215';
+  if(mapobadaAd){
+    document.getElementById('mapo-case-try').href='/?source=ig-ad-mapobada-1215#play-title';
+  }
+  if(monthlyOperations||mapobadaAd){
+    document.getElementById('form-title').textContent=mapobadaAd?'가게 홍보·관리 문의':'가게 월간 운영 문의';
     document.getElementById('inquiry-example').textContent='메뉴·가격·영업시간·가게 소식 중 자주 바뀌는 것 한 가지를 알려 주세요. 지금 쓰는 채널을 아시면 함께 적어 주세요.';
     document.getElementById('q1').placeholder='예: 메뉴와 가격이 바뀔 때 네이버와 매장 메뉴판에 같이 반영하고 싶습니다';
     const examplesLink=document.getElementById('inquiry-examples-link');
