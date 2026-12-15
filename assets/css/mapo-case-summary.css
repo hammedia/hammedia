@@ -1,0 +1,60 @@
+.mapo-case-summary {
+  display: block;
+  margin: 12px 0 clamp(20px, 4vw, 40px);
+  padding: clamp(16px, 4vw, 32px);
+  border-radius: 16px;
+  background: #142956;
+  color: #fff;
+  letter-spacing: -.025em;
+}
+
+.mapo-case-summary p {
+  margin: 0;
+  color: inherit;
+}
+
+.mapo-case-summary .mapo-case-question {
+  color: #d6e6fc;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.mapo-case-summary .mapo-case-rank {
+  margin: 4px 0 8px;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1.17;
+}
+
+.mapo-case-summary .mapo-case-shop {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+
+.mapo-case-shop a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #fff;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.mapo-case-shop a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.mapo-case-shop small {
+  color: #d6e6fc;
+  font-size: .875rem;
+}
+
+.mapo-case-summary .mapo-case-evidence {
+  margin-top: 6px;
+  color: #c5d9f4;
+  font-size: .8rem;
+  line-height: 1.5;
+}
