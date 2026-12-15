@@ -115,7 +115,7 @@
   color: var(--client-ink);
 }
 
-.home-client-copy h1 {
+.home-client-copy #home-product-mapobada-title {
   margin: 0 0 10px;
   font-size: clamp(2rem, 9.5vw, 2.6875rem);
   line-height: 1.12;
@@ -293,7 +293,7 @@
   line-height: 1.55;
 }
 
-:lang(en) .home-client-copy h1 {
+:lang(en) .home-client-copy #home-product-mapobada-title {
   letter-spacing: -.045em;
   word-break: normal;
 }
@@ -306,7 +306,7 @@
     padding-block: 62px;
   }
 
-  .home-client-copy h1 { font-size: clamp(2.5rem, 4.8vw, 4.5rem); }
+  .home-client-copy #home-product-mapobada-title { font-size: clamp(2.5rem, 4.8vw, 4.5rem); }
   .home-client-eyebrow { font-size: .875rem; }
   .home-client-lead { font-size: 1.125rem; }
   .home-client-media { height: 280px; }
@@ -314,7 +314,7 @@
 
 @media (max-width: 359px) {
   .home-client-hero { gap: 17px; padding-block: 19px 26px; }
-  .home-client-copy h1 { font-size: 1.875rem; }
+  .home-client-copy #home-product-mapobada-title { font-size: 1.875rem; }
   .home-client-media { height: 174px; }
 }
 

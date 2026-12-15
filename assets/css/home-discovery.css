@@ -1,0 +1,182 @@
+@font-face {
+  font-family: Discovery;
+  src: url("/ham-media-archive/assets/fonts/Pretendard-Regular-academy.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Discovery;
+  src: url("/ham-media-archive/assets/fonts/Pretendard-Black-academy.woff2") format("woff2");
+  font-weight: 850;
+  font-display: swap;
+}
+.home-discovery {
+  background: #f9f7f3;
+  color: #1c1814;
+  font: 16px/1.45 Discovery, HamHome, "Apple SD Gothic Neo", sans-serif;
+}
+.home-discovery :is(h1,h2,p,figure) { margin: 0; }
+.home-discovery a { color: inherit; text-underline-offset: 4px; }
+.home-discovery :is(a,button,input):focus-visible {
+  outline: 3px solid #245d8c;
+  outline-offset: 3px;
+}
+.home-discovery-inner { max-width: 610px; padding: 23px 23px 24px; margin: auto; }
+.home-discovery .recognition { font-size: 17px; font-weight: 850; color: #1c1814; letter-spacing: -.025em; }
+.home-discovery h1 {
+  font-family: inherit;
+  text-wrap: initial;
+  font-size: clamp(33px, 10.35vw, 54px);
+  font-weight: 850;
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  margin-top: 8px;
+}
+.home-discovery .context {
+  margin-top: 12px;
+  font-size: 15px;
+  color: #453c34;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.home-discovery .story {
+  margin-top: 18px;
+  border: 1px solid #b4cbd8;
+  border-radius: 12px;
+  background: #e5f0f6;
+  overflow: hidden;
+}
+.home-discovery .case-grid { display: grid; grid-template-columns: 1fr 108px; }
+.home-discovery .case-copy { min-width: 0; padding: 13px 0 6px 14px; }
+.home-discovery .asked { color: #2a4f63; font-size: 13px; font-weight: 850; }
+.home-discovery .asked span { display: block; color: #1c1814; margin-top: 2px; font-size: 20px; }
+.home-discovery .surprise { font-size: 14px; margin-top: 7px; word-break: keep-all; overflow-wrap: anywhere; }
+.home-discovery .result { font-weight: 850; font-size: 24px; line-height: 1.07; letter-spacing: -.04em; margin-top: 7px; }
+.home-discovery .result strong {
+  display: inline-block;
+  padding: 1px 4px;
+  background: #f7db64;
+  font-weight: 850;
+}
+.home-discovery .result span { display: block; margin-top: 3px; }
+.home-discovery .case-image { position: relative; margin: 10px; margin-left: 6px; }
+.home-discovery .case-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 136px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.home-discovery .case-image span {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  max-width: calc(100% - 8px);
+  padding: 2px 4px;
+  border-radius: 3px;
+  color: #fff;
+  background: #1c1814;
+  font-size: 11px;
+  line-height: 1.25;
+}
+.home-discovery .our-work { padding: 0 14px 11px; }
+.home-discovery .our-work strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 850;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.home-discovery .work-details { color: #35444c; font-size: 14px; line-height: 1.35; margin-top: 4px; word-break: keep-all; overflow-wrap: anywhere; }
+.home-discovery .evidence { color: #345365; font-size: 12px; line-height: 1.3; margin-top: 6px; }
+.home-discovery .play { margin-top: 17px; }
+.home-discovery h2 { font-family: inherit; font-size: 22px; font-weight: 850; letter-spacing: -.025em; }
+.home-discovery .play-note { color: #56483c; font-size: 14px; margin: 0 0 7px; }
+.home-discovery form { margin: 0; }
+.home-discovery .input-row { display: flex; gap: 6px; }
+.home-discovery :is(button,input) { font: inherit; }
+.home-discovery input {
+  flex: 1;
+  min-width: 0;
+  height: 45px;
+  padding: 0 9px;
+  color: #1c1814;
+  background: #fffdfa;
+  border: 1px solid #988778;
+  border-radius: 7px;
+}
+.home-discovery .copy {
+  min-height: 45px;
+  background: #f7db64;
+  color: #1c1814;
+  border: 1px solid #1c1814;
+  border-radius: 7px;
+  padding: 0 10px;
+  font-weight: 850;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.home-discovery .providers { display: flex; gap: 7px; margin-top: 6px; }
+.home-discovery .providers a {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid #a6998a;
+  border-radius: 7px;
+  font-size: 14px;
+  text-decoration: none;
+}
+.home-discovery .status:not(:empty) { margin-top: 5px; color: #234962; font-size: 14px; }
+.home-discovery .footer { margin-top: 15px; padding-top: 10px; border-top: 1px solid #d9d0c5; font-size: 13px; }
+@media (min-width: 470px) {
+  .home-discovery .case-grid { grid-template-columns: 1fr 142px; }
+  .home-discovery .case-copy { padding: 16px; }
+}
+@media (max-width: 350px) {
+  .home-discovery-inner { padding-left: 16px; padding-right: 16px; }
+  .home-discovery .case-grid { grid-template-columns: 1fr 85px; }
+  .home-discovery .result { font-size: 21px; }
+}
+
+.home-discovery [hidden] { display: none; }
+.home-discovery .case-image { display: block; min-width: 0; }
+.home-discovery .providers a { text-align: center; padding: 0 5px; }
+.home-discovery h1:lang(en) { font-size: clamp(30px, 8.7vw, 53px); }
+.home-discovery h1:lang(ja) { font-size: clamp(27px, 7.7vw, 45px); }
+.home-discovery .result:lang(en) { font-size: 22px; }
+.home-discovery .result:lang(ja) { font-size: 22px; }
+.home-discovery .work-details:lang(en) { word-break: normal; }
+.home-discovery .work-details:lang(ja) { word-break: normal; }
+
+.home-result-first .home-discovery-work-link { display: none; }
+@media (max-width: 900px) {
+.home-result-first .hub-header {
+  min-height: 60px;
+  height: 60px;
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding-inline: 23px;
+  background: #f9f7f3;
+  border-bottom: 1px solid #d9d0c5;
+}
+.home-result-first .hub-header .brand-mark {
+  margin-right: auto;
+  font-family: Discovery, HamHome, sans-serif;
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: .08em;
+}
+.home-result-first .hub-header .ham-header-logo { width: 25px; height: 25px; }
+.home-result-first .home-discovery-work-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+}
