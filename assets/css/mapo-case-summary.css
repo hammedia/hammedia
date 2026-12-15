@@ -58,3 +58,37 @@
   font-size: .8rem;
   line-height: 1.5;
 }
+
+.mapo-case-summary .mapo-case-price {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(214, 230, 252, .35);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.mapo-case-price strong {
+  font-size: 1.25rem;
+}
+
+.mapo-case-price small {
+  display: block;
+  color: #d6e6fc;
+  font-size: .8rem;
+}
+
+.mapo-case-next a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  color: #fff;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.mapo-case-next a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
