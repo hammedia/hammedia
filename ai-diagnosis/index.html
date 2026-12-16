@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://hammedia.co.kr/ai-diagnosis/">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="./style.css?v=20261217-bird-example">
-  <script src="./app.js?v=20261217-ad-entry" defer></script>
+  <script src="./app.js?v=20261217-name-match" defer></script>
 </head>
 <body>
   <header class="top">
@@ -45,6 +45,12 @@
           <label for="customCategory">업종 이름</label>
           <input id="customCategory" name="customCategory" placeholder="예. 인테리어 또는 필라테스" maxlength="24" autocomplete="off" disabled>
         </div>
+        <details class="custom-category">
+          <summary>다른 이름으로도 불려요</summary>
+          <label for="businessAlias">같은 가게의 짧은 이름 또는 지도에 나온 이름 (선택)</label>
+          <input id="businessAlias" placeholder="예. 마포바다" maxlength="50" autocomplete="off">
+          <p class="small">지점이 있는 가게는 지점명까지 적어 주세요.</p>
+        </details>
         <button id="measure" type="submit" disabled>OpenAI로 바로 확인 <span aria-hidden="true">↗</span></button>
         <p class="small">ChatGPT를 만든 OpenAI의 웹 검색 API에 동네와 업종만 보내요. 가게 이름은 이 화면에서 결과를 대조할 때만 써요.</p>
       </form>
