@@ -274,3 +274,12 @@
   color: #142956;
   font-weight: 850;
 }
+
+.home-discovery .home-intro-line {
+  margin-top: 12px;
+  font-size: clamp(16px, 4vw, 18px);
+  line-height: 1.52;
+  color: #142956;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
