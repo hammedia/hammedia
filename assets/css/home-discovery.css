@@ -249,3 +249,28 @@
 #video-prices, #video-faq {
   scroll-margin-top: 80px;
 }
+
+.home-discovery .question-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.home-discovery .question-examples button {
+  padding: 6px 9px;
+  min-height: 44px;
+  border: 1px solid #a6998a;
+  border-radius: 7px;
+  background: #fffdfa;
+  color: #1c1814;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.home-discovery .question-examples [aria-pressed="true"] {
+  border-color: #315574;
+  background: #e5f0f6;
+  color: #142956;
+  font-weight: 850;
+}
