@@ -43,7 +43,7 @@ h1 em { font-style: normal; color: var(--yellow); }
 .result, .example, .countercheck, .heo { margin-top: 20px; border-radius: 20px; }
 .result, .countercheck { background: #fffdf9; border: 1px solid #dbd9cf; padding: clamp(18px, 4vw, 32px); }
 .result-head { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 15px; }
-.result-head h2, .example h2, .countercheck h2, .heo h2 { margin-top: 7px; font-size: clamp(1.48rem, 4vw, 2.24rem); overflow-wrap: anywhere; }
+.result-head h2, .example-question, .countercheck h2, .heo h2 { margin-top: 7px; font-size: clamp(1.48rem, 4vw, 2.24rem); overflow-wrap: anywhere; }
 .result-head p:not(.kicker), .countercheck p, .heo p:not(.kicker) { margin-top: 8px; }
 .result-highlight { font-weight: 850; color: #274e7f; overflow-wrap: anywhere; }
 .result-next-step { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: #e7eef9; }
@@ -64,6 +64,7 @@ h1 em { font-style: normal; color: var(--yellow); }
 .query-result ul { margin: 7px 0 0; padding-left: 18px; }
 .example { background: #e7eef9; display: grid; grid-template-columns: 1fr minmax(118px, 30%); overflow: hidden; align-items: stretch; }
 .example-content { padding: clamp(18px, 4vw, 34px); min-width: 0; }
+.example-question { font-weight: 800; line-height: 1.15; letter-spacing: -.045em; }
 .example > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .example-numbers { display: flex; gap: 13px; align-items: center; margin-top: 12px; }
 .example-ring { --portion: 100%; width: 75px; }
@@ -72,6 +73,12 @@ h1 em { font-style: normal; color: var(--yellow); }
 .observed { margin-top: 12px; display: grid; gap: 3px; font-size: .86rem; }
 .observed > div { display: flex; gap: 12px; justify-content: space-between; padding-top: 3px; border-top: 1px solid #c4d2e6; }
 .observed dd { font-weight: 780; white-space: nowrap; }
+.bird-example { grid-column: 1 / -1; padding: clamp(15px, 4vw, 34px); border-top: 1px solid #c4d2e6; }
+.bird-example p { margin-top: 6px; }
+.bird-example details { margin-top: 12px; }
+.bird-example summary { cursor: pointer; font-weight: 750; }
+.bird-capture { display: block; width: min(100%, 390px); margin-top: 10px; }
+.bird-capture img { display: block; width: 100%; height: auto; border-radius: 10px; }
 .questions, .services { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .questions button, .services a { border: 1px solid #b2becf; border-radius: 9px; padding: 8px 10px; background: #fff; min-height: 44px; font-size: .84rem; font-weight: 740; color: #223d61; text-decoration: none; }
 .questions button { cursor: pointer; overflow-wrap: anywhere; text-align: left; }
