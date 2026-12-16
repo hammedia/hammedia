@@ -24,6 +24,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-copy > p:not(.kicker) { margin-top: 1rem; color: #e3e9f5; max-width: 29em; }
 .kicker { font-weight: 800; font-size: .8rem; letter-spacing: .025em; }
 .hero .kicker { color: var(--yellow); }
+h1, h2, h3, p { word-break: keep-all; overflow-wrap: anywhere; }
 h1, h2, h3 { line-height: 1.15; letter-spacing: -.045em; }
 h1 { font-size: clamp(2rem, 5vw, 4rem); font-weight: 880; margin-top: 11px; }
 h1 em { font-style: normal; color: var(--yellow); }
