@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://hammedia.co.kr/quote/">
 <link rel="stylesheet" href="/assets/css/studio-rebuild.css">
-<link rel="stylesheet" href="/quote/rebuild.css?v=20261023-spacing">
+<link rel="stylesheet" href="/quote/rebuild.css?v=20261217-first-reply">
 <script src="/assets/js/studio-rebuild.js" defer></script>
 <link rel="stylesheet" href="/assets/css/header-brand.css?v=20261203">
 <link rel="stylesheet" href="/assets/css/mapo-case-summary.css?v=20261216-ad">
@@ -107,6 +107,13 @@
       </div>
       <div>
         <label for="q1"><span class="field-num">1</span>맡기고 싶은 일 (필수)</label>
+        <div class="quote-task-options" id="quote-task-options" role="group" aria-label="맡기고 싶은 일 예시" hidden>
+          <button type="button" data-example="가게를 더 알리고 싶어요." aria-pressed="false">가게 홍보</button>
+          <button type="button" data-example="홈페이지를 만들고 싶어요." aria-pressed="false">홈페이지</button>
+          <button type="button" data-example="홍보 영상이나 짧은 릴스를 만들고 싶어요." aria-pressed="false">홍보 영상</button>
+          <button type="button" data-example="우리 가게가 AI 검색에 어떻게 나오는지 알아보고 싶어요." aria-pressed="false">AI 검색 진단</button>
+        </div>
+        <p id="quote-task-choice-status" class="form-note quote-task-choice-status" role="status"></p>
         <textarea id="q1" name="daily_task" maxlength="500" required aria-describedby="q1-error" placeholder="예: 매장 소개 영상이 필요합니다"></textarea>
         <p class="field-error" id="q1-error"></p>
       </div>
@@ -116,32 +123,38 @@
         <p class="field-error" id="qc-error"></p>
         <p class="form-note" id="qc-note">견적 회신 용도로만 사용, 홍보에는 쓰지 않습니다.</p>
       </div>
-      <div>
-        <label for="q2">받고 싶은 결과물 <span class="optional-label">(선택)</span></label>
-        <textarea id="q2" name="desired_result" maxlength="500" aria-describedby="q2-error" placeholder="예: 유튜브에 올릴 영상 1편 / 고객이 예약할 수 있는 홈페이지"></textarea>
-        <p class="field-error" id="q2-error"></p>
-      </div>
-      <div>
-        <label for="q3">결과물을 쓸 사람과 환경 <span class="optional-label">(선택)</span></label>
-        <input id="q3" type="text" name="team_size_devices" maxlength="300" aria-describedby="q3-error" placeholder="예: 직원 2명이 관리, 고객은 주로 휴대폰으로 봅니다">
-        <p class="field-error" id="q3-error"></p>
-      </div>
-      <div>
-        <label for="q4">다룰 자료와 보안 조건 (밖으로 나가면 안 되는 자료) <span class="optional-label">(선택)</span></label>
-        <textarea id="q4" name="data_security" maxlength="500" placeholder="예: 고객 연락처는 외부 서버로 나가면 안 됩니다"></textarea>
-      </div>
-      <div>
-        <label for="q5">희망 일정과 이후 관리 필요 여부 <span class="optional-label">(선택)</span></label>
-        <input id="q5" type="text" name="timeline_maintenance" maxlength="300" aria-describedby="q5-error" placeholder="예: 다음 달 오픈 전까지, 게시 후 관리는 상담 후 결정">
-        <p class="field-error" id="q5-error"></p>
-      </div>
+      <details id="quote-optional" class="quote-optional">
+        <summary>더 알려주고 싶은 내용 (선택)</summary>
+        <div class="quote-optional-fields">
+          <div>
+            <label for="q2">받고 싶은 결과물 <span class="optional-label">(선택)</span></label>
+            <textarea id="q2" name="desired_result" maxlength="500" aria-describedby="q2-error" placeholder="예: 유튜브에 올릴 영상 1편 / 고객이 예약할 수 있는 홈페이지"></textarea>
+            <p class="field-error" id="q2-error"></p>
+          </div>
+          <div>
+            <label for="q3">결과물을 쓸 사람과 환경 <span class="optional-label">(선택)</span></label>
+            <input id="q3" type="text" name="team_size_devices" maxlength="300" aria-describedby="q3-error" placeholder="예: 직원 2명이 관리, 고객은 주로 휴대폰으로 봅니다">
+            <p class="field-error" id="q3-error"></p>
+          </div>
+          <div>
+            <label for="q4">다룰 자료와 보안 조건 (밖으로 나가면 안 되는 자료) <span class="optional-label">(선택)</span></label>
+            <textarea id="q4" name="data_security" maxlength="500" placeholder="예: 고객 연락처는 외부 서버로 나가면 안 됩니다"></textarea>
+          </div>
+          <div>
+            <label for="q5">희망 일정과 이후 관리 필요 여부 <span class="optional-label">(선택)</span></label>
+            <input id="q5" type="text" name="timeline_maintenance" maxlength="300" aria-describedby="q5-error" placeholder="예: 다음 달 오픈 전까지, 게시 후 관리는 상담 후 결정">
+            <p class="field-error" id="q5-error"></p>
+          </div>
+        </div>
+      </details>
       <div style="height:0; width:0; overflow:hidden; opacity:0;" aria-hidden="true">
         <label for="website">website</label>
         <input id="website" type="text" name="website" tabindex="-1" autocomplete="off">
       </div>
       <p class="privacy-note">보내주신 연락처와 업무 내용은 요청하신 견적 상담과 계약 전 검토를 위해서만 사용하며, 상담 종료 후 6개월 이내 파기합니다. 자세한 내용과 삭제 요청 방법은 <a href="/privacy/" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
       <div>
-        <button type="submit" class="cta-btn" id="quote-submit-btn" disabled>서면 견적 요청 보내기 <span class="arrow">→</span></button>
+        <button type="submit" class="cta-btn" id="quote-submit-btn" aria-describedby="quote-reply-time" disabled>서면 견적 요청 보내기 <span class="arrow">→</span></button>
+        <p class="quote-reply-time" id="quote-reply-time">영업일 하루 안에 답해요</p>
         <p class="form-note" id="quote-form-msg" role="status"></p>
       </div>
       <p class="form-note">화면에 ‘문의가 접수됐습니다’가 표시되면 전송된 것입니다. 답변은 위에 적은 연락처로 받습니다.</p>
@@ -173,6 +186,45 @@
     const btnEl = document.getElementById("quote-submit-btn");
     const errorSummary = document.getElementById("quote-error-summary");
     const errorList = document.getElementById("quote-error-list");
+    const taskField = document.getElementById("q1");
+    const taskOptions = document.getElementById("quote-task-options");
+    const taskChoiceStatus = document.getElementById("quote-task-choice-status");
+    const taskButtons = Array.from(taskOptions.querySelectorAll("button"));
+    const optionalDetails = document.getElementById("quote-optional");
+
+    function updateTaskChoice() {
+      taskButtons.forEach(button => {
+        button.setAttribute("aria-pressed", String(taskField.value === button.dataset.example));
+      });
+    }
+
+    taskButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        if (!taskField.value.trim() || taskButtons.some(choice => taskField.value === choice.dataset.example)) {
+          taskField.value = button.dataset.example;
+          taskField.dispatchEvent(new Event("input", { bubbles: true }));
+        } else {
+          taskChoiceStatus.textContent = "이미 적으신 내용에서 이어서 쓰실 수 있어요.";
+        }
+        taskField.focus();
+        taskField.setSelectionRange(taskField.value.length, taskField.value.length);
+      });
+    });
+    taskField.addEventListener("input", () => {
+      taskChoiceStatus.textContent = "";
+      updateTaskChoice();
+    });
+    form.addEventListener("reset", () => queueMicrotask(() => {
+      taskChoiceStatus.textContent = "";
+      updateTaskChoice();
+      optionalDetails.open = false;
+    }));
+    document.addEventListener("DOMContentLoaded", () => {
+      updateTaskChoice();
+      optionalDetails.open = Array.from(optionalDetails.querySelectorAll("input, textarea")).some(field => field.value.trim());
+      taskOptions.hidden = false;
+    });
+
     const validatedFields = Array.from(form.querySelectorAll("[required], #q2, #q3, #q5"));
     const RATE_LIMIT_KEY = "ham_quote_last_submit_at";
     const RATE_LIMIT_MS = 10 * 60 * 1000;
@@ -203,6 +255,7 @@
       errorList.replaceChildren();
 
       invalidFields.forEach((field) => {
+        if (optionalDetails.contains(field)) optionalDetails.open = true;
         field.setAttribute("aria-invalid", "true");
         const label = form.querySelector(`label[for="${field.id}"]`);
         const labelText = label?.textContent.replace(/^\s*[1-5+]\s*/, "").trim() || "필수 항목";

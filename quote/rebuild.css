@@ -27,6 +27,15 @@
 .quote-form input:focus,.quote-form textarea:focus { outline:2px solid var(--blue); outline-offset:3px; border-color:var(--blue); }
 .quote-form [aria-invalid="true"] { border-color:var(--quote-error); }
 .optional-label { color:var(--muted); font-weight:400; }
+.quote-task-options { display:flex; flex-wrap:wrap; gap:.45rem; margin:0 0 .75rem; }
+.quote-task-options[hidden],.quote-task-choice-status:empty { display:none; }
+.quote-task-options button { min-height:44px; border:1px solid #8b847a; border-radius:9px; padding:.3rem .7rem; background:var(--paper); color:var(--ink); font:inherit; font-size:.875rem; font-weight:650; cursor:pointer; }
+.quote-task-options button[aria-pressed="true"] { border-color:#00704a; background:#00704a; color:#fff; }
+.quote-task-options button:focus-visible,.quote-optional summary:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+.quote-optional { border:1px solid var(--line); border-radius:8px; }
+.quote-optional summary { min-height:44px; padding:.65rem .85rem; color:var(--ink); font-weight:650; cursor:pointer; }
+.quote-optional-fields { display:grid; gap:1.4rem; padding:.4rem .85rem 1rem; }
+.quote-reply-time { margin:.55rem 0 0; color:var(--ink); font-size:.9rem; font-weight:700; }
 .quote-form .form-note,.quote-form .privacy-note,.quote-form-intro .form-note { font-size:.875rem; color:var(--muted); line-height:1.8; margin:.65rem 0 0; overflow-wrap:anywhere; }
 .quote-form .privacy-note { margin:0; }
 .quote-form a { color:inherit; text-underline-offset:3px; }
@@ -42,6 +51,7 @@
 .quote-form .cta-btn:active { transform:translateY(1px); }
 .quote-form .cta-btn:disabled { cursor:wait; opacity:.65; }
 .quote-form .cta-btn:focus-visible { outline:3px solid var(--ink); outline-offset:4px; }
+#quote-form-msg:empty { display:none; }
 #quote-form-msg[data-state="err"] { color:var(--quote-error); }
 #quote-form-msg[data-state="ok"] { color:var(--ink); }
 .msg-icon { padding-right:.5rem; font-weight:700; }
