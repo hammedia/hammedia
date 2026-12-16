@@ -72,13 +72,10 @@ function renderReport(report, business) {
   const requestedName = normalizeName(business);
   rows.replaceChildren();
 
-  for (const [id, label] of providers) {
+  for (const [id, label] of providers.filter(([id]) => queryResults.some(answer => answer.provider === id))) {
     const provider = node('section', '', 'query-result');
     provider.append(node('h3', label + (id === 'openai' ? ' API' : '')));
     const answers = queryResults.filter(entry => entry.provider === id);
-    if (!answers.length) {
-      provider.append(node('p', '아래 링크에서 같은 질문으로 확인할 수 있어요.', 'small'));
-    }
     for (const answer of answers) {
       const question = node('p');
       question.append(node('strong', answer.question || '질문'));
@@ -138,7 +135,7 @@ function renderReport(report, business) {
   highlight.hidden = !firstMatch;
   highlight.textContent = firstMatch ? `${firstMatch.question} · ${firstMatch.position}번째` : '';
   document.querySelector('#result-count').textContent = measured ?
-    `AI 다섯 곳 가운데 ${measured}곳 답변을 확인했고, ${found}곳이 이 가게를 불렀어요.` : '이번 검색에서 확인한 응답이 없어요.';
+    `OpenAI 웹 검색에서 두 질문 중 ${queryResults.filter(answer => answer.status === 'ok').length}개의 답변을 확인했어요.` : '이번 검색에서 확인한 응답이 없어요.';
   document.querySelector('#ring-number').textContent = `${found}곳에 등장`;
   document.querySelector('#ring-total').textContent = `확인 ${measured}곳 중`;
   document.querySelector('#result-ring').style.setProperty('--portion', measured ? `${found / measured * 100}%` : '0%');
@@ -190,6 +187,7 @@ form.addEventListener('submit', async event => {
   } catch {
     status.textContent = '지금 자동 진단 응답을 받지 못했어요. 아래에서 같은 질문을 직접 물어볼 수 있어요.';
   } finally {
+    if (result.hidden) document.querySelector('.self-check').open = true;
     form.removeAttribute('aria-busy');
     submit.disabled = false;
   }

@@ -72,6 +72,9 @@ h1 em { font-style: normal; color: var(--yellow); }
 .heo { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: clamp(18px, 4vw, 32px); background: var(--navy); color: #fff; }
 .heo .kicker { color: var(--yellow); }
 .heo .contact { flex: none; }
+.manual-contact { display: inline-flex; margin-top: 14px; }
+.self-check { margin-top: 16px; }
+.self-check summary { cursor: pointer; font-weight: 750; }
 footer { min-height: 76px; }
 @media (max-width: 720px) {
   .hero { grid-template-columns: 1fr; gap: 20px; }
