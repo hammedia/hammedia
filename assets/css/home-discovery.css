@@ -283,3 +283,13 @@
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+
+.home-discovery h1:lang(ko) {
+  font-size: clamp(28px, 8.4vw, 49px);
+  line-height: 1.12;
+  word-break: keep-all;
+}
+
+#heo-faq {
+  scroll-margin-top: 80px;
+}
