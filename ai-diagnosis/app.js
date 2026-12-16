@@ -23,6 +23,16 @@ const status = document.querySelector('#status');
 const result = document.querySelector('#result');
 const questions = document.querySelector('#questions');
 const services = document.querySelector('#services');
+const entry = new URLSearchParams(window.location.search);
+const fromThreads = entry.get('from') === 'threads' ||
+  (entry.get('from') === null && entry.get('utm_source') === 'threads');
+if (fromThreads) {
+  for (const link of document.querySelectorAll('[data-diagnosis-inquiry]')) {
+    const destination = new URL(link.href);
+    destination.searchParams.set('from', 'threads');
+    link.href = destination.href;
+  }
+}
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -145,6 +155,7 @@ function renderReport(report, business) {
 
   const measured = measuredProviders.size;
   const found = foundProviders.size;
+  document.querySelector('#result-next-step').hidden = measured === 0 || found > 0;
   const stamp = new Date(report.measuredAt);
   document.querySelector('#result-time').textContent = Number.isNaN(stamp.valueOf()) ? '이번 측정' :
     new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short' }).format(stamp) + ' KST';
@@ -199,6 +210,7 @@ form.addEventListener('submit', async event => {
   }
   const category = form.elements.category.value;
   const payload = { area, category };
+  if (fromThreads) payload.from = 'threads';
   if (category === 'custom') {
     const custom = customCategoryValue();
     if (!isCustomCategory(custom)) {

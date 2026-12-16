@@ -46,6 +46,10 @@ h1 em { font-style: normal; color: var(--yellow); }
 .result-head h2, .example h2, .countercheck h2, .heo h2 { margin-top: 7px; font-size: clamp(1.48rem, 4vw, 2.24rem); overflow-wrap: anywhere; }
 .result-head p:not(.kicker), .countercheck p, .heo p:not(.kicker) { margin-top: 8px; }
 .result-highlight { font-weight: 850; color: #274e7f; overflow-wrap: anywhere; }
+.result-next-step { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: #e7eef9; }
+.result-next-step h3 { font-size: 1rem; }
+.result-next-step p { margin-top: 6px; }
+.result-next-step a { display: inline-block; margin-top: 9px; color: #233e64; font-weight: 780; text-underline-offset: .2em; }
 .ring { --portion: 0%; display: grid; place-items: center; width: 94px; aspect-ratio: 1; flex: 0 0 auto; border-radius: 50%; background: conic-gradient(#2c568b var(--portion), #d4dfef 0); }
 .ring > span { display: grid; place-content: center; text-align: center; width: 81%; aspect-ratio: 1; border-radius: 50%; background: #fffdf9; line-height: 1.12; }
 .ring b { font-size: 1.14rem; font-variant-numeric: tabular-nums; }

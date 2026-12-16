@@ -7,8 +7,8 @@
   <meta name="description" content="동네 손님처럼 AI에 물어보세요. 우리 가게가 추천됐는지, 몇 번째에 나왔는지 확인합니다.">
   <link rel="canonical" href="https://hammedia.co.kr/ai-diagnosis/">
   <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="./style.css?v=20261216-custom-category">
-  <script src="./app.js?v=20261216-custom-category" defer></script>
+  <link rel="stylesheet" href="./style.css?v=20261217-next-step">
+  <script src="./app.js?v=20261217-next-step" defer></script>
 </head>
 <body>
   <header class="top">
@@ -62,6 +62,11 @@
         <div class="ring" id="result-ring" aria-hidden="true"><span><small id="ring-total"></small><b id="ring-number"></b></span></div>
       </div>
       <div id="result-rows"></div>
+      <aside id="result-next-step" class="result-next-step" aria-labelledby="result-next-step-title" hidden>
+        <h3 id="result-next-step-title">오늘 직접 해 보세요</h3>
+        <p>네이버 플레이스와 구글 업체 프로필 소개 첫 줄에 ‘공덕역 근처 꽃집입니다’처럼 실제 동네와 업종을 적어 보세요.</p>
+        <a data-diagnosis-inquiry href="/quote/?source=shop-ai-diagnosis#quote-form">같이 하고 싶으시면 문의하기 ↗</a>
+      </aside>
       <p class="small">이 시각에 받은 추천 순서예요. 질문이나 시각이 바뀌면 답도 달라질 수 있어요.</p>
     </section>
 
@@ -88,7 +93,7 @@
     <section id="countercheck" class="countercheck" aria-labelledby="countercheck-title">
       <h2 id="countercheck-title">나머지 네 곳도 한 장에.</h2>
       <p>햄미디어가 Gemini, Perplexity, 이음큐브, 에이닷올에 직접 물어보고 우리 가게가 나왔는지와 순서를 보내 드려요.</p>
-      <a class="contact manual-contact" href="/quote/?source=shop-ai-diagnosis#quote-form">네 곳 진단 문의 ↗</a>
+      <a class="contact manual-contact" data-diagnosis-inquiry href="/quote/?source=shop-ai-diagnosis#quote-form">네 곳 진단 문의 ↗</a>
       <details class="self-check"><summary>같은 질문을 직접 물어보고 싶어요</summary>
       <div class="questions" id="questions"></div>
       <div class="services" id="services"></div>
@@ -101,7 +106,7 @@
         <h2 id="heo-title">찾힌 다음, 찾아오는 길까지.</h2>
         <p>마포바다의 메뉴와 예약을 홈페이지에 담고, 대흥역에서 오는 약도와 네이버 플레이스에 닿는 명함 QR도 만들었어요.</p>
       </div>
-      <a class="contact" href="/quote/?source=shop-ai-diagnosis#quote-form">우리 가게 이야기하기 ↗</a>
+      <a class="contact" data-diagnosis-inquiry href="/quote/?source=shop-ai-diagnosis#quote-form">우리 가게 이야기하기 ↗</a>
     </section>
   </main>
 
