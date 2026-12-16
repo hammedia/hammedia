@@ -12,9 +12,9 @@
 고객의 발견부터 방문, 구매, 만족, 재방문까지.
 이름은 HAM, 목적은 Human.
 
-IEO로 나를 알고, SEO로 찾히고, AEO로 답이 되고, GEO로 추천됩니다. HEO(HAM Experience Optimization)는 손님이 가게를 발견한 뒤 방문하고, 구매하고, 만족하고, 다시 찾아오는 경험까지 살피는 햄미디어의 방식입니다.
+HEO(HAM Experience Optimization)는 손님이 가게를 발견한 뒤 방문하고, 구매하고, 만족하고, 다시 찾아오는 경험까지 살피는 햄미디어의 방식입니다.
 
-김유진 작가님의 『고객은 검색창을 떠났다』에서 배우고 영감을 받았습니다. 검색을 넘어 사람의 경험을 살피는 흐름을, 햄미디어는 동네 가게의 일에 적용합니다. [Search Engine Land가 소개한 HXO](https://searchengineland.com/human-experience-optimization-why-experience-now-shapes-search-visibility-468132)
+검색을 넘어 사람의 경험을 살피는 흐름을, 햄미디어는 동네 가게의 일에 적용합니다. [Search Engine Land가 소개한 HXO](https://searchengineland.com/human-experience-optimization-why-experience-now-shapes-search-visibility-468132)
 
 ## 서비스와 가격
 
