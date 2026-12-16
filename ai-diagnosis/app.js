@@ -139,7 +139,7 @@ function renderReport(report, business) {
   highlight.textContent = firstMatch ? `${firstMatch.question} · ${firstMatch.position}번째` : '';
   document.querySelector('#result-count').textContent = measured ?
     `AI 다섯 곳 가운데 ${measured}곳 답변을 확인했고, ${found}곳이 이 가게를 불렀어요.` : '이번 검색에서 확인한 응답이 없어요.';
-  document.querySelector('#ring-number').textContent = `${found}곳 등장`;
+  document.querySelector('#ring-number').textContent = `${found}곳에 등장`;
   document.querySelector('#ring-total').textContent = `확인 ${measured}곳 중`;
   document.querySelector('#result-ring').style.setProperty('--portion', measured ? `${found / measured * 100}%` : '0%');
   document.querySelector('#result-ring').hidden = measured === 0;

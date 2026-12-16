@@ -49,6 +49,8 @@ h1 em { font-style: normal; color: var(--yellow); }
 .ring b { font-size: 1.14rem; font-variant-numeric: tabular-nums; }
 .example-ring b { font-size: 1.5rem; }
 .ring small { margin-top: .22rem; font-size: .68rem; color: #485d75; }
+#ring-total { margin: 0 0 .22rem; }
+#ring-number { font-size: .98rem; }
 .query-result { border-top: 1px solid var(--border); padding-block: 12px; }
 .query-result h3 { font-size: 1rem; margin-bottom: 7px; overflow-wrap: anywhere; }
 .query-result p { overflow-wrap: anywhere; }
