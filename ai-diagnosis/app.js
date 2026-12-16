@@ -180,7 +180,7 @@ form.addEventListener('submit', async event => {
       signal: AbortSignal.timeout(29000),
     });
     if (response.status === 429) {
-      status.textContent = '오늘 준비한 자동 진단 횟수를 다 썼어요. 아래에서 같은 질문을 바로 복사할 수 있어요.';
+      status.textContent = '자동 진단 이용 한도에 닿았어요. 아래에서 같은 질문을 바로 복사할 수 있어요.';
       return;
     }
     if (!response.ok) throw new Error('Diagnosis unavailable');
