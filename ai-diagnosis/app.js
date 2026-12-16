@@ -16,6 +16,9 @@ const categories = {
 };
 const form = document.querySelector('#diagnosis');
 const submit = document.querySelector('#measure');
+const businessField = document.querySelector('#business');
+const customField = form.elements.customCategory;
+const customSection = document.querySelector('#custom-category');
 const status = document.querySelector('#status');
 const result = document.querySelector('#result');
 const questions = document.querySelector('#questions');
@@ -28,9 +31,22 @@ function node(tag, text, className) {
   return element;
 }
 
+function customCategoryValue() {
+  return customField.value.normalize('NFKC').trim().replace(/ +/g, ' ');
+}
+
+function isCustomCategory(value) {
+  return /^[\p{L}\p{N}][\p{L}\p{N} .·-]{0,23}$/u.test(value) && /\p{L}/u.test(value);
+}
+
 function getQuestions() {
-  const area = form.elements.area.value.trim().replace(/\s+/g, ' ') || '대흥역';
-  return categories[form.elements.category.value].map(topic => `${area} ${topic}`);
+  const area = form.elements.area.value.normalize('NFKC').trim().replace(/ +/g, ' ') || '대흥역';
+  const category = form.elements.category.value;
+  if (category === 'custom') {
+    const custom = customCategoryValue();
+    return isCustomCategory(custom) ? [`${area} ${custom} 추천`, `${area} ${custom} 어디가 좋아요`] : [];
+  }
+  return categories[category].map(topic => `${area} ${topic}`);
 }
 
 function showQuestions() {
@@ -48,7 +64,11 @@ function showQuestions() {
     });
     return button;
   });
-  questions.replaceChildren(...buttons);
+  if (buttons.length) {
+    questions.replaceChildren(...buttons);
+  } else {
+    questions.replaceChildren(node('p', '업종을 입력하면 복사할 질문이 보여요.', 'small'));
+  }
 }
 
 function safeLink(value) {
@@ -153,16 +173,40 @@ for (const [, label, url] of providers) {
   services.append(link);
 }
 form.elements.area.addEventListener('input', showQuestions);
-form.elements.category.addEventListener('change', showQuestions);
-showQuestions();
+function syncCustomCategory(focusField = false) {
+  const custom = form.elements.category.value === 'custom';
+  customSection.hidden = !custom;
+  customField.disabled = !custom;
+  customField.required = custom;
+  if (custom && focusField) customField.focus();
+  showQuestions();
+}
+form.elements.category.addEventListener('change', () => syncCustomCategory(true));
+customField.addEventListener('input', () => {
+  customField.setCustomValidity('');
+  showQuestions();
+});
+syncCustomCategory();
+submit.disabled = false;
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  const business = form.elements.business.value.trim();
+  const business = businessField.value.trim();
   const area = form.elements.area.value.trim();
   if (!normalizeName(business) || !normalizeName(area)) {
     status.textContent = '가게 이름과 동네를 입력해 주세요.';
     return;
+  }
+  const category = form.elements.category.value;
+  const payload = { area, category };
+  if (category === 'custom') {
+    const custom = customCategoryValue();
+    if (!isCustomCategory(custom)) {
+      customField.setCustomValidity('업종 이름을 한글이나 영문이 포함된 24자 이내로 적어 주세요.');
+      customField.reportValidity();
+      return;
+    }
+    payload.customCategory = custom;
   }
   submit.disabled = true;
   result.hidden = true;
@@ -173,7 +217,7 @@ form.addEventListener('submit', async event => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       // The business name stays in the browser and is only used for comparison.
-      body: JSON.stringify({ area, category: form.elements.category.value }),
+      body: JSON.stringify(payload),
       signal: AbortSignal.timeout(29000),
     });
     if (response.status === 429) {

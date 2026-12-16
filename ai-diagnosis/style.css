@@ -33,6 +33,7 @@ h1 em { font-style: normal; color: var(--yellow); }
 .form label { display: block; font-weight: 750; margin: 0 0 6px; font-size: .88rem; }
 .form input, .form select { display: block; width: 100%; min-width: 0; min-height: 46px; padding: 9px 11px; border: 1px solid #9ba9ba; border-radius: 9px; background: #fff; color: var(--ink); }
 .form-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-top: 12px; }
+.custom-category { margin-top: 12px; }
 #measure, .contact { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 0; border-radius: 10px; background: var(--yellow); color: #172339; font-weight: 850; text-decoration: none; padding: 12px 15px; min-height: 47px; }
 #measure { width: 100%; margin-top: 14px; cursor: pointer; }
 #measure:disabled { opacity: .65; cursor: wait; }
