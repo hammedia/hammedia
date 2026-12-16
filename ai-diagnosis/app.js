@@ -34,6 +34,15 @@ if (fromThreads) {
   }
 }
 
+if (entry.get('from') === 'ad' && entry.get('source') === 'ig-ad-hero-1216') {
+  for (const link of document.querySelectorAll('[data-diagnosis-inquiry]')) {
+    const destination = new URL(link.href);
+    destination.searchParams.set('source', 'ig-ad-hero-1216');
+    destination.searchParams.set('from', 'ad');
+    link.href = destination.href;
+  }
+}
+
 function node(tag, text, className) {
   const element = document.createElement(tag);
   if (text) element.textContent = text;
