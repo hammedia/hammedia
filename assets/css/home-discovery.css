@@ -180,3 +180,72 @@
   white-space: nowrap;
 }
 }
+
+.home-video-info .home-discovery-inner {
+  padding-top: 28px;
+  padding-bottom: 34px;
+  border-top: 1px solid #c9d7df;
+}
+
+.home-video-info h2 {
+  font-size: clamp(23px, 5vw, 30px);
+  line-height: 1.25;
+}
+
+.video-prices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 10px;
+  margin: 14px 0 26px;
+}
+
+.video-prices > div {
+  border-radius: 10px;
+  background: #e5f0f6;
+  padding: 14px;
+}
+
+.video-prices dt, .video-prices strong {
+  font-weight: 850;
+}
+
+.video-prices dd {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.video-prices small {
+  display: block;
+  color: #344652;
+  margin: 5px 0;
+}
+
+.video-prices a, .video-faq a {
+  text-decoration: underline;
+}
+
+.video-faq details {
+  border-bottom: 1px solid #c9d7df;
+}
+
+.video-faq summary {
+  cursor: pointer;
+  font-weight: 850;
+  padding: 12px 0;
+  min-height: 44px;
+}
+
+.video-faq details p {
+  padding: 0 0 13px 16px;
+  color: #344652;
+  overflow-wrap: anywhere;
+}
+
+.home-discovery summary:focus-visible {
+  outline: 3px solid #245d8c;
+  outline-offset: 3px;
+}
+
+#video-prices, #video-faq {
+  scroll-margin-top: 80px;
+}
