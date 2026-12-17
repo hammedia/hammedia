@@ -8,7 +8,7 @@ const providers = [
 ];
 const categories = {
   restaurant: ['맛집', '단체 회식 장소'],
-  seafood: ['횟집', '단체 모임 횟집'],
+  seafood: ['횟집 추천해 줘', '단체 모임 횟집'],
   cafe: ['카페 추천', '조용한 카페'],
   salon: ['미용실 추천', '커트 잘하는 미용실'],
   academy: ['학원 추천', '상담할 만한 학원'],
