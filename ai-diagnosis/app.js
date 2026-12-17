@@ -26,10 +26,13 @@ const services = document.querySelector('#services');
 const entry = new URLSearchParams(window.location.search);
 const fromThreads = entry.get('from') === 'threads' ||
   (entry.get('from') === null && entry.get('utm_source') === 'threads');
-if (fromThreads) {
+const fromYoutubeChannelFirst = entry.get('from') === 'youtube' &&
+  entry.get('utm_content') === 'channel_first';
+if (fromThreads || fromYoutubeChannelFirst) {
   for (const link of document.querySelectorAll('[data-diagnosis-inquiry]')) {
     const destination = new URL(link.href);
-    destination.searchParams.set('from', 'threads');
+    destination.searchParams.set('from', fromThreads ? 'threads' : 'youtube');
+    if (fromYoutubeChannelFirst) destination.searchParams.set('utm_content', 'channel_first');
     link.href = destination.href;
   }
 }
@@ -267,6 +270,7 @@ form.addEventListener('submit', async event => {
   const category = form.elements.category.value;
   const payload = { area, category };
   if (fromThreads) payload.from = 'threads';
+  if (fromYoutubeChannelFirst) payload.from = 'youtube-channel-first';
   if (category === 'custom') {
     const custom = customCategoryValue();
     if (!isCustomCategory(custom)) {
