@@ -152,7 +152,7 @@ function renderReport(report, business, alias, area, confirmedNames = new Set())
       } else if (hasCandidate) {
         provider.append(node('p', '이름이 비슷한 추천이 있어요. 같은 가게인지 아래 목록과 출처에서 확인해 보세요.'));
       } else {
-        provider.append(node('p', '이 답변의 추천 목록에서 같은 이름을 확인하지 못했어요.'));
+        provider.append(node('p', names.length ? '아래 추천 목록에 같은 이름이 없어요.' : '이번 답변에서 추천 가게를 확인하지 못했어요.'));
       }
       if (names.length) {
         const list = node('ul');
@@ -225,7 +225,7 @@ function renderReport(report, business, alias, area, confirmedNames = new Set())
   document.querySelector('#ring-number').textContent = `${found}곳에 등장`;
   document.querySelector('#ring-total').textContent = `확인 ${measured}곳 중`;
   document.querySelector('#result-ring').style.setProperty('--portion', measured ? `${found / measured * 100}%` : '0%');
-  document.querySelector('#result-ring').hidden = measured === 0 || (found === 0 && needsReview);
+  document.querySelector('#result-ring').hidden = found === 0;
   result.hidden = false;
   heading.focus();
   result.scrollIntoView({ block: 'start' });
