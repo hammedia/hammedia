@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f1e4">
+<title>같은 인생, 다른 음악 · 우리끼리오디오 청음실</title>
+<meta name="description" content="같은 한 줄을 시티팝과 포크로, 영어와 일본어로 들어보세요. 햄이 만든 여섯 곡으로 직접 저음을 조절하고 마음에 드는 한 곡을 골라 보세요.">
+<link rel="canonical" href="https://hammedia.co.kr/ham-media-archive/ra180/music/">
+<link rel="stylesheet" href="player.css">
+<script type="module" src="player.js"></script>
+</head>
+<body>
+<header>
+<a class="logo" href="../../pages/music-audio.html"><i></i>HAM MEDIA <span data-i="brand">우리끼리오디오</span></a>
+<nav aria-label="Language"><button lang="ko" id="ko">한국어</button><button lang="en" id="en">EN</button><button lang="ja" id="ja">日本語</button></nav>
+</header>
+<main>
+<div class="intro"><div><div class="edition">LISTENING ROOM　/　01</div>
+<h1 data-i="title">같은 인생, 다른 음악</h1>
+<p data-i="lead">같은 가사를 두 곡으로 들어 보세요. 오늘은 어느 쪽에 마음이 가세요?</p></div>
+<a class="old" id="back" href="../" data-i="old">밤 볼륨으로 ↗</a></div>
+<section class="console" aria-label="Player">
+<div class="stage">
+<div class="turntable" aria-hidden="true"><div class="vinyl"><i></i></div><div id="sleeve"></div></div>
+<div class="primary">
+<div class="row"><small id="tag"></small><div class="transport">
+<button id="prev" data-tip="prev">|◀</button><button id="next" data-tip="next">▶|</button></div></div>
+<h2 id="song"></h2>
+<p id="line"></p>
+<div class="timeline"><div id="wave"></div><input id="seek" data-tip="seek" min="0" max="1000" value="0" type="range"></div>
+<div class="row stamp"><time id="time">0:00</time><span id="mode"></span><time id="end"></time></div>
+<div class="actions"><button class="play" id="play"></button><button id="duet"></button></div>
+<div class="row tools"><button id="solo" data-i="solo">↺ 처음부터 한 곡</button><button id="share" data-i="share">이 곡 링크 복사</button></div>
+<div id="notice" role="status"></div>
+</div>
+</div>
+<div id="vote" hidden><span data-i="vote">어느 쪽으로 한 곡 다 들을까요?</span><div><button id="one"></button><button id="two"></button></div></div>
+<div class="controls">
+<div class="knobWrap"><div id="knob" aria-hidden="true"><i></i></div>
+<div class="setting"><label for="amp"><span data-i="amp">앰프</span> <output id="db"></output></label>
+<input type="range" min="-22" max="0" value="0" id="amp"></div>
+<button id="night"></button></div>
+<div class="ab"><button id="a" data-i="a">A　함께 줄이기</button><button id="b" data-i="b">B　저음 유지</button></div>
+<div class="setting master"><label for="volume"><span data-i="volume">전체 음량</span><output id="level"></output></label><input type="range" id="volume" value="38"></div>
+</div>
+<div class="hint" id="hint"></div>
+</section>
+<section class="shelf"><div class="shelf-title"><h2 data-i="pick">오늘의 선곡</h2><small>03 PAIRS　／　06 TRACKS</small></div>
+<div id="library"></div></section>
+<div class="notes"><div>
+<small>LINER NOTES</small>
+<h2 id="noteTitle"></h2>
+<p id="note"></p></div>
+<div><small>NIGHT VOLUME</small>
+<h2 data-i="why">손잡이를 내려도 남는 소리</h2>
+<p data-i="how"></p><a id="original" href="../" data-i="original">피아노와 베이스로 다시 듣기 ↗</a></div></div>
+<details><summary data-i="about">이 음악과 청음실에 관해</summary><p data-i="credits"></p><p data-i="method"></p></details>
+<noscript>JavaScript를 켜야 재생할 수 있습니다. Enable JavaScript to listen.</noscript>
+</main>
+<footer><a href="../../pages/music-audio.html" data-i="archive">← 음악·오디오별</a><span>HAM MEDIA　 /　 OOKKIO AUDIO</span></footer>
+</body></html>
