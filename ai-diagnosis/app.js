@@ -134,10 +134,21 @@ function renderReport(report, business, alias, area, confirmedNames = new Set())
       const question = node('p');
       question.append(node('strong', answer.question || '질문'));
       provider.append(question);
+      const refined = answer.retry === 'completed';
+      const method = {
+        completed: '첫 검색에서 가게를 찾지 못해 같은 질문의 지역과 업종을 구체화해 한 번 더 검색했어요. 아래는 보완 검색 결과예요.',
+        failed: '첫 검색에서 가게를 찾지 못했고 보완 검색은 실패했어요. 추천 여부를 판단할 수 없어요.',
+        time_limit: '시간이 부족해 첫 검색 결과만 보여 드려요.',
+        limit: '검색 한도에 닿아 첫 검색 결과만 보여 드려요.',
+        reservation_failed: '보완 검색을 시작하지 못해 첫 검색 결과만 보여 드려요.',
+      }[answer.retry];
+      if (method) provider.append(node('p', method, 'small'));
+      if (answer.retry === 'failed') continue;
       if (answer.status !== 'ok' || !Array.isArray(answer.names)) {
         provider.append(node('p', '이번에는 답변을 확인하지 못했어요.', 'small'));
         continue;
       }
+      if (!method) provider.append(node('p', '첫 검색 결과', 'small'));
       measuredProviders.add(id);
       const names = answer.names.filter(name => typeof name === 'string' && name.trim()).slice(0, 5);
       const normalized = names.map(normalizeName);
@@ -149,7 +160,7 @@ function renderReport(report, business, alias, area, confirmedNames = new Set())
       needsReview ||= hasCandidate;
       if (index >= 0) {
         foundProviders.add(id);
-        ranked.push({ question: answer.question, position: index + 1 });
+        ranked.push({ question: answer.question, position: index + 1, refined });
         const shownAs = normalized[index] === requestedName ? '' : '“' + names[index] + '”라는 이름으로 ';
         provider.append(node('p', shownAs + (index + 1) + '번째로 나왔어요.'));
       } else if (hasCandidate) {
@@ -172,23 +183,25 @@ function renderReport(report, business, alias, area, confirmedNames = new Set())
         provider.append(list);
       }
       const sources = (Array.isArray(answer.sources) ? answer.sources : []).slice(0, 4);
-      const links = sources.map(source => {
-        if (!source || typeof source.url !== 'string') return null;
-        const url = safeLink(source.url);
-        if (!url) return null;
-        const link = node('a', source.title || new URL(url).hostname);
-        link.href = url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        return link;
-      }).filter(Boolean);
-      if (links.length) {
-        const list = node('div', '이 답변의 출처 ', 'small');
-        links.forEach((link, index) => {
-          if (index) list.append(' · ');
-          list.append(link);
-        });
-        provider.append(list);
+      for (const cited of [true, false]) {
+        const links = sources.filter(source => Boolean(source?.cited) === cited).map(source => {
+          if (!source || typeof source.url !== 'string') return null;
+          const url = safeLink(source.url);
+          if (!url) return null;
+          const link = node('a', source.title || new URL(url).hostname);
+          link.href = url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          return link;
+        }).filter(Boolean);
+        if (links.length) {
+          const list = node('div', (refined ? '보완 검색' : '첫 검색') + (cited ? ' 인용 출처 ' : ' 참고 자료 '), 'small');
+          links.forEach((link, index) => {
+            if (index) list.append(' · ');
+            list.append(link);
+          });
+          provider.append(list);
+        }
       }
       if (index < 0 && names.length) {
         const confirm = node('details', '', 'custom-category');
@@ -222,7 +235,7 @@ function renderReport(report, business, alias, area, confirmedNames = new Set())
   const highlight = document.querySelector('#result-highlight');
   const firstMatch = ranked.sort((left, right) => left.position - right.position)[0];
   highlight.hidden = !firstMatch && !needsReview;
-  highlight.textContent = firstMatch ? `${firstMatch.question} · ${firstMatch.position}번째` : '같은 가게인지 확인할 추천이 있어요.';
+  highlight.textContent = firstMatch ? `${firstMatch.question} · ${firstMatch.position}번째${firstMatch.refined ? ' (보완 검색)' : ''}` : '같은 가게인지 확인할 추천이 있어요.';
   document.querySelector('#result-count').textContent = measured ?
     `OpenAI 웹 검색에서 두 질문 중 ${queryResults.filter(answer => answer.status === 'ok').length}개의 답변을 확인했어요.` : '이번 검색에서 확인한 응답이 없어요.';
   document.querySelector('#ring-number').textContent = `${found}곳에 등장`;
