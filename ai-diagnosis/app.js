@@ -143,6 +143,9 @@ function renderReport(report, business, alias, area, confirmedNames = new Set())
         reservation_failed: '보완 검색을 시작하지 못해 첫 검색 결과만 보여 드려요.',
       }[answer.retry];
       if (method) provider.append(node('p', method, 'small'));
+      if (typeof answer.retryQuery === 'string' && answer.retryQuery) {
+        provider.append(node('p', '보완 검색 요청 문구 · ' + answer.retryQuery, 'small'));
+      }
       if (answer.retry === 'failed') continue;
       if (answer.status !== 'ok' || !Array.isArray(answer.names)) {
         provider.append(node('p', '이번에는 답변을 확인하지 못했어요.', 'small'));
