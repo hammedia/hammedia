@@ -319,7 +319,7 @@
       const contextSource = window.HamStarContext?.source(baseSource) ?? baseSource;
       const isWorkSource = /^video-work-[A-Za-z0-9_-]{11}$/.test(baseSource || "");
       const retainOrigin = (bookExample ? "work-book-making" : null) || caseSource ||
-        (isWorkSource || ["day100-service", "day100-ending", "work-menu-guide", "work-three-shots", "shop-ai-diagnosis"].includes(baseSource) ? baseSource : null);
+        (isWorkSource || ["day100-service", "day100-ending", "work-menu-guide", "work-menu-guide-visit", "work-three-shots", "shop-ai-diagnosis"].includes(baseSource) ? baseSource : null);
       let inquirySource = retainOrigin && contextSource?.startsWith("star-platform|")
         ? retainOrigin + contextSource.slice("star-platform".length) : (bookExample ? "work-book-making" : contextSource);
       let diagnosisTag = "";
