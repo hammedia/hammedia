@@ -90,6 +90,8 @@ body.lit .btn:active{box-shadow:0 1px 0 #05060F}
 .row .btn{flex:1;min-width:0}
 .row .btn.primary{font-size:16.5px;padding:0 6px}
 .btn:disabled{opacity:.55;cursor:default}
+.btn.primary.share{background:#FF8CC6;flex:1.25}
+.row.three .btn{padding:0 4px;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .btn:disabled:active{transform:none;box-shadow:0 4px 0 #22201B}
 .gone{display:none!important}
 button:focus-visible,#name:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -159,10 +161,11 @@ button:focus-visible,#name:focus-visible{outline:3px solid var(--ink);outline-of
     </div>
     <div id="bar" class="body" hidden>
       <div class="row">
-        <button type="button" class="btn primary gone" id="vsave" disabled hidden>영상 만드는 중…</button>
+        <button type="button" class="btn primary share" id="share">친구에게 보내기 💌</button>
         <button type="button" class="btn primary" id="save">사진으로 저장</button>
       </div>
-      <div class="row">
+      <div class="row three">
+        <button type="button" class="btn gone" id="vsave" disabled hidden>영상 만드는 중…</button>
         <button type="button" class="btn" id="again">다시 세우기</button>
         <button type="button" class="btn" id="rename">이름 바꾸기</button>
       </div>
@@ -1822,6 +1825,28 @@ btnSave.addEventListener('click',savePhoto);
 btnVideo.addEventListener('click',saveVideo);
 btnAgain.addEventListener('click',function(){start(rawInput,0,true);});
 btnRename.addEventListener('click',toIntro);
+/* 친구에게 보내기: 깬 왁뿌볼 수를 자랑하는 글과 주소를 보낸다. 공유 창이 없으면 복사한다 */
+const SHARE_URL='https://hammedia.co.kr/greetings/christmas-2026/e_squish/';
+function shareText(){
+  const n=M?Object.keys(M.cracked).length:0,nw=M?M.tiles.filter(function(x){return x.wax;}).length:6;
+  const who=M&&M.name?'「'+M.name+'」 이름으로 ':'';
+  const brag=n>=nw?'나 왁뿌볼 '+nw+'개 다 깼어! ':(n>0?'나 왁뿌볼 '+n+'/'+nw+' 깼어! ':'');
+  return brag+who+'14초 만에 크리스마스 말랑이 트리 세웠어. 너도 네 이름으로 해 봐 🎄';
+}
+function copyText(s){
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(s).then(function(){return true;},function(){return false;});}}catch(e){}
+  try{const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');document.body.removeChild(ta);return Promise.resolve(!!ok);}catch(e){return Promise.resolve(false);}
+}
+window.__shareText=shareText;
+$('share').addEventListener('click',function(){
+  const text=shareText();
+  if(navigator.share){
+    try{const p=navigator.share({title:'14초 말랑이 트리',text:text,url:SHARE_URL});if(p&&p.catch)p.catch(function(){});return;}catch(e){}
+  }
+  copyText(text+'\n'+SHARE_URL).then(function(ok){
+    cap.textContent=ok?'복사했어요! 친구 대화방에 붙여 넣어 보내세요.':'이 주소를 보내 주세요: '+SHARE_URL;
+  });
+});
 btnClose.addEventListener('click',closeSheet);
 sheet.addEventListener('click',function(e){if(e.target===sheet)closeSheet();});
 document.addEventListener('keydown',function(e){if(sheetOpen&&(e.key==='Escape'||e.key==='Esc'))closeSheet();});
