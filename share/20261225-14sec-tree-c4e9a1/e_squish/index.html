@@ -204,7 +204,7 @@ const SLOGAN='유해물질 없는 스트레스 해소 말랑이 트리!';     //
 const CAP_INTRO=SLOGAN+' 이름을 넣어 보세요.';
 const CAP_BUILD='AI 동료들이 말랑이를 쌓는 중이에요';
 const CAP_LIT='불이 켜졌어요!';
-const CAP_DONE='다 세웠어요! 말랑이는 누르고, 반들반들한 왁뿌볼은 깨 보세요.';
+const CAP_DONE='다 세웠어요! 말랑이는 누르고, 하얀 왁뿌볼 여섯 개는 눌러서 깨 보세요.';
 const CAP_FAIL='사진을 만들지 못했어요. 화면을 캡처해 주세요.';
 
 
@@ -711,7 +711,7 @@ function makeWax(s,t,size){
     g.translate(box/2,box/2);
     g.save();g.shadowColor='rgba(30,10,60,.45)';g.shadowBlur=9*f*k;g.shadowOffsetX=1*f*k;g.shadowOffsetY=6*f*k;
     let gr=g.createRadialGradient(-R*.35,-R*.45,R*.05,0,0,R*1.15);
-    gr.addColorStop(0,mix(col,'#FFFFFF',.7));gr.addColorStop(.38,col);gr.addColorStop(1,mix(col,'#000000',.42));
+    gr.addColorStop(0,'#FFFFFF');gr.addColorStop(.45,mix(col,'#FFFFFF',.78));gr.addColorStop(1,mix(col,'#FFFFFF',.35));
     g.fillStyle=gr;g.beginPath();g.arc(0,0,R,0,6.2832);g.fill();g.restore();
     g.save();g.beginPath();g.arc(0,0,R,0,6.2832);g.clip();
     g.rotate(-.62);                                         // 왁스 겉에 비스듬히 흐르는 광택 띠
@@ -719,8 +719,15 @@ function makeWax(s,t,size){
     g.fillStyle='rgba(255,255,255,.16)';g.fillRect(-R*1.2,R*.3,R*2.4,R*.1);
     g.restore();
     g.save();g.lineCap='round';g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=R*.07;g.beginPath();g.arc(0,0,R*.86,.35,1.15);g.stroke();g.restore();
-    g.strokeStyle=mix(col,'#000000',.5);g.lineWidth=2*f;g.beginPath();g.arc(0,0,R-f,0,6.2832);g.stroke();
-    glyph(g,t.ch,0,-size*.012,size*.6,'#FFFFFF',size*.66,mix(col,'#000000',.62));
+    /* 위에서 흘러내려 굳은 왁스 자국 */
+    g.save();g.beginPath();g.arc(0,0,R,0,6.2832);g.clip();g.fillStyle='rgba(255,255,255,.92)';
+    g.beginPath();g.moveTo(-R,-R);g.lineTo(R,-R);g.lineTo(R,-R*.42);
+    g.quadraticCurveTo(R*.72,-R*.12,R*.5,-R*.44);g.quadraticCurveTo(R*.3,-R*.7,R*.1,-R*.4);
+    g.quadraticCurveTo(-R*.1,-R*.05,-R*.32,-R*.42);g.quadraticCurveTo(-R*.55,-R*.74,-R*.74,-R*.36);
+    g.quadraticCurveTo(-R*.88,-R*.2,-R,-R*.4);g.closePath();g.fill();g.restore();
+    g.strokeStyle=col;g.lineWidth=5*f;g.beginPath();g.arc(0,0,R-2.5*f,0,6.2832);g.stroke();
+    g.strokeStyle=mix(col,'#000000',.45);g.lineWidth=1.6*f;g.beginPath();g.arc(0,0,R-f*.8,0,6.2832);g.stroke();
+    glyph(g,t.ch,0,size*.03,size*.58,mix(col,'#000000',.55),size*.64,'#FFFFFF');
     /* 또렷한 빛 맺힘(글자 위쪽 가장자리) */
     g.save();g.translate(-R*.4,-R*.6);g.rotate(-.6);g.fillStyle='rgba(255,255,255,.96)';
     g.beginPath();g.ellipse(0,0,R*.3,R*.115,0,0,6.2832);g.fill();g.restore();
@@ -1197,6 +1204,27 @@ function drawScene(g,A,t,o){
   for(let i=0;i<fl.length;i+=2){
     const tile=fl[i],st=fl[i+1],e=easeOutCubic(st.u);
     drawSprite(g,tile.wax?A.wax[tile.k]:A.tiles[tile.k],lerp(tile.from.x,tile.x,e),lerp(tile.from.y,tile.y,e),st.sc,tile.wax?0:tile.from.rot*(1-e),st.al);
+  }
+
+  /* 왁뿌볼 알림: 다 세운 뒤 안 깬 왁뿌볼에 고리가 깜빡이고, 왼쪽 위에 몇 개 깼는지 쪽지가 뜬다 */
+  if(isLit){
+    let nw=0,nc=0;
+    for(let i=0;i<M.tiles.length;i++){
+      const wt=M.tiles[i];if(!wt.wax)continue;nw++;
+      if(M.cracked[wt.k]!==undefined){nc++;continue;}
+      const ph=red||fin?.5:((tl*1.1+wt.k*.17)%1);
+      g.save();g.globalAlpha=(red||fin?.9:(1-ph))*lit;g.strokeStyle='#FFFFFF';g.lineWidth=5;g.setLineDash([9,7]);
+      g.beginPath();g.arc(wt.x,wt.y,TILE*.56+(red||fin?4:ph*16),0,6.2832);g.stroke();g.restore();
+    }
+    if(nw){
+      g.save();g.globalAlpha=lit;g.translate(40,236);
+      g.fillStyle='rgba(255,255,255,.95)';g.strokeStyle='#FF4FA3';g.lineWidth=5;
+      g.beginPath();g.moveTo(26,0);g.arcTo(350,0,350,112,26);g.arcTo(350,112,0,112,26);g.arcTo(0,112,0,0,26);g.arcTo(0,0,350,0,26);g.closePath();g.fill();g.stroke();
+      g.fillStyle='#3A1D5C';g.textAlign='left';g.textBaseline='alphabetic';
+      g.font='800 34px '+FONT;g.fillText(nc>=nw?'왁뿌볼 다 깼다!':'왁뿌볼 '+nc+'/'+nw+' 깼어요',24,48);
+      g.font='700 26px '+FONT;g.fillStyle='#7A2E8E';g.fillText(nc>=nw?'이제 말랑이를 꾹꾹!':'하얀 공을 눌러 뽀각!',24,90);
+      g.restore();
+    }
   }
 
   /* 종이 전구: 줄이 다 차면 달리고, 14.0초 정각에 모두 켜진다 */
