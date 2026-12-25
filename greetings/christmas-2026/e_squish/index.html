@@ -12,7 +12,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#BFEFE2">
-<meta name="description" content="유해물질 없는 스트레스 해소 말랑이 트리! 이름을 넣으면 AI 동료들이 14초 만에 세워 드려요">
 <title>크리스마스 말랑이 트리 · 왁뿌볼 깨기 | 14초 트리 · 햄미디어</title>
 <link rel="icon" href="data:,">
 <style>
@@ -168,7 +167,7 @@ button:focus-visible,#name:focus-visible{outline:3px solid var(--ink);outline-of
         <button type="button" class="btn" id="rename">이름 바꾸기</button>
       </div>
     </div>
-    <p id="note" class="note" hidden>유해물질 없는 스트레스 해소 말랑이 트리! 단톡 대화는 연출이에요.</p>
+    <p id="note" class="note" hidden>유해물질 없는 스트레스 해소 말랑이 트리! 아이디어 · 소율. 단톡 대화는 연출이에요.</p>
   </section>
 </main>
 
@@ -1219,6 +1218,14 @@ function drawScene(g,A,t,o){
       g.save();g.globalAlpha=(red||fin?.9:(1-ph))*lit;g.strokeStyle='#FFFFFF';g.lineWidth=5;g.setLineDash([9,7]);
       g.beginPath();g.arc(wt.x,wt.y,TILE*.56+(red||fin?4:ph*16),0,6.2832);g.stroke();g.restore();
     }
+    /* 이 트리를 생각해 낸 사람 */
+    g.save();g.globalAlpha=lit;g.translate(712,236);
+    g.fillStyle='#FFD21F';g.strokeStyle='#FFFFFF';g.lineWidth=5;
+    g.beginPath();g.moveTo(26,0);g.arcTo(328,0,328,112,26);g.arcTo(328,112,0,112,26);g.arcTo(0,112,0,0,26);g.arcTo(0,0,328,0,26);g.closePath();g.fill();g.stroke();
+    g.fillStyle='#7A2E8E';g.textAlign='center';g.textBaseline='alphabetic';
+    g.font='700 26px '+FONT;g.fillText('이 트리를 생각한 사람',164,44);
+    g.fillStyle='#3A1D5C';g.font='800 40px '+FONT;g.fillText('아이디어 · 소율',164,92);
+    g.restore();
     if(nw){
       g.save();g.globalAlpha=lit;g.translate(40,236);
       g.fillStyle='rgba(255,255,255,.95)';g.strokeStyle='#FF4FA3';g.lineWidth=5;
