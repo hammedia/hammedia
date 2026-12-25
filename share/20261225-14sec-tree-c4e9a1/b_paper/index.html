@@ -136,6 +136,7 @@ button:focus-visible,#name:focus-visible{outline:3px solid var(--ink);outline-of
 </style>
 </head>
 <body>
+<a href="../" id="home" style="position:fixed;left:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:50;padding:8px 12px;border-radius:999px;background:rgba(10,14,40,.62);color:#fff;font:700 14px/1 'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)">← 다른 트리</a>
 <main id="app">
   <h1 class="sr">14초 트리</h1>
   <div id="stage" class="stage">
@@ -1315,7 +1316,7 @@ function savePhoto(){
 }
 
 /* ═══════════ 9. 이벤트 ═══════════ */
-form.addEventListener('submit',function(e){e.preventDefault();start(inp.value,0,true);});
+form.addEventListener('submit',function(e){e.preventDefault();if(!sndTouched&&!Snd.on)setSound(true);start(inp.value,0,true);});
 function clampInput(){const u=units(inp.value,true);if(u.length>12)inp.value=u.slice(0,12).join('');}
 inp.addEventListener('input',function(e){
   if(!e.isComposing)clampInput();          // 12자는 글자(이모지 포함) 단위로 센다. 조합 중에는 건드리지 않는다
@@ -1328,7 +1329,8 @@ function setSound(v){
   snd.setAttribute('aria-checked',Snd.on?'true':'false');
   sndT.textContent=Snd.on?'소리 켜짐':'소리 꺼짐';
 }
-snd.addEventListener('click',function(){setSound(!Snd.on);});
+let sndTouched=false;
+snd.addEventListener('click',function(){sndTouched=true;setSound(!Snd.on);});
 btnSave.addEventListener('click',savePhoto);
 btnVideo.addEventListener('click',saveVideo);
 btnAgain.addEventListener('click',function(){start(rawInput,0,true);});

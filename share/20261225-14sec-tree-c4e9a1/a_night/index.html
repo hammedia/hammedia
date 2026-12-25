@@ -112,6 +112,7 @@ h1{margin:0;font-size:clamp(44px,13.5vw,64px);line-height:1.1;font-weight:800;le
 </style>
 </head>
 <body data-phase="intro" data-ui="0">
+<a href="../" id="home" style="position:fixed;left:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:50;padding:8px 12px;border-radius:999px;background:rgba(10,14,40,.62);color:#fff;font:700 14px/1 'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)">← 다른 트리</a>
 <div id="app">
   <div id="stage" class="stage"><canvas id="cv" width="600" height="750" role="img" aria-label="눈 내리는 겨울 밤, 트리가 설 자리"></canvas></div>
 
@@ -1200,6 +1201,7 @@ function sounds(p, e){
     CHORD.forEach((f, i) => { blip(f, 2.6, .06, 'triangle', i*.014); blip(f*2, 1.4, .012, 'sine', i*.014); });
   }
 }
+let sndTouched = false;
 function setSound(on, byUser){
   soundOn = !!on;
   if (!soundOn) hushAudio();
@@ -1375,13 +1377,14 @@ function savePhoto(){
 /* ───────── 이벤트 ───────── */
 $('panel').addEventListener('submit', ev => {
   ev.preventDefault();
+  if (!sndTouched && !soundOn) setSound(true, false);
   if (soundOn) ensureAudio();
   start(nm.value, 0);
   startRec();
 });
 (() => {
   const list = document.querySelectorAll('[data-snd]');
-  for (let i = 0; i < list.length; i++) list[i].addEventListener('click', () => setSound(!soundOn, true));
+  for (let i = 0; i < list.length; i++) list[i].addEventListener('click', () => { sndTouched = true; setSound(!soundOn, true); });
 })();
 $('again').addEventListener('click', () => { if (soundOn) ensureAudio(); start(cur.raw, 0); startRec(); });
 $('rename').addEventListener('click', toIntro);
