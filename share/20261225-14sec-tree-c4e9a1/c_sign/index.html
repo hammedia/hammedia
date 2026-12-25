@@ -1023,6 +1023,48 @@ function ensureAudio(){
   }catch(err){ac=null;master=null;recDest=null;}
   return ac;
 }
+
+/* ───────── 캐롤: 징글벨(1857년 곡, 저작권 만료)을 직접 찍은 음으로 연주한다 ───────── */
+var Carol=(function(){
+  var nodes=[],g=null;
+  function stop(){
+    try{if(g){var og=g;og.gain.setTargetAtTime(0,og.context.currentTime,.03);setTimeout(function(){try{og.disconnect();}catch(e){}},300);}}catch(e){}
+    for(var i=0;i<nodes.length;i++){try{nodes[i].stop();}catch(e){}}
+    nodes=[];g=null;
+  }
+  function note(ctx,f,t,d,v,type){
+    var o=ctx.createOscillator(),e=ctx.createGain();
+    o.type=type;o.frequency.setValueAtTime(f,t);
+    e.gain.setValueAtTime(.0001,t);
+    e.gain.exponentialRampToValueAtTime(v,t+.012);
+    e.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(e);e.connect(g);o.start(t);o.stop(t+d+.05);nodes.push(o);
+  }
+  function play(ctx,dest,level){
+    stop();
+    if(!ctx||!dest)return;
+    try{
+      g=ctx.createGain();g.gain.value=level||1;g.connect(dest);
+      var B=.4,t0=ctx.currentTime+.3,t=t0,D=587.33,E=659.25,F=739.99,G=783.99,A=880;
+      var M=[[F,1],[F,1],[F,2],[F,1],[F,1],[F,2],[F,1],[A,1],[D,1.5],[E,.5],[F,4],
+             [G,1],[G,1],[G,1.5],[G,.5],[G,1],[F,1],[F,1],[F,.5],[F,.5],[F,1],[E,1],[E,1],[F,1],[E,2],[A,2]];
+      for(var i=0;i<M.length;i++){
+        var d=M[i][1]*B;
+        note(ctx,M[i][0],t,d*.92+.12,.13,'triangle');
+        note(ctx,M[i][0]*2,t,Math.min(d,.35),.03,'sine');
+        t+=d;
+      }
+      var R=[146.83,146.83,146.83,146.83,196,146.83,110,110],V=[220,220,220,220,293.66,220,164.81,164.81];
+      for(var b=0;b<8;b++){
+        var tb=t0+b*4*B;
+        note(ctx,R[b],tb,B*1.8,.09,'triangle');
+        note(ctx,V[b],tb+2*B,B*1.8,.07,'triangle');
+        for(var k=0;k<4;k++)note(ctx,4186,tb+k*B,.06,.012,'square');   /* 방울 */
+      }
+    }catch(e){}
+  }
+  return {play:play,stop:stop};
+})();
 function tone(f,dur,vol,type,delay){
   if(!ac||!master)return;
   try{
@@ -1101,6 +1143,8 @@ function layout(){
 }
 function start(raw,at){
   at=at||0;lastRaw=raw;
+  Carol.stop();
+  if(soundOn&&!at&&ac&&master)Carol.play(ac,master,2);
   var m=makeModel(raw);
   ensureTiles(A,m);
   m.t0=performance.now()-at*1000;
@@ -1109,6 +1153,7 @@ function start(raw,at){
   syncPhase(at);
 }
 function toIntro(){
+  Carol.stop();
   run=null;syncPhase(0);
   cv.setAttribute('aria-label','14초 트리 전광판');
   if(window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){try{inp.focus();inp.select();}catch(err){}}
@@ -1273,6 +1318,7 @@ function savePhoto(){
 /* ───────── 소리 토글 ───────── */
 function setSound(on,quiet){
   soundOn=!!on;
+  if(!soundOn)Carol.stop();
   if(soundOn&&!ensureAudio())soundOn=false;
   snd.setAttribute('aria-checked',soundOn?'true':'false');
   sndMini.setAttribute('aria-checked',soundOn?'true':'false');
