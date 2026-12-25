@@ -1765,7 +1765,7 @@ function frame(){
   drawScene(ctx,A,t,{reduced:reduced,final:false,play:PLAY});
   if(PLAY){
     const nc=Object.keys(M.cracked).length,hk=nc+'|'+pokeN;
-    if(hk!==hudKey){hudKey=hk;hudC.textContent=nc>=N_WAX?'왁뿌볼 다 깼다!':'왁뿌볼 '+nc+'/'+N_WAX;hudN.textContent='꾹 '+pokeN+'번';}
+    if(hk!==hudKey){hudKey=hk;hudC.textContent=nc>=N_WAX?'왁뿌볼 다 깼다!':'왁뿌볼 '+nc+'/'+N_WAX;hudN.textContent='꾹 '+pokeN+'번'+(HAPDBG?' · 톡 '+hapN:'');}
   }
   if(!bBuild.hidden)prog.style.transform='scaleX('+sat(t/T_LIGHT).toFixed(4)+')';
 }
@@ -1892,13 +1892,14 @@ let pokeN=0,lastPoke=-1,lastTouchAt=0;
 const Hap=function(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}};
 /* 아이폰: 웹에서 진동을 직접 울릴 수 없다. 사파리의 스위치 체크박스는 "진짜 손가락 탭"으로 바뀔 때만 톡 하고 울리므로,
    트리 위에 투명한 label 을 덮어 손가락 탭이 숨은 스위치로 전달되게 한다(코드로 누르는 click 은 울리지 않는다) */
-let hapL=null;
+let hapL=null,hapN=0;const HAPDBG=/[?&]hapdbg=1/.test(location.search);
 try{
   const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if((ios&&!navigator.vibrate)||/[?&]hapl=1/.test(location.search)){
     const sw=document.createElement('input');sw.type='checkbox';sw.setAttribute('switch','');sw.tabIndex=-1;
     sw.style.cssText='position:absolute;margin:0;width:1px;height:1px;visibility:hidden';
     sw.addEventListener('click',function(e){e.stopPropagation();});
+    sw.addEventListener('change',function(){hapN++;hudKey='';});   // 스위치가 실제로 바뀐 횟수(= 사파리가 톡 하고 울리는 순간)
     hapL=document.createElement('label');hapL.id='hapl';hapL.setAttribute('aria-hidden','true');hapL.hidden=true;
     hapL.style.cssText='position:absolute;top:0;right:0;bottom:0;left:0;z-index:3;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer';
     hapL.appendChild(sw);stage.appendChild(hapL);
@@ -2052,7 +2053,7 @@ function applyHash(){
 window.addEventListener('hashchange',applyHash);
 window.__state=function(){
   const video=videoBlob?{type:videoBlob.type,bytes:videoBlob.size}:(rec?'recording':(recMime?'pending':'none'));
-  const more=function(o){o.poked=pokeN;o.lastPoke=lastPoke;o.squish=Snd.sqN;o.cracked=M?Object.keys(M.cracked).length:0;o.wax=M?M.tiles.filter(function(x){return x.wax;}).map(function(x){return x.k;}):[];o.crackSnd=Snd.crN;o.sample=Snd.smpN;o.play=PLAY;o.skin=SKIN;o.key=Snd.kyN;o.tf=cv.style.transform;o.hapl=!!hapL;o.sampleReady=Snd.buf.sq.filter(Boolean).length+Snd.buf.cr.filter(Boolean).length;return o;};
+  const more=function(o){o.poked=pokeN;o.lastPoke=lastPoke;o.squish=Snd.sqN;o.cracked=M?Object.keys(M.cracked).length:0;o.wax=M?M.tiles.filter(function(x){return x.wax;}).map(function(x){return x.k;}):[];o.crackSnd=Snd.crN;o.sample=Snd.smpN;o.play=PLAY;o.skin=SKIN;o.key=Snd.kyN;o.tf=cv.style.transform;o.hapl=!!hapL;o.hapN=hapN;o.sampleReady=Snd.buf.sq.filter(Boolean).length+Snd.buf.cr.filter(Boolean).length;return o;};
   if(phase==='intro'||!M)return more({phase:'intro',elapsed:0,placed:0,star:false,video:video});
   const e=elapsedNow();
   return more({phase:e>=T_LIGHT?'done':'build',elapsed:e,placed:placedAt(e),star:e>=T_STAR1,video:video});
