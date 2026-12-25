@@ -1645,6 +1645,7 @@ function ui(){
   pbar.hidden=!pl;hud.hidden=!pl;
   note.hidden=bDone.hidden;
   document.body.classList.toggle('play',pl);
+  if(typeof hapL!=='undefined'&&hapL)hapL.hidden=intro;
   cap.textContent=intro?CAP_INTRO:(endShown?CAP_DONE:(phase==='done'?CAP_LIT:CAP_BUILD));
   document.body.classList.toggle('lit',phase==='done');
 }
@@ -1749,6 +1750,7 @@ function sounds(t){
 
 function frame(){
   requestAnimationFrame(frame);
+  if(window.innerHeight!==frame.ih||(window.visualViewport&&window.visualViewport.height!==frame.vh)){frame.ih=window.innerHeight;frame.vh=window.visualViewport?window.visualViewport.height:0;queueFit();}
   if(!ST){fit(true);return;}
   if(rec&&phase!=='intro'&&elapsedNow()>=recStopAt)stopRec(true);
   if(sheetOpen)return;
@@ -1757,7 +1759,7 @@ function frame(){
   let changed=false;
   if(phase==='build'&&t>=T_LIGHT){phase='done';changed=true;}
   if(!endShown&&t>=M.tEnd){endShown=true;changed=true;}
-  if(endShown&&!autoPlayed){autoPlayed=true;PLAY=true;changed=true;setTimeout(function(){if(PLAY)say('꾹꾹 눌러 보세요! 진동은 무음 모드를 풀어야 와요.');},700);}     // 다 세우면 누르기 화면으로
+  if(endShown&&!autoPlayed){autoPlayed=true;PLAY=true;changed=true;setTimeout(function(){if(PLAY)say(hapL?'꾹꾹 눌러 보세요! 손가락을 뗄 때 톡 하고 울려요.':'꾹꾹 눌러 보세요! 진동은 무음 모드를 풀어야 와요.');},700);}     // 다 세우면 누르기 화면으로
   if(changed){ui();fit(false);}
   sounds(t);
   drawScene(ctx,A,t,{reduced:reduced,final:false,play:PLAY});
@@ -1770,7 +1772,8 @@ function frame(){
 
 /* 화면 맞춤: 가로·세로 모두 넘치지 않게, devicePixelRatio 는 최대 2 */
 function fit(force){
-  if(window.innerHeight>120)app.style.height=window.innerHeight+'px';
+  {const typing=document.activeElement===inp,ih=window.innerHeight,ch=document.documentElement.clientHeight||0;
+   const hh=typing?ih:Math.max(ih,ch);if(hh>120)app.style.height=hh+'px';}
   const aw=stage.clientWidth-24,ah=stage.clientHeight-14;
   if(aw<=0||ah<=0)return;
   if(!force&&ST&&document.activeElement===inp&&ah<lastAH)return;   // 자판이 올라온 동안에는 줄이지 않는다
@@ -1886,18 +1889,21 @@ function savePhoto(){
    화면 좌표 → 캔버스 논리 좌표(1080×1350)로 바꿔 가장 가까운 칸을 고른다. 단추는 캔버스 밖이라 겹치지 않는다. */
 let pokeN=0,lastPoke=-1,lastTouchAt=0;
 /* 진동: 안드로이드는 navigator.vibrate, 아이폰(iOS 18부터)은 스위치 체크박스가 눌릴 때 나는 톡 하는 진동을 빌린다 */
-const Hap=(function(){
-  let lab=null;
-  try{
-    if(!navigator.vibrate){
-      lab=document.createElement('label');lab.setAttribute('aria-hidden','true');
-      lab.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
-      const sw=document.createElement('input');sw.type='checkbox';sw.setAttribute('switch','');sw.tabIndex=-1;
-      lab.appendChild(sw);document.body.appendChild(lab);
-    }
-  }catch(e){lab=null;}
-  return function(p){try{if(navigator.vibrate)navigator.vibrate(p);else if(lab)lab.click();}catch(e){}};
-})();
+const Hap=function(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}};
+/* 아이폰: 웹에서 진동을 직접 울릴 수 없다. 사파리의 스위치 체크박스는 "진짜 손가락 탭"으로 바뀔 때만 톡 하고 울리므로,
+   트리 위에 투명한 label 을 덮어 손가락 탭이 숨은 스위치로 전달되게 한다(코드로 누르는 click 은 울리지 않는다) */
+let hapL=null;
+try{
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if((ios&&!navigator.vibrate)||/[?&]hapl=1/.test(location.search)){
+    const sw=document.createElement('input');sw.type='checkbox';sw.setAttribute('switch','');sw.tabIndex=-1;
+    sw.style.cssText='position:absolute;margin:0;width:1px;height:1px;visibility:hidden';
+    sw.addEventListener('click',function(e){e.stopPropagation();});
+    hapL=document.createElement('label');hapL.id='hapl';hapL.setAttribute('aria-hidden','true');hapL.hidden=true;
+    hapL.style.cssText='position:absolute;top:0;right:0;bottom:0;left:0;z-index:3;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer';
+    hapL.appendChild(sw);stage.appendChild(hapL);
+  }
+}catch(e){hapL=null;}
 function hitAt(x,y){
   if(phase==='intro'||!M||sheetOpen)return -1;
   const t=elapsedNow();let hit=-1;
@@ -1947,15 +1953,15 @@ if(window.PointerEvent){
     const hit=pokeXY(x,y);
     if(hit>=0){ptr[id]=hit;if(hit<N_TILES){M.held[hit]=(M.held[hit]||0)+1;M.kdn[hit]=elapsedNow();}}
   };
-  cv.addEventListener('pointerdown',function(e){
+  const pdn=function(e){
     if(e.button)return;
     if(endShown&&!PLAY&&phase!=='intro'&&!sheetOpen)setPlay(true);
-    pdown[e.pointerId]=1;try{cv.setPointerCapture(e.pointerId);}catch(er){}
+    pdown[e.pointerId]=1;try{e.currentTarget.setPointerCapture(e.pointerId);}catch(er){}
     pressAt(e.pointerId,e.clientX,e.clientY,false);
-  });
-  cv.addEventListener('pointermove',function(e){if(pdown[e.pointerId])pressAt(e.pointerId,e.clientX,e.clientY,true);});
-  const pend=function(e){if(!pdown[e.pointerId])return;delete pdown[e.pointerId];letGo(e.pointerId);if(!navigator.vibrate)Hap(1);};
-  cv.addEventListener('pointerup',pend);cv.addEventListener('pointercancel',pend);
+  };
+  const pmv=function(e){if(pdown[e.pointerId])pressAt(e.pointerId,e.clientX,e.clientY,true);};
+  const pend=function(e){if(!pdown[e.pointerId])return;delete pdown[e.pointerId];letGo(e.pointerId);};
+  [cv,hapL].forEach(function(el){if(!el)return;el.addEventListener('pointerdown',pdn);el.addEventListener('pointermove',pmv);el.addEventListener('pointerup',pend);el.addEventListener('pointercancel',pend);});
 }else{
   cv.addEventListener('touchstart',function(e){lastTouchAt=Date.now();const ts=e.changedTouches;for(let i=0;i<ts.length;i++)pokeClient(ts[i].clientX,ts[i].clientY);},{passive:true});
   cv.addEventListener('mousedown',function(e){if(e.button||Date.now()-lastTouchAt<800)return;pokeClient(e.clientX,e.clientY);});
@@ -2046,7 +2052,7 @@ function applyHash(){
 window.addEventListener('hashchange',applyHash);
 window.__state=function(){
   const video=videoBlob?{type:videoBlob.type,bytes:videoBlob.size}:(rec?'recording':(recMime?'pending':'none'));
-  const more=function(o){o.poked=pokeN;o.lastPoke=lastPoke;o.squish=Snd.sqN;o.cracked=M?Object.keys(M.cracked).length:0;o.wax=M?M.tiles.filter(function(x){return x.wax;}).map(function(x){return x.k;}):[];o.crackSnd=Snd.crN;o.sample=Snd.smpN;o.play=PLAY;o.skin=SKIN;o.key=Snd.kyN;o.tf=cv.style.transform;o.sampleReady=Snd.buf.sq.filter(Boolean).length+Snd.buf.cr.filter(Boolean).length;return o;};
+  const more=function(o){o.poked=pokeN;o.lastPoke=lastPoke;o.squish=Snd.sqN;o.cracked=M?Object.keys(M.cracked).length:0;o.wax=M?M.tiles.filter(function(x){return x.wax;}).map(function(x){return x.k;}):[];o.crackSnd=Snd.crN;o.sample=Snd.smpN;o.play=PLAY;o.skin=SKIN;o.key=Snd.kyN;o.tf=cv.style.transform;o.hapl=!!hapL;o.sampleReady=Snd.buf.sq.filter(Boolean).length+Snd.buf.cr.filter(Boolean).length;return o;};
   if(phase==='intro'||!M)return more({phase:'intro',elapsed:0,placed:0,star:false,video:video});
   const e=elapsedNow();
   return more({phase:e>=T_LIGHT?'done':'build',elapsed:e,placed:placedAt(e),star:e>=T_STAR1,video:video});

@@ -1277,6 +1277,7 @@ function sounds(t){
 
 function frame(){
   requestAnimationFrame(frame);
+  if(window.innerHeight!==frame.ih||(window.visualViewport&&window.visualViewport.height!==frame.vh)){frame.ih=window.innerHeight;frame.vh=window.visualViewport?window.visualViewport.height:0;queueFit();}
   if(!ST){fit(true);return;}
   if(rec&&phase!=='intro'&&elapsedNow()>=recStopAt)stopRec(true);
   if(sheetOpen)return;
@@ -1293,7 +1294,8 @@ function frame(){
 
 /* 화면 맞춤: 가로·세로 모두 넘치지 않게, devicePixelRatio 는 최대 2 */
 function fit(force){
-  if(window.innerHeight>120)app.style.height=window.innerHeight+'px';
+  {const typing=document.activeElement===inp,ih=window.innerHeight,ch=document.documentElement.clientHeight||0;
+   const hh=typing?ih:Math.max(ih,ch);if(hh>120)app.style.height=hh+'px';}
   const aw=stage.clientWidth-24,ah=stage.clientHeight-14;
   if(aw<=0||ah<=0)return;
   if(!force&&ST&&document.activeElement===inp&&ah<lastAH)return;   // 자판이 올라온 동안에는 줄이지 않는다
