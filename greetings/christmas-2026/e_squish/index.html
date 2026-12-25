@@ -1757,7 +1757,7 @@ function frame(){
   let changed=false;
   if(phase==='build'&&t>=T_LIGHT){phase='done';changed=true;}
   if(!endShown&&t>=M.tEnd){endShown=true;changed=true;}
-  if(endShown&&!autoPlayed){autoPlayed=true;PLAY=true;changed=true;}     // 다 세우면 누르기 화면으로
+  if(endShown&&!autoPlayed){autoPlayed=true;PLAY=true;changed=true;setTimeout(function(){if(PLAY)say('꾹꾹 눌러 보세요! 진동은 무음 모드를 풀어야 와요.');},700);}     // 다 세우면 누르기 화면으로
   if(changed){ui();fit(false);}
   sounds(t);
   drawScene(ctx,A,t,{reduced:reduced,final:false,play:PLAY});
