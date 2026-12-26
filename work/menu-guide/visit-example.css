@@ -3,6 +3,9 @@
 #one-more-guest{margin-top:1rem;scroll-margin-top:1rem}
 .visit-example-demo{display:block;width:min(100%,31rem);height:43rem;margin-inline:auto;border:1px solid #bdc9c0;border-radius:.75rem;background:#faf7ef}
 .visit-example-next{width:min(100%,31rem);margin:1rem auto 0}
+.visit-example-next .button{display:block;text-align:center}
+.visit-example-next .button+.button{margin-top:.5rem;border:1px solid #93a79c;background:transparent;color:#103b32}
+.visit-example-next .button+.button:hover{background:#e8f0e6}
 #visit-example .visit-example-next p{margin:0 0 .55rem;font-weight:750;line-height:1.4}
 .visit-example-existing{margin-top:2rem}
 .visit-example-existing h3{margin:0}
