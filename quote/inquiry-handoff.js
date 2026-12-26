@@ -137,7 +137,10 @@
     document.getElementById('inquiry-example').textContent='연락처를 남겨 주세요. 가지고 계신 사진이나 영상, 원하는 날짜를 함께 적어도 좋아요.';
   }
   let stopClassText='현장 강의를 멈춰 보는 온라인 실습으로 만들고 싶습니다. 제작 범위와 견적을 문의합니다.';
-  if(source==='work-stop-class'){
+  const stopClass=source==='work-stop-class';
+  const reloadLesson=stopClass&&performance.getEntriesByType?.('navigation')?.[0]?.type==='reload';
+  let lessonStorageError=false;
+  if(stopClass){
     document.getElementById('form-title').textContent='온라인 실습 제작 문의';
     document.getElementById('inquiry-example').textContent='수업 주제와 수강생이 자주 하는 실수를 적어 주세요. 아래 문장을 고쳐서 보내실 수 있어요.';
     document.getElementById('q1').placeholder='예: 신입 직원이 가격표에서 잘못된 금액을 찾아 고치는 연습을 만들고 싶어요.';
@@ -188,6 +191,17 @@
   status.hidden=false;
   draft=draft?.version===1?draft:{version:1,drafts:[]};
   const signature=(window.HamStarContext?.signature(star)||'')+(malangPurchase?'|purchase='+source:experience?'|experience=day100':recipe?'|recipe='+source:caseStudy?'|case='+caseId:'');
+  // A new lesson starts empty apart from the handoff. Reload only this tab's current lesson.
+  const pending=reloadLesson&&draft.pendingLesson?.context===signature?draft.pendingLesson:null;
+  const resumeLesson=reloadLesson&&!pending&&draft.quoteContext===signature;
+  if(stopClass){
+    const prior=pending?.text??(resumeLesson?draft.quoteOriginal:null);
+    if(typeof prior==='string'&&prior.length<=500)caseStudy.text=prior;
+    if(!reloadLesson){
+      draft.pendingLesson={context:signature,text:caseStudy.text};
+      try{sessionStorage.setItem(key,JSON.stringify(draft))}catch{lessonStorageError=true}
+    }
+  }
   const original=malangPurchase?'말랑공방 정식판 3,900원 구매를 문의합니다.':caseStudy?caseStudy.text:service?draft.drafts.find(row=>Array.isArray(row)&&row[0]===selected)?.[1]:'';
   const caseBox=document.getElementById('inquiry-case');
   if(caseStudy&&caseBox&&!reservationGuide&&source!=='work-stop-class'){
@@ -204,7 +218,13 @@
   document.getElementById('inquiry-original').hidden=!service;
   document.getElementById('inquiry-original').open=original.length>fields[0].maxLength;
   document.getElementById('inquiry-original-text').textContent=original;
-  fields.forEach(field=>{if(!field.value){const restored=(draft.quoteContext||'')===signature?draft.quote?.[field.id]:null;if(field.id==='q1')field.value=draft.quoteOriginal===original&&typeof restored==='string'?restored:original;else if(typeof restored==='string')field.value=restored;}});
+  const restore=(draft.quoteContext||'')===signature&&(!stopClass||resumeLesson);
+  fields.forEach(field=>{
+    if(field.value)return;
+    const restored=restore?draft.quote?.[field.id]:null;
+    if(field.id==='q1')field.value=draft.quoteOriginal===original&&typeof restored==='string'?restored:original;
+    else if(typeof restored==='string')field.value=restored;
+  });
   function report(){
     if(malangPurchase||reservationGuide){status.textContent='아직 문의가 전송되지 않았습니다.';return;}
     if(experience){status.textContent='어떤 업종에서 고객이 망설이는 선택을 보여주고 싶은지 알려주세요.';return;}
@@ -217,6 +237,7 @@
   function save(){
     let latest;try{latest=JSON.parse(sessionStorage.getItem(key));}catch{}
     draft.starVisit=window.HamStarContext?.visit(latest?.starVisit);draft.starContext=window.HamStarContext?.context(latest?.starContext);
+    if(stopClass)delete draft.pendingLesson;
     draft.quoteContext=signature;
     draft.quoteOriginal=original;
     draft.quote=Object.fromEntries(fields.map(field=>[field.id,field.value]));
@@ -233,4 +254,5 @@
     status.textContent='문의가 접수되어 이 탭에 보관한 초안을 지웠습니다.';
   });
   report();
+  if(lessonStorageError)status.textContent='이 탭에 초안을 저장할 수 없어요. 새로고침하기 전에 문장을 복사해 주세요. 아직 전송되지 않았습니다.';
 })();
