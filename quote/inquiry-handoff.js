@@ -190,7 +190,7 @@
   const signature=(window.HamStarContext?.signature(star)||'')+(malangPurchase?'|purchase='+source:experience?'|experience=day100':recipe?'|recipe='+source:caseStudy?'|case='+caseId:'');
   const original=malangPurchase?'말랑공방 정식판 3,900원 구매를 문의합니다.':caseStudy?caseStudy.text:service?draft.drafts.find(row=>Array.isArray(row)&&row[0]===selected)?.[1]:'';
   const caseBox=document.getElementById('inquiry-case');
-  if(caseStudy&&caseBox&&!reservationGuide){
+  if(caseStudy&&caseBox&&!reservationGuide&&source!=='work-stop-class'){
     caseBox.hidden=false;
     document.getElementById('inquiry-case-name').textContent=caseStudy.name;
     document.getElementById('inquiry-case-link').href=caseStudy.href;
