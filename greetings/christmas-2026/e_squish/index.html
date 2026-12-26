@@ -507,7 +507,7 @@ function buildModel(name){
 
   return{name:name,chars:chars,isHam:isHam,tiles:tiles,order:order,bulbs:bulbs,twinkles:twinkles,snow:snow,
     starBits:starBits,lightBits:lightBits,script:script,tBubOut:tBubOut,tGreet:tGreet,tEnd:tGreet+.9,
-    poke:{},starPoke:-9,cracked:{},held:{},kdn:{},kup:{},rip:{},seen:{},seenN:0,cb:null,
+    poke:{},starPoke:-9,cracked:{},held:{},kdn:{},kup:{},rip:{},seen:{},seenN:0,cb:null,chg:{},
     greet:{px:px,chars:gch,sub:sub,subPx:subPx,footPx:footPx,sloPx:sloPx}};
 }
 
@@ -1283,16 +1283,17 @@ function drawScene(g,A,t,o){
     }
     if(!fin){
       const pk=M.poke[tile.k],ku=M.kup[tile.k];
-      if(M.held[tile.k]>0&&!red){const dh=t-(M.kdn[tile.k]||0);q=.36*(1-Math.exp(-dh/.03))+.018*Math.sin(dh*11);}   // 누르고 있는 동안은 납작하게 눌려 있다
+      if(M.held[tile.k]>0&&!red){const dh=t-(M.kdn[tile.k]||0);const cg=dh>.6?1:dh/.6;q=(.34+.1*cg)*(1-Math.exp(-dh/.03))+(.012+.02*cg)*Math.sin(dh*(11+cg*22));}   // 누르고 있는 동안은 납작하게 눌려 있다
       else if(ku!==undefined&&!red&&(pk===undefined||ku>=pk)){
         q=squishQ(tile.wax?-1:t-tile.land,-1,red);
-        const du=t-ku;if(du>=0&&du<1)q+=-.42*Math.exp(-5*du)*Math.cos(18*du);   // 떼면 뽁 하고 솟았다가 출렁출렁 가라앉는다
+        const du=t-ku,cg=M.chg[tile.k]||0;if(du>=0&&du<1.1)q+=-(.4+.22*cg)*Math.exp(-(5-1.2*cg)*du)*Math.cos(18*du);   // 떼면 뽁 하고 솟았다가 출렁출렁 가라앉는다
       }else q=squishQ(tile.wax?-1:t-tile.land,pk===undefined?-1:t-pk,red);
       const rp=M.rip[tile.k];if(rp!==undefined&&!red){const dr=t-rp;if(dr>=0&&dr<.7)q+=.15*Math.exp(-6*dr)*Math.sin(19*dr);}   // 옆 칸이 눌리면 물결이 넘어온다
       if(!red&&t>=T_LIGHT)q+=.013*Math.sin(tl*2.3+tile.k*1.7);   // 다 세운 뒤에는 살짝 숨 쉬듯 말랑거린다
-      q=q>.46?.46:q<-.46?-.46:q;
+      if(M.seen[tile.k]&&!red)q+=.1;                              // 한 번 누른 칸은 팝잇처럼 살짝 눌린 채 남는다(다 누르면 한꺼번에 튀어 오른다)
+      q=q>.5?.5:q<-.6?-.6:q;
     }
-    drawSquish(g,A.tiles[tile.k],tile.x,tile.y+q*13,sc*(1+q),sc*(1-q),st.al);
+    drawSquish(g,A.tiles[tile.k],tile.x,tile.y+q*13,sc*(1+q),sc*(1-q),st.al*(!fin&&!red&&M.seen[tile.k]?.7:1));
   }
   for(let i=0;i<fl.length;i+=2){
     const tile=fl[i],st=fl[i+1],e=easeOutCubic(st.u);
@@ -1370,7 +1371,7 @@ function drawScene(g,A,t,o){
     for(let p=pi;p>=0&&p>pi-3;p--){if(p>=N_TILES)continue;const tile=M.order[p];drawBits(g,tile.bits,tile.x,tile.y,t-tile.land,.55,900);}
     drawBits(g,M.starBits,STAR_X,STAR_Y,sdt,.9,700);
     for(const pk in M.poke){const dp=t-M.poke[pk];if(dp>=0&&dp<.5){const tile=M.tiles[pk];drawBits(g,tile.bits,tile.x,tile.y,dp,.5,900);}}   // 누른 자리에서 튀는 젤리 방울
-    if(!SKIN)for(const uk in M.kup){const du=t-M.kup[uk];if(du>=0&&du<.38){const tile=M.tiles[uk];if(tile.wax&&M.cracked[uk]===undefined)continue;drawBits(g,tile.bits,tile.x,tile.y-8,du,.38,700);}}   // 뗄 때도 방울이 튄다
+    if(!SKIN)for(const uk in M.kup){const du=t-M.kup[uk];const cg=M.chg[uk]||0,lf=.38+.3*cg;if(du>=0&&du<lf){const tile=M.tiles[uk];if(tile.wax&&M.cracked[uk]===undefined)continue;drawBits(g,tile.bits,tile.x,tile.y-8,du,lf,700-250*cg);if(cg>.5)drawBits(g,M.starBits,tile.x,tile.y-8,du,lf,500);}}   // 뗄 때도 방울이 튄다
     if(M.cb&&M.cb.n>=3&&!red){
       const dc=t-M.cb.t;
       if(dc>=0&&dc<.75){
@@ -1547,7 +1548,7 @@ const Snd={
     if(!this.on)return;
     if(!this.ctx){
       const AC=window.AudioContext||window.webkitAudioContext;
-      if(AC){try{this.ctx=new AC();this.out=this.ctx.createGain();this.out.gain.value=.9;this.out.connect(this.ctx.destination);}catch(e){this.ctx=null;}
+      if(AC){try{try{this.ctx=new AC({latencyHint:'interactive'});}catch(e2){this.ctx=new AC();}this.out=this.ctx.createGain();this.out.gain.value=.9;this.out.connect(this.ctx.destination);}catch(e){this.ctx=null;}
         if(this.ctx){try{this.recDest=this.ctx.createMediaStreamDestination();this.out.connect(this.recDest);}catch(e){this.recDest=null;}}   // 영상에 소리를 함께 담는 출구
       }
     }
@@ -1582,12 +1583,12 @@ const Snd={
       o.connect(g);g.connect(this.out);o.start(t0);o.stop(t0+.14);}catch(e){}
   },
   /* 뗄 때 「뽁」: 짧게 치솟는 소리 */
-  pop:function(p,n){
+  pop:function(p,n,cg){
     const c=this.ctx;if(!c||!this.on)return;
     try{const t0=c.currentTime+.002,f=520*this.step(n)*(1+((p*5)%7-3)*.01),o=c.createOscillator(),g=c.createGain();o.type='sine';
       o.frequency.setValueAtTime(f*.55,t0);o.frequency.exponentialRampToValueAtTime(f*1.5,t0+.045);
-      g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.2,t0+.006);g.gain.exponentialRampToValueAtTime(.0001,t0+.085);
-      o.connect(g);g.connect(this.out);o.start(t0);o.stop(t0+.1);}catch(e){}
+      g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.2+.16*(cg||0),t0+.006);g.gain.exponentialRampToValueAtTime(.0001,t0+.085+.06*(cg||0));
+      o.connect(g);g.connect(this.out);o.start(t0);o.stop(t0+.17);}catch(e){}
   },
   cheer:function(n){const N=[523.25,659.25,783.99,1046.5,1318.51];for(let i=0;i<Math.min(N.length,n||3);i++)this.tone(N[i],.22,.07,'triangle',i*.055);},
   squish:function(p,strong,n){
@@ -1797,7 +1798,7 @@ function frame(){
   let changed=false;
   if(phase==='build'&&t>=T_LIGHT){phase='done';changed=true;}
   if(!endShown&&t>=M.tEnd){endShown=true;changed=true;}
-  if(endShown&&!autoPlayed){autoPlayed=true;PLAY=true;changed=true;setTimeout(function(){if(PLAY)say(hapL?'꾹 눌렀다 떼 보세요! 뗄 때 뽁 하고 튀어요. 빨리 누르면 음이 올라가요.':'꾹 눌렀다 떼 보세요! 빨리 누르면 음이 올라가요. 진동은 무음을 풀어야 와요.');},700);}     // 다 세우면 누르기 화면으로
+  if(endShown&&!autoPlayed){autoPlayed=true;PLAY=true;changed=true;setTimeout(function(){if(PLAY)say(hapL?'꾹 눌렀다 떼 보세요! 뗄 때 뽁! 길게 누를수록 크게 튀어요.':'꾹 눌렀다 떼 보세요! 길게 누를수록 크게 튀어요. 진동은 무음을 풀어야 와요.');},700);}     // 다 세우면 누르기 화면으로
   if(changed){ui();fit(false);}
   sounds(t);
   drawScene(ctx,A,t,{reduced:reduced,final:false,play:PLAY});
@@ -1998,7 +1999,7 @@ if(window.PointerEvent){
   const letGo=function(id){
     const k=ptr[id];delete ptr[id];
     if(k===undefined||k<0||k>=N_TILES||!M||!(M.held[k]>0))return;
-    if(--M.held[k]<=0){M.held[k]=0;M.kup[k]=elapsedNow();if(SKIN){Snd.key(k,false);if(navigator.vibrate)Hap(8);}else if(!M.tiles[k].wax||M.cracked[k]!==undefined){Snd.pop(k,combo);if(navigator.vibrate)Hap(12);}}
+    if(--M.held[k]<=0){M.held[k]=0;M.kup[k]=elapsedNow();M.chg[k]=Math.max(0,Math.min(1,(M.kup[k]-(M.kdn[k]||M.kup[k]))/.6));if(SKIN){Snd.key(k,false);if(navigator.vibrate)Hap(8);}else if(!M.tiles[k].wax||M.cracked[k]!==undefined){const cg=M.chg[k]||0;Snd.pop(k,combo,cg);if(cg>.5)Snd.thump(.55);if(navigator.vibrate)Hap(Math.round(12+22*cg));}}
   };
   const pressAt=function(id,cx,cy,move){
     const r=cv.getBoundingClientRect();if(!(r.width>0&&r.height>0))return;
