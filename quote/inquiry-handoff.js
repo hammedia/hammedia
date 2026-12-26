@@ -85,6 +85,11 @@
       example:'예: 같은 행사 영상에서 홈페이지용 영상과 인스타 릴스 한 편을 만들고 싶습니다',
       href:'/services/#content-flow'
     },
+    'video-work-QDBrMzHcxM4':{
+      title:'찍어 둔 영상으로 숏폼 편집 문의',
+      example:'예: 매장 영상으로 숏폼을 만들고 싶어요. 처음 보는 분이 대표 메뉴를 바로 알아보면 좋겠습니다.',
+      href:'/work/shorts-opening/'
+    },
     'video-work-NjKU_TtXC8I':{
       title:'가지고 있는 영상 편집 문의',
       example:'예: 촬영해 둔 골프 연습 영상에서 공 맞는 소리를 살려 짧은 소개 영상으로 만들고 싶습니다',
