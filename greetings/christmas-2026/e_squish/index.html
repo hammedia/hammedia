@@ -138,6 +138,10 @@ body.play .top{display:none}
 .btn.primary.keyb{background:#B9F0E4}
 .btn.primary.keyb[aria-pressed="true"]{background:#8B6CF0;color:#fff}
 .btn.primary.gameb{background:#FFD21F;color:#3A1B00}
+@keyframes gnudge{0%,70%,100%{transform:none}78%{transform:translateY(-7px) scale(1.06)}86%{transform:none}93%{transform:translateY(-4px)}}
+.gameb.nudge{animation:gnudge 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.gameb.nudge{animation:none}}
+#gshare[hidden]{display:none}
 .btn.primary.gameb[aria-pressed="true"]{background:#FF5A4E;color:#fff}
 .row.play .btn.primary{font-size:14.5px}
 body.kb #ctl .note,body.kb #ctl .top,body.kb #stage .back,body.kb #cap{display:none!important}
@@ -2062,7 +2066,7 @@ function pokeXY(x,y){
 }
 /* ── 게임: 반짝이는 말랑이를 시간 안에 누른다. 틀리거나 늦으면 하트가 줄고, 셋을 다 잃으면 끝. 갈수록 빨라진다 ── */
 let best=0;try{best=+(localStorage.getItem('malang_best')||0)||0;}catch(e){}
-const gov=$('gov'),btnGame=$('game');
+const gov=$('gov'),btnGame=$('game');if(!best)try{btnGame.classList.add('nudge');}catch(e){}
 const GSAY=[[100,'100점! 오, 좋았어!'],[300,'300점! 우와 잘한다!'],[500,'500점! 손이 안 보여!'],[1000,'1000점! 대박이네!!'],[2000,'2000점!! 말랑이 장인!'],[3000,'3000점!!! 전설이다!'],[5000,'5000점… 사람 맞아?']];
 function gSay(m,t){M.g.say={m:m,t:t};}
 function gPick(t){
@@ -2075,7 +2079,7 @@ function gStart(){
   if(!PLAY)setPlay(true);
   const t=elapsedNow();
   M.g={on:true,over:false,score:0,lives:3,hits:0,streak:0,k:-1,t0:t,due:0,win:1.9,say:null,pop:null,isBest:false};
-  M.seen={};M.seenN=0;M.cb=null;combo=0;gov.hidden=true;toast.hidden=true;btnGame.setAttribute('aria-pressed','true');btnGame.textContent='⏹ 그만';
+  M.seen={};M.seenN=0;M.cb=null;combo=0;gov.hidden=true;try{btnGame.classList.remove('nudge');}catch(e){}toast.hidden=true;btnGame.setAttribute('aria-pressed','true');btnGame.textContent='⏹ 그만';
   gPick(t);M.g.due+=.9;M.g.win+=.9;gSay('반짝이는 말랑이를 눌러!',t);hudKey='';
 }
 function gHit(t){
@@ -2098,19 +2102,31 @@ function gOver(t){
   const nb=G.score>best;if(nb){best=G.score;try{localStorage.setItem('malang_best',String(best));}catch(e){}}
   $('govt').textContent=nb?'🎉 새 기록!':G.score>=1000?'대박이네!':G.score>=300?'우와 잘했어!':'아깝다!';
   $('govs').textContent=G.score+'점';
-  $('govb').textContent=nb?'최고 기록을 갈아치웠어요':'내 최고 '+best+'점 · '+(best-G.score)+'점만 더!';
+  $('govb').textContent=rival?(G.score>rival?'친구 '+rival+'점을 넘었어요! 자랑해 보세요':'친구 '+rival+'점까지 '+(rival-G.score+1)+'점 남았어요'):nb?'최고 기록을 갈아치웠어요':'내 최고 '+best+'점 · '+(best-G.score)+'점만 더!';
+  if(rival&&G.score>rival)$('govt').textContent='🎉 이겼다!';
+  $('gagain').textContent='다시 하기';$('gshare').hidden=false;$('gquit').textContent='그만하기';
   btnGame.setAttribute('aria-pressed','false');btnGame.textContent='🎮 게임';
   if(nb)Snd.chord();
   setTimeout(function(){gov.hidden=false;},450);hudKey='';
 }
-function gQuit(){if(M&&M.g){M.g.on=false;M.g.over=false;M.g.k=-1;M.g=null;}gov.hidden=true;btnGame.setAttribute('aria-pressed','false');btnGame.textContent='🎮 게임';hudKey='';}
+let rival=0;
+/* 자랑 링크(#g점수)로 온 사람: 트리를 기다리지 않고 바로 도전 화면을 본다 */
+function gChallenge(n){
+  rival=n>0?n:0;
+  $('govt').textContent=rival?'🎮 친구가 도전장을 보냈어요':'🎮 말랑이 게임';
+  $('govs').textContent=rival?rival+'점':'도전!';
+  $('govb').textContent='반짝이는 말랑이를 빨리 눌러요. 3번 틀리면 끝!';
+  $('gagain').textContent='도전하기';$('gshare').hidden=true;$('gquit').textContent='구경만 할래요';
+  gov.hidden=false;
+}
+function gQuit(){$('gagain').textContent='다시 하기';$('gshare').hidden=false;$('gquit').textContent='그만하기';if(M&&M.g){M.g.on=false;M.g.over=false;M.g.k=-1;M.g=null;}gov.hidden=true;btnGame.setAttribute('aria-pressed','false');btnGame.textContent='🎮 게임';hudKey='';}
 function gShare(){
-  const sc=M&&M.g?M.g.score:best,text='말랑이 트리 게임 '+sc+'점! 🎄 너는 몇 점 나와?';
-  if(navigator.share){try{const p=navigator.share({title:'말랑이 트리 게임',text:text,url:SHARE_URL});if(p&&p.catch)p.catch(function(){});return;}catch(e){}}
-  copyText(text+'\n'+SHARE_URL).then(function(ok){say(ok?'복사했어요! 친구 대화방에 붙여 넣어 보내세요.':'이 주소를 보내 주세요: '+SHARE_URL);});
+  const sc=M&&M.g?M.g.score:best,text='말랑이 트리 게임 '+sc+'점! 🎄 너는 몇 점 나와?',GURL=SHARE_URL+'#g'+sc;
+  if(navigator.share){try{const p=navigator.share({title:'말랑이 트리 게임',text:text,url:GURL});if(p&&p.catch)p.catch(function(){});return;}catch(e){}}
+  copyText(text+'\n'+GURL).then(function(ok){say(ok?'복사했어요! 친구 대화방에 붙여 넣어 보내세요.':'이 주소를 보내 주세요: '+GURL);});
 }
 btnGame.addEventListener('click',function(){if(M&&M.g&&M.g.on)gQuit();else gStart();});
-$('gagain').addEventListener('click',gStart);$('gquit').addEventListener('click',gQuit);$('gshare').addEventListener('click',gShare);
+$('gagain').addEventListener('click',function(){if(!sndTouched&&!Snd.on)setSound(true);gStart();});$('gquit').addEventListener('click',gQuit);$('gshare').addEventListener('click',gShare);
 function pokeClient(cx,cy){
   const r=cv.getBoundingClientRect();if(!(r.width>0&&r.height>0))return -1;
   return pokeXY((cx-r.left)/r.width*W,(cy-r.top)/r.height*H);
@@ -2225,6 +2241,7 @@ function applyHash(){
   if(h==='#demo'){setSound(false);inp.value='햄미디어';start('햄미디어',0);}
   else if(h==='#end'){setSound(false);inp.value='햄미디어';start('햄미디어',17);}   // 점등 뒤 3초 시점
   else if(h==='#ham'){inp.value='햄';start('햄',0);}
+  else if(/^#g\d{0,6}$/.test(h)){inp.value='햄미디어';start('햄미디어',17);gChallenge(Math.min(99999,parseInt(h.slice(2),10)||0));}
 }
 window.addEventListener('hashchange',applyHash);
 window.__state=function(){
