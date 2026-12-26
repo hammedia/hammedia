@@ -1,16 +1,8 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{margin:0;font:18px system-ui}#w{padding:40px 20px}input,textarea,[contenteditable]{display:block;width:100%;box-sizing:border-box;height:60px;font-size:20px;border:2px solid #333;border-radius:10px;padding:8px}</style>
-<div id="w"><div id="t"></div><div id="h"></div></div>
-<script>
-const v=new URLSearchParams(location.search).get('v')||'a';
-const H={
-a:'<input id="name" name="q" type="search" inputmode="text" maxlength="48" placeholder="이름" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">',
-b:'<input id="name" type="text" placeholder="이름" autocomplete="off" enterkeyhint="go">',
-c:'<div id="name" contenteditable="true" enterkeyhint="go"></div>',
-d:'<textarea id="name" rows="1" placeholder="이름" enterkeyhint="go"></textarea>',
-e:'<input id="name" type="text" placeholder="이름" autocomplete="off" autocorrect="on" spellcheck="true" enterkeyhint="go">',
-f:'<div id="name" contenteditable="plaintext-only" autocorrect="off" spellcheck="false" enterkeyhint="go"></div>',
-g:'<textarea id="name" rows="1" placeholder="이름" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></textarea>'
-};
-document.getElementById('t').textContent='variant '+v;document.getElementById('h').innerHTML=H[v];
-</script>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>이름 칸 시험</title>
+<style>body{margin:0;font:18px system-ui;background:#fff;color:#111}#w{padding:24px 18px}p{margin:14px 0 6px;font-weight:700}input,textarea,[contenteditable]{display:block;width:100%;box-sizing:border-box;height:54px;font:20px system-ui;border:2px solid #333;border-radius:10px;padding:10px;resize:none;-webkit-appearance:none;background:#fff}</style>
+<div id="w"><div>칸을 하나씩 눌러 보세요. 자판 위에 열쇠·카드 줄이 <b>없는</b> 번호를 알려 주세요.</div>
+<p>1번</p><input name="q" type="search" inputmode="text" placeholder="1번" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<p>2번</p><textarea rows="1" placeholder="2번" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+<p>3번</p><div contenteditable="true" spellcheck="false"></div>
+<p>4번</p><input type="text" placeholder="4번" autocomplete="off" autocorrect="on" spellcheck="true">
+</div></html>
