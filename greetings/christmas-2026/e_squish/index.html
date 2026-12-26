@@ -181,6 +181,8 @@ body.kb #stage{padding:4px 8px 2px!important}
 @media (prefers-reduced-motion:reduce){
   body,#cv,.btn,.knob::after{transition:none}
 }
+#name{-webkit-appearance:none;appearance:none}
+#name::-webkit-search-cancel-button,#name::-webkit-search-decoration,#name::-webkit-search-results-button{display:none;-webkit-appearance:none}
 </style>
 </head>
 <body>
@@ -200,7 +202,7 @@ body.kb #stage{padding:4px 8px 2px!important}
     </div>
     <form id="panel" class="body" autocomplete="off" novalidate>
       <label class="sr" for="name">이름이나 가게 이름 (최대 12자)</label>
-      <input id="name" name="nm" type="text" maxlength="48" placeholder="이름이나 가게 이름" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <input id="name" name="q" type="search" inputmode="text" maxlength="48" placeholder="이름이나 가게 이름" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" data-form-type="other" data-lpignore="true" data-1p-ignore>
       <button type="submit" class="btn primary" id="go">14초 만에 세우기</button>
     </form>
     <div id="b-build" class="body" hidden>

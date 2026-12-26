@@ -136,6 +136,14 @@ button:focus-visible,#name:focus-visible{outline:3px solid var(--ink);outline-of
 @media (prefers-reduced-motion:reduce){
   body,#cv,.btn,.knob::after{transition:none}
 }
+body.kb #ctl .note,body.kb #ctl .top,body.kb #cap{display:none!important}
+body.kb #ctl{padding:4px 10px 6px!important;min-height:0!important;height:auto!important}
+body.kb #panel{display:flex!important;flex-direction:row!important;gap:8px;align-items:center}
+body.kb #panel #name{flex:1;min-width:0;height:46px}
+body.kb #panel #go{flex:none;width:auto!important;height:46px!important;padding:0 14px;font-size:15px;white-space:nowrap}
+body.kb #stage{padding:4px 8px 2px!important}
+#name{-webkit-appearance:none;appearance:none}
+#name::-webkit-search-cancel-button,#name::-webkit-search-decoration,#name::-webkit-search-results-button{display:none;-webkit-appearance:none}
 </style>
 </head>
 <body>
@@ -152,7 +160,7 @@ button:focus-visible,#name:focus-visible{outline:3px solid var(--ink);outline-of
     </div>
     <form id="panel" class="body" autocomplete="off" novalidate>
       <label class="sr" for="name">이름이나 가게 이름 (최대 12자)</label>
-      <input id="name" name="nm" type="text" maxlength="48" placeholder="이름이나 가게 이름" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <input id="name" name="q" type="search" inputmode="text" maxlength="48" placeholder="이름이나 가게 이름" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" data-form-type="other" data-lpignore="true" data-1p-ignore>
       <button type="submit" class="btn primary" id="go">14초 만에 세우기</button>
     </form>
     <div id="b-build" class="body" hidden>
@@ -1277,7 +1285,7 @@ function sounds(t){
 
 function frame(){
   requestAnimationFrame(frame);
-  if(window.innerHeight!==frame.ih||(window.visualViewport&&window.visualViewport.height!==frame.vh)){frame.ih=window.innerHeight;frame.vh=window.visualViewport?window.visualViewport.height:0;queueFit();}
+  if(window.innerHeight!==frame.ih||(window.visualViewport&&(window.visualViewport.height!==frame.vh||window.visualViewport.pageTop!==frame.vt))){frame.ih=window.innerHeight;frame.vh=window.visualViewport?window.visualViewport.height:0;frame.vt=window.visualViewport?window.visualViewport.pageTop:0;queueFit();}
   if(!ST){fit(true);return;}
   if(rec&&phase!=='intro'&&elapsedNow()>=recStopAt)stopRec(true);
   if(sheetOpen)return;
@@ -1293,17 +1301,22 @@ function frame(){
 }
 
 /* 화면 맞춤: 가로·세로 모두 넘치지 않게, devicePixelRatio 는 최대 2 */
+let KB=false;
 function fit(force){
-  {const typing=document.activeElement===inp,ih=window.innerHeight,ch=document.documentElement.clientHeight||0;
-   const hh=typing?ih:Math.max(ih,ch);if(hh>120)app.style.height=hh+'px';}
+  {/* 자판이 올라와 있는 동안: 자판 위로 보이는 칸(visualViewport)에 화면 전체를 맞춘다. 트리 밑그림과 이름 칸이 함께 보인다 */
+   const typing=document.activeElement===inp,ih=window.innerHeight,ch=document.documentElement.clientHeight||0,vv=window.visualViewport;
+   const kb=!!(typing&&vv&&vv.height>120&&(vv.height<ih-80||(vv.pageTop||0)>1));
+   if(kb!==KB){KB=kb;try{document.body.classList.toggle('kb',kb);}catch(e){}if(!kb){app.style.transform='';try{window.scrollTo(0,0);}catch(e){}}}
+   if(kb){app.style.height=Math.round(Math.min(ih,vv.height))+'px';app.style.transform='translateY('+Math.round(vv.pageTop||0)+'px)';}
+   else{const hh=typing?ih:Math.max(ih,ch);if(hh>120)app.style.height=hh+'px';}}
   const aw=stage.clientWidth-24,ah=stage.clientHeight-14;
   if(aw<=0||ah<=0)return;
-  if(!force&&ST&&document.activeElement===inp&&ah<lastAH)return;   // 자판이 올라온 동안에는 줄이지 않는다
+  if(!force&&ST&&!KB&&document.activeElement===inp&&ah<lastAH)return;   // 자판이 올라온 동안에는 줄이지 않는다
   lastAH=ah;
   const w=Math.max(140,Math.floor(Math.min(aw,ah*.8))),h=Math.round(w*1.25);
   cv.style.width=w+'px';cv.style.height=h+'px';
   const dpr=Math.min(window.devicePixelRatio||1,2),bw=Math.round(w*dpr/2)*2;   // 영상 인코더가 받게 가로·세로를 짝수로
-  if(force||!ST||Math.abs(bw-cv.width)/cv.width>.1){
+  if(force||!ST||(!KB&&Math.abs(bw-cv.width)/cv.width>.1)){
     cv.width=bw;cv.height=Math.round(bw*.625)*2;
     scale=cv.width/W;
     ST=buildStatic(scale);
