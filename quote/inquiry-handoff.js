@@ -136,7 +136,23 @@
     document.getElementById('form-title').textContent='우리 가게 새해 인사 영상 견적 문의';
     document.getElementById('inquiry-example').textContent='연락처를 남겨 주세요. 가지고 계신 사진이나 영상, 원하는 날짜를 함께 적어도 좋아요.';
   }
+  let stopClassText='현장 강의를 멈춰 보는 온라인 실습으로 만들고 싶습니다. 제작 범위와 견적을 문의합니다.';
+  if(source==='work-stop-class'){
+    document.getElementById('form-title').textContent='온라인 실습 제작 문의';
+    document.getElementById('inquiry-example').textContent='수업 주제와 수강생이 자주 하는 실수를 적어 주세요. 아래 문장을 고쳐서 보내실 수 있어요.';
+    document.getElementById('q1').placeholder='예: 신입 직원이 가격표에서 잘못된 금액을 찾아 고치는 연습을 만들고 싶어요.';
+    document.getElementById('q2').placeholder='예: 신입 교육 때 휴대폰에서 바로 해 보는 실습 두 장면';
+    const examplesLink=document.getElementById('inquiry-examples-link');
+    examplesLink.href='/work/stop-class/';
+    examplesLink.textContent='소금빵 실습 다시 보기 →';
+    try {
+      const note=sessionStorage.getItem('ham_stop_class_note');
+      if(note && note.trim() && note.length<=500)stopClassText=note;
+      sessionStorage.removeItem('ham_stop_class_note');
+    }catch{}
+  }
   const recipes={
+    'work-stop-class':{name:'소금빵 가게 · 멈춰 보는 온라인 수업',href:'/work/stop-class/',text:stopClassText},
     'work-menu-guide-one-more':{name:'한 명만 더 눌러 보세요',href:'/work/menu-guide/#one-more-guest',text:''},
     'work-room-change':{name:'몇 호에 도착했나요? · 갈림길 실습',href:'/work/room-change/',text:'강의실 변경 체험처럼, 실제 업무에서 자주 생기는 실수를 직접 선택하고 결과를 확인하는 모바일 실습을 만들고 싶습니다.'},
     'video-first-open-2027':{name:'새해 첫 영업일 · 가게 영상 제작',href:'/greetings/first-open/',text:'새해 첫 영업일 카드를 보고 문의합니다. 가게 사진이나 영상으로 새해 인사 숏폼을 만들고 싶어요. 편당 견적과 가능한 일정을 알려 주세요.'},

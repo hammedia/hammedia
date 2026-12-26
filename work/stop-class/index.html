@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://hammedia.co.kr/work/stop-class/">
+<meta name="description" content="소금빵 가격표와 도자기 공방 시간표를 직접 고쳐 보세요. 강사가 멈춘 순간과 내가 멈춘 순간을 비교하는 온라인 실습입니다.">
+<meta property="og:title" content="강사님은 어디서 멈추시겠어요?">
+<meta property="og:description" content="두 장면으로 직접 해 보는 온라인 수업 · 햄미디어">
+<meta property="og:image" content="https://hammedia.co.kr/work/stop-class/cover.svg">
+<script src="/assets/js/privacy-consent.js" data-measurement-id="G-TEBKMGWPQS"></script>
+<title>선생님은 어디서 멈추세요? · 햄미디어 체험 수업</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#30201c;--accent:#b93517;--paper:#fffaf1;--green:#13604f}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all}
+button,input,textarea,a{font:inherit;letter-spacing:inherit;color:inherit}
+button,a{cursor:pointer;touch-action:manipulation;border:none;text-decoration:none;background:none;font-weight:750;display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px}
+button:hover,a:hover{filter:brightness(.92)}
+button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid #0875d0;outline-offset:3px}
+[hidden]{display:none!important}
+header,main,footer{width:min(960px,92%);margin:auto}
+header,footer,.row,.bar,.brand,.caption,.choices{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{min-height:76px;border-bottom:1px solid #39241526;font-size:15px}
+.brand{font-size:20px;letter-spacing:-.075em;font-weight:900;gap:8px}
+.logo{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:32px;height:32px;background:var(--accent);border-radius:50%;transform:rotate(-9deg)}
+.logo:before,.logo:after{content:"";width:5px;height:14px;background:white;border-radius:1px}
+.dark{background:var(--ink);color:white}
+.primary{background:var(--accent);color:white}
+header a{border-radius:40px;min-height:44px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(31px,4.8vw,52px);line-height:1.2;letter-spacing:-.075em;font-weight:900}
+h1 span{color:var(--accent)}
+.intro{text-align:center;padding:30px 0 23px}
+.intro p{color:#684f43;margin-top:9px}
+#lesson{scroll-margin-top:12px;background:white;box-shadow:0 12px 34px #5f341113,0 1px 4px #5f341124;border-radius:24px;overflow:hidden}
+#stage{--cloth:#ed9167;--check:#bb4c2b;--print:#883015;position:relative;isolation:isolate;background-color:var(--cloth);background-image:linear-gradient(90deg,#ffffff20 50%,transparent 50%),linear-gradient(#ffffff20 50%,transparent 50%),radial-gradient(ellipse at 50% 40%,transparent 25%,#76280f42);background-size:44px 44px,44px 44px,100% 100%;padding:22px 5% 25px}
+#stage.work{--cloth:#6baaa0;--check:#236358;--print:#164c4c}
+.caption{color:#fff;font-size:14px;font-weight:750;margin:0 -2% 14px}
+.caption span,.caption button{border-radius:30px;padding:6px 14px;background:#36221ee8;min-height:0}
+.caption button{min-height:44px;margin:-5px 0;font-size:15px}
+.grid{display:grid;grid-template-columns:42fr 53fr;gap:5%;align-items:center;max-width:796px;margin:auto}
+.memo{color:#46311d;transform:rotate(-3deg);position:relative;padding:24px 8% 18px;background:repeating-linear-gradient(transparent 0 30px,#c480372a 30px 31px),#fff0af;box-shadow:0 7px 10px #54250927,0 1px 2px #502c1230;border-radius:1px 0 24px 2px}
+.memo:before{content:"";position:absolute;top:-10px;left:32%;height:24px;width:37%;background:#fff9daac;transform:rotate(6deg);border-inline:2px dotted #ffeac6}
+.memo b{display:inline-block;font-size:16px;color:#8f381d;border-bottom:2px solid;line-height:1.25}
+.memo p{font:800 clamp(22px,3vw,30px)/1.4 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.05em;margin:8px 0 0}
+.staff{display:flex;align-items:center;gap:9px;margin-top:30px;font-weight:700}
+.staff svg{width:62px;flex:none}
+#say{background:#fffdf8;border-radius:18px 18px 18px 3px;padding:12px 16px;font-size:16px;line-height:1.45;box-shadow:0 3px 4px #52200015}
+.card{position:relative;text-align:center;background:#fffbeb;padding:14px 6% 18px;color:var(--print);border-radius:11px;box-shadow:0 10px 19px #58260932,0 2px 2px #58260924}
+.card:before{content:"";position:absolute;inset:6px;border:1px solid #aa603452;border-radius:7px;pointer-events:none}
+.card small{font-size:13px;font-weight:800;letter-spacing:.14em}
+.card h2{font-size:34px;line-height:1.14;letter-spacing:-.07em;font-weight:900}
+.art{display:block;width:100%;height:144px;margin:-3px auto}
+.fields{display:flex;align-items:stretch;justify-content:center;gap:8px;margin:8px 0 12px}
+.field{flex:1;background:#f8eacb;color:#49281a;padding:6px 2px;border-radius:8px;flex-direction:column;gap:0;font-size:26px;line-height:1.15;cursor:default;font-variant-numeric:tabular-nums}
+.field span{font-size:14px;font-weight:600}
+.field:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+.field:enabled{cursor:pointer;box-shadow:inset 0 0 0 2px currentColor;background:white;color:var(--print)}
+.field:enabled:hover,.field[aria-pressed=true]:enabled{background:var(--print);color:white}
+.field.marked{outline:3px dashed var(--print);outline-offset:1px}
+.field.done{color:var(--green);background:#c6efcf}
+#publish{background:var(--print);color:white;padding:7px;border-radius:8px;font-size:15px;font-weight:750}
+#pointer{position:absolute;z-index:3;width:34px;filter:drop-shadow(1px 2px 2px #45220069);pointer-events:none}
+.controls{padding:20px 4% 22px}
+.track{position:relative;height:6px;border-radius:8px;background:#f1e9df;margin:0 0 18px}
+#fill{background:var(--accent);border-radius:8px;height:100%}
+.pin{position:absolute;top:-4px;width:4px;height:14px;background:#202020;border-radius:2px}
+#teacher{background:var(--green)}
+#clock{font-size:14px;color:#715c50;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+#question{font-size:21px;line-height:1.35;letter-spacing:-.05em}
+#message{color:#6b5042;margin-top:5px;font-size:16px}
+#action{flex:none;min-width:150px;min-height:54px;font-size:18px}
+.choices{justify-content:flex-start;margin-top:14px;flex-wrap:wrap;gap:8px}
+.choices button,.soft{background:#f6eddf}
+.choices button{flex:1;font-size:18px}
+#feedback{color:#923110;font-weight:700;margin-top:12px}
+#request{margin:52px auto 30px;max-width:760px;scroll-margin-top:20px}
+.kicker{color:var(--accent);font-weight:800;font-size:15px}
+#request h2{font-size:clamp(26px,3vw,34px);line-height:1.3;letter-spacing:-.06em;margin:6px 0 12px}
+#request p{color:#664f43}
+form{margin-top:24px}
+label{display:block;font-weight:750;margin-bottom:7px}
+input,textarea{width:100%;background:white;border:1px solid #b99d88;min-width:0;padding:14px;border-radius:10px;font-size:16px}
+form button{flex:none;min-height:54px}
+#result{margin-top:20px}
+textarea{resize:vertical;min-height:145px;display:block;margin-bottom:12px}
+#request small{display:block;margin-top:9px;color:#715c50}
+footer{border-top:1px solid #dfcdbd;padding:20px 0 36px;color:#755e51;font-size:14px}
+@media(max-width:720px){
+body{font-size:16px}
+header,main,footer{width:94%}
+header{min-height:61px}
+.brand{font-size:18px}
+header a{padding:8px 13px;font-size:14px}
+.intro{padding:21px 0 16px}
+h1{font-size:clamp(25px,7.4vw,36px)}
+.intro p{font-size:15px;margin-top:6px}
+#lesson{border-radius:17px}
+#stage{padding:14px 4% 16px;background-size:30px 30px,30px 30px,100% 100%}
+.caption{margin:0 0 12px;font-size:13px}
+.caption span,.caption button{padding:6px 11px}
+.grid{display:flex;flex-direction:column;gap:12px;max-width:420px}
+.left{width:100%}
+.memo{padding:10px 12px;transform:rotate(-1deg);display:flex;gap:10px;align-items:center;justify-content:center;border-radius:2px 2px 14px 2px}
+.memo:before{height:12px;width:22%;left:42%;top:-7px}
+.memo b{font-size:13px;flex:none}
+.memo p{font-size:clamp(16px,4.7vw,21px);margin:0}
+.staff{margin:9px 0 0;gap:6px;justify-content:center}
+.staff svg{width:38px}
+#say{padding:7px 12px;font-size:14px}
+.card{width:100%;padding:10px 5% 13px}
+.card h2{font-size:27px}
+.card small{font-size:11px}
+.art{height:clamp(86px,13svh,128px)}
+.fields{margin:5px 0 8px}
+.field{font-size:23px}
+.field span{font-size:13px}
+#publish{font-size:14px;padding:5px}
+.controls{padding:15px 5% 17px}
+.track{margin-bottom:14px}
+.bar{flex-wrap:wrap;gap:9px}
+.bar>div{width:100%}
+#question{font-size:18px}
+#message{font-size:15px;margin-top:3px}
+#action{width:100%;min-height:48px}
+.choices{margin-top:10px;gap:6px}
+.choices button{font-size:16px;padding:10px 4px}
+#request{padding:0 3%;margin-top:34px}
+form .row{flex-direction:column;align-items:stretch}
+#result .row{flex-wrap:wrap}
+}
+@media(max-width:720px) and (max-height:780px){
+.intro{padding:12px 0}
+#stage{padding-block:10px}
+.grid{gap:8px}
+.staff{margin-top:5px}
+.caption{margin-bottom:8px}
+.art{height:clamp(76px,12svh,96px)}
+.controls{padding-block:12px}
+.track{margin-bottom:10px}
+.bar:has(#action:not([hidden])) #question{font-size:17px}
+}
+@media(max-width:720px) and (max-height:705px){
+.intro p{display:none}
+#lesson[data-phase="play"] #message,#lesson[data-phase="ready"] #message{display:none}
+#lesson:is([data-phase="play"],[data-phase="ready"]) .bar{flex-wrap:nowrap}
+#lesson:is([data-phase="play"],[data-phase="ready"]) #action{width:auto;min-width:105px;padding:9px;font-size:16px}
+#lesson:is([data-phase="play"],[data-phase="ready"]) #question{font-size:15px}
+}
+@media(max-width:720px) and (max-height:620px){
+header{min-height:49px}
+.intro{padding:7px 0}
+.art{height:66px}
+.staff svg{width:32px}
+#stage{padding-block:7px}
+}
+@media(min-width:721px) and (max-height:815px){
+.intro{padding:15px 0}
+h1{font-size:38px}
+header{min-height:62px}
+#stage{padding-block:15px}
+.art{height:115px}
+}
+@media(prefers-reduced-motion:no-preference){
+.pop{animation:pop .45s ease-out}
+@keyframes pop{40%{transform:scale(1.09) rotate(-2deg);background:#ffce6f}}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span class="logo" aria-hidden="true"></span>햄미디어</div>
+<a href="#request" class="dark">내 수업 제작 문의 ↓</a>
+</header>
+<main>
+<div class="intro">
+<h1>선생님은 어디서 <span>멈추세요?</span></h1>
+<p>직원이 공지를 올리기 전, 이상한 순간에 멈춰 보세요.</p>
+</div>
+<section id="lesson" aria-label="두 장면으로 배우는 공지 검토">
+<div id="stage">
+<div class="caption"><span id="scene">01 / 02　빵집 · 가상 실습</span><button id="restart">↻ 다시 보기</button></div>
+<div class="grid">
+<div class="left">
+<div class="memo"><b id="noteTitle">오늘 메모</b><p id="note">소금빵 4개 9,000원</p></div>
+<div class="staff">
+<svg viewBox="0 0 80 80" role="img" aria-label="직원">
+<circle cx="40" cy="40" r="39" fill="#ffdf94"/>
+<path fill="#46271f" d="M14 56Q5 14 39 12Q72 10 67 57Q44 67 14 56"/>
+<path fill="#fff" d="M14 69Q37 41 66 69Q40 89 14 69"/>
+<path fill="#af4124" d="M26 60L32 58V66H48V58L54 60V76Q40 82 26 76"/>
+<path fill="#ffcd9b" d="M20 39Q33 33 39 24Q45 35 60 36V43C60 69 20 69 20 43"/>
+<path fill="#fff9e3" d="M14 29Q7 12 24 12Q34 -3 48 8Q67 5 66 23L63 27Q39 18 14 29"/>
+<g fill="#361e17"><circle cx="34" cy="42" r="2.2"/><circle cx="51" cy="42" r="2.2"/></g>
+<path d="M40 49Q43 53 47 49" stroke="#843a27" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>
+<p id="say">“어제 카드를 복사해서 쓸게요.”</p>
+</div>
+</div>
+<div class="card">
+<small id="shop">아 침 제 과</small>
+<h2 id="item">소금빵</h2>
+<svg class="art" id="bread" viewBox="0 0 360 164" role="img" aria-label="노릇한 껍질에 굵은 소금이 반짝이는 소금빵 한 개">
+<defs>
+<linearGradient id="crust" x1=".25" y1=".02" x2=".47" y2="1">
+<stop stop-color="#f89a2b"/><stop offset=".19" stop-color="#ffca56"/><stop offset=".43" stop-color="#e77611"/><stop offset=".67" stop-color="#b5430b"/><stop offset=".85" stop-color="#ffab2e"/><stop offset=".94" stop-color="#ffc65f"/><stop offset="1" stop-color="#bb490e"/>
+</linearGradient>
+<radialGradient id="glaze" cx=".38" cy=".2" r=".81">
+<stop stop-color="#ffda75"/><stop offset=".25" stop-color="#f99218"/><stop offset=".56" stop-color="#cf5009"/><stop offset=".79" stop-color="#9a2e09"/><stop offset=".92" stop-color="#ed8218"/><stop offset="1" stop-color="#ffbd44"/>
+</radialGradient>
+<radialGradient id="shade"><stop stop-color="#6e2607" stop-opacity=".54"/><stop offset="1" stop-color="#b85916" stop-opacity="0"/></radialGradient>
+<path id="loaf" d="M29 96Q29 76 57 65Q63 48 87 43Q103 23 133 24Q173 0 213 25Q246 23 268 48Q293 47 306 75Q338 82 331 106Q326 124 289 124Q268 148 231 137Q195 155 161 143Q121 152 89 128Q62 131 51 115Q26 113 29 96Z"/>
+<clipPath id="cut"><use href="#loaf"/></clipPath>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".39" numOctaves="3" stitchTiles="stitch"/></filter>
+<g id="salt"><path fill="#8a320c" opacity=".53" d="M-4 1L3 -2L6 4L1 7L-5 4Z"/><path fill="#ffefcb" d="M-5 0L2 -4L5 1L0 4L-4 3Z"/><path fill="white" d="M-5 0L2 -4L1 0L-4 2Z"/></g>
+<g id="spark"><path d="M0 -11Q1 -1 7 0Q1 1 0 11Q-1 1 -7 0Q-1 -1 0 -11" fill="#d27221"/></g>
+</defs>
+<ellipse cx="181" cy="134" rx="170" ry="27" fill="url(#shade)"/>
+<g transform="rotate(-5 180 82)">
+<use href="#loaf" fill="url(#crust)" stroke="#ac4f16" stroke-width="2"/>
+<g clip-path="url(#cut)">
+<path fill="#853309" d="M67 52Q39 87 56 122L80 133Q66 89 102 34M284 45Q314 84 297 128L249 139L250 41"/>
+<path fill="url(#crust)" d="M100 30Q47 43 54 107Q58 136 98 139L153 37Z M246 38Q303 44 295 109Q292 141 247 136L212 47"/>
+<path fill="#792905" d="M135 17Q64 41 81 122L103 146L273 148Q292 35 213 15"/>
+<path fill="url(#crust)" d="M144 16Q82 31 85 98Q86 132 116 146L247 148Q281 133 268 76Q255 22 211 18Z"/>
+<path fill="#7c2603" d="M148 12Q96 54 124 121Q134 139 169 143L230 142Q260 74 213 18"/>
+<path fill="#ffd472" d="M143 13C98 62 131 146 199 151L226 146Q254 83 213 15"/>
+<path fill="url(#glaze)" d="M149 11C112 42 125 127 198 144L221 151C253 79 222 17 195 7Z"/>
+<path fill="#fff7b0" opacity=".66" d="M145 47Q149 20 179 24Q160 29 156 44L149 48ZM92 70Q93 49 119 40L109 48L103 63ZM60 85L65 65L80 55L69 73ZM235 42Q255 50 258 72L251 68ZM277 65L288 81L286 90Z"/>
+<g fill="none" stroke-linecap="round">
+<path stroke="#ffcc5d" stroke-width="3" opacity=".7" d="M36 104Q41 111 49 108M61 109Q65 120 77 119M94 111Q109 133 135 129M142 94Q152 119 181 127M237 131Q252 129 261 117M304 114Q317 116 324 105"/>
+<path stroke="#913307" stroke-width="2" opacity=".58" d="M37 90L42 86M72 97L75 90M108 78L112 83M170 94L175 99M211 112L215 109M247 85L254 87M277 98L281 94"/>
+</g>
+<path d="M15 0H350V163H15Z" filter="url(#grain)" opacity=".25" style="mix-blend-mode:soft-light"/>
+</g>
+<use href="#salt" transform="translate(68 78) scale(.66)"/><use href="#salt" transform="translate(104 65) rotate(24)"/><use href="#salt" transform="translate(111 58) scale(.52)"/><use href="#salt" transform="translate(100 93) scale(.7)"/><use href="#salt" transform="translate(145 62) rotate(-28)"/><use href="#salt" transform="translate(169 37)"/><use href="#salt" transform="translate(183 70) rotate(30) scale(1.15)"/><use href="#salt" transform="translate(191 61) scale(.6)"/><use href="#salt" transform="translate(195 99) scale(.72)"/><use href="#salt" transform="translate(211 46) scale(.8)"/><use href="#salt" transform="translate(219 78) scale(.6)"/><use href="#salt" transform="translate(246 69) rotate(-20)"/><use href="#salt" transform="translate(254 97) scale(.64)"/><use href="#salt" transform="translate(278 78) scale(.64)"/>
+</g>
+<use href="#spark" x="45" y="42"/><use href="#spark" transform="translate(64 28) scale(.58)"/><use href="#spark" x="310" y="32"/>
+</svg>
+<svg class="art" style="display:none" id="vase" viewBox="0 0 360 164" role="img" aria-label="청록색 도자기와 나뭇잎">
+<circle cx="183" cy="82" r="78" fill="#f6cc8f"/>
+<ellipse cx="182" cy="145" rx="120" ry="10" fill="#d8a66e" opacity=".55"/>
+<path d="M172 88Q184 44 140 5M176 78Q190 29 243 11" fill="none" stroke="#335742" stroke-width="3"/>
+<path fill="#48754d" d="M160 33Q140 6 112 20Q119 40 160 33M168 49Q153 22 176 6Q191 28 168 49M203 31Q204 7 229 1Q226 24 203 31M203 33Q231 14 254 37Q235 52 203 33"/>
+<path d="M146 55H201Q190 80 216 93Q240 121 209 145H137Q104 122 130 93Q157 75 146 55" fill="#21746c"/>
+<path d="M123 107Q177 122 223 107M124 123Q172 137 221 122" fill="none" stroke="#f3dfaf" stroke-width="5"/>
+<ellipse cx="174" cy="55" rx="28" ry="4" fill="#103b38"/>
+<path fill="#bc5c35" d="M215 100H291Q290 136 267 144H238Q216 134 215 100"/>
+<ellipse cx="253" cy="100" rx="38" ry="6" fill="#803b28" stroke="#ee9970" stroke-width="4"/>
+</svg>
+<div class="fields" id="fields"></div>
+<div id="publish">게시하기</div>
+<svg id="pointer" viewBox="0 0 36 42" aria-hidden="true"><path d="M3 3L31 23L20 24L27 36L20 40L13 27L4 35Z" fill="#29201e" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>
+</div>
+</div>
+</div>
+<div class="controls">
+<div class="track" aria-hidden="true"><div id="fill"></div><i class="pin" id="mine" hidden></i><i class="pin" id="teacher" hidden></i></div>
+<div class="bar">
+<div aria-live="polite" aria-atomic="true"><h3 id="question"></h3><p id="message"></p></div>
+<button id="action" class="primary"></button>
+</div>
+<div class="choices" id="choices" hidden></div>
+<p id="feedback" role="status" hidden></p>
+</div>
+</section>
+<noscript>이 체험은 자바스크립트를 켜야 재생할 수 있습니다.</noscript>
+<section id="request">
+<div class="kicker">강사님을 위한 온라인 수업 제작</div>
+<h2>수강생이 매번 놓치는 순간이 있나요?</h2>
+<p>현장에서 “잠깐만요” 하고 끼어드는 대목을 떠올려 보세요. 그 장면과, 배운 걸 혼자 써 볼 다음 장면을 한 쌍으로 만드는 수업입니다.</p>
+<form id="draft" autocomplete="off" method="dialog">
+<label for="topic">내 수업 주제 또는 자주 하는 실수</label>
+<div class="row"><input id="topic" spellcheck="false" maxlength="140" required placeholder="예) 재봉할 때 원단의 앞뒤를 헷갈려요"><button class="dark">의뢰 문장 만들기</button></div>
+<small>개인정보는 빼 주세요. ‘제작 문의하기’를 누르면 이 탭의 견적 양식에 문장이 채워집니다. 전송 전 고칠 수 있어요.</small>
+</form>
+<div id="result" hidden>
+<label for="letter">문의 화면으로 가져갈 문장</label>
+<textarea maxlength="500" id="letter" spellcheck="false"></textarea>
+<button id="copy" class="soft">문장 복사</button>
+<span id="copied" role="status"></span>
+</div>
+<div class="row" style="margin-top:22px"><a id="inquire" href="/quote/?source=work-stop-class#quote-form" class="primary" rel="noreferrer">제작 문의하기 ↗</a><button id="reset">처음부터 다시</button></div>
+</section>
+</main>
+<footer><a href="/work/">햄미디어 작업 더 보기 →</a> 가상 실습 · 실제 게시되지 않습니다.</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const data=[
+{scene:'빵집',title:'오늘 메모',note:'소금빵 4개 9,000원',shop:'아 침 제 과',item:'소금빵',
+labels:['한 봉지','총액'],old:['3개','7,500원'],new:['4개','9,000원'],key:1,
+speech:['“오늘 메모가 왔네요.”','“어제 카드를 복사할게요.”','“네 개로 바꾸고…”','“이제 올릴게요!”'],
+wrong:'한 봉지에 4개가 맞아요. 손님이 이 카드대로 돈을 낸다면 얼마를 내게 될까요?',
+ask:'한 봉지에 얼마를 받아야 할까요?',options:['7,500원','9,000원','10,000원'],
+hints:['어제 세 개를 팔던 금액이에요. 오늘 메모를 다시 보세요.','','어제 개당 가격을 네 배 하셨나요? 오늘은 묶음 가격이 따로 있어요.']},
+{scene:'공방',title:'변경 메모',note:'15:30 시작 · 두 시간 진행',shop:'흙 과 하 루',item:'도자기 워크숍',
+labels:['시작','종료'],old:['14:00','16:00'],new:['15:30','17:30'],key:1,
+speech:['“워크숍 일정이 바뀌었어요.”','“지난 공지를 열고…”','“세 시 반으로 수정!”','“참가자에게 보낼게요.”'],
+wrong:'15시 30분 시작은 메모와 같아요. 이 공지대로라면 수업은 몇 분 동안 열리나요?',
+ask:'언제 수업을 마쳐야 할까요?',options:['16:00','17:00','17:30'],
+hints:['그대로 두면 30분만 수업하게 돼요.','15시 30분부터 한 시간 반이에요. 메모에 적힌 진행 시간을 다시 보세요.','']}
+];
+let index=0,lesson,phase,elapsed=0,origin,frame,stopTime,manual,firstTry=true;
+const duration=9000,copyAt=2000,editAt=4500;
+const fields=[0,1].map(i=>{
+  const b=document.createElement('button');
+  b.className='field';b.disabled=true;
+  b.append(document.createElement('span'),document.createElement('strong'));
+  b.onclick=()=>select(i);
+  $('fields').append(b);
+  return b;
+});
+function feedback(text=''){
+  $('feedback').hidden=!text;$('feedback').textContent=text;
+  if(text) $('feedback').scrollIntoView({block:'nearest'});
+}
+function describe(title,body='',label='',callback=null){
+  $('lesson').dataset.phase=phase;
+  $('question').textContent=title;
+  $('message').textContent=body;
+  $('message').hidden=!body;
+  $('action').hidden=!label;
+  $('action').textContent=label;
+  $('action').onclick=callback;
+  $('choices').hidden=true;
+  feedback();
+}
+function draw(t){
+  const edited=t>=editAt;
+  const beat=t<copyAt?0:edited?(t>6800?3:2):1;
+  if($('say').textContent!==lesson.speech[beat]) $('say').textContent=lesson.speech[beat];
+  fields.forEach((b,i)=>{
+    const value=(edited && i!==lesson.key)?lesson.new[i]:lesson.old[i];
+    if(b.lastChild.textContent!==value){
+      b.lastChild.textContent=value;
+      b.classList.toggle('pop',edited);
+    }
+  });
+  $('fill').style.width=(100*t/duration)+'%';
+  const mix=(start,end)=>{
+    const u=Math.min(1,Math.max(0,(t-start)/(end-start)));
+    return reduced.matches?Number(u===1):u*u*(3-2*u);
+  };
+  const p=mix(2400,4150),q=mix(5350,8100);
+  const lift=mix(1950,2250)-mix(2250,2600);
+  $('fields').parentElement.style.transform=reduced.matches?'':'translateY('+(-7*lift)+'px) rotate('+lift+'deg)';
+  const cursor=$('pointer');
+  cursor.style.left=(85-35*p+(lesson.key? -19:19)*(p-q))+'%';
+  cursor.style.top=(24+46*p+18*q)+'%';
+  cursor.style.transform='scale('+(t>4350 && t<4630 ? .8 : 1)+')';
+}
+function tick(now){
+  elapsed=Math.max(0,Math.min(duration,now-origin));
+  draw(elapsed);
+  if(elapsed>=duration) return pause(false);
+  frame=requestAnimationFrame(tick);
+}
+function play(){
+  phase='play';
+  describe(index?'이번엔 혼자 멈춰 보세요.':'어디서 멈추시겠어요?','놓쳐도 게시 직전에 멈춥니다.','Ⅱ　멈추기',()=>pause(true));
+  origin=performance.now()-elapsed;
+  frame=requestAnimationFrame(tick);
+}
+function start(n,autoplay=true){
+  cancelAnimationFrame(frame);
+  index=n;lesson=data[n];phase='ready';elapsed=0;firstTry=true;stopTime=null;
+  $('stage').classList.toggle('work',!!n);
+  $('scene').textContent='0'+(n+1)+' / 02　'+lesson.scene+' · 가상 실습';
+  $('bread').style.display=n?'none':'block';
+  $('vase').style.display=n?'block':'none';
+  for(const id of ['note','shop','item']) $(id).textContent=lesson[id];
+  $('noteTitle').textContent=lesson.title;
+  $('publish').textContent=n?'공지 보내기':'게시하기';
+  $('pointer').style.display='';
+  $('teacher').hidden=$('mine').hidden=true;
+  fields.forEach((b,i)=>{
+    b.firstChild.textContent=lesson.labels[i];b.className='field';b.disabled=true;b.removeAttribute('aria-pressed');
+  });
+  draw(0);
+  if(autoplay)play();
+  else describe('어디서 멈출까요?','직원이 실수할 것 같은 순간에 멈춰 보세요.','▶　재생',play);
+}
+function pause(byUser){
+  cancelAnimationFrame(frame);
+  if(stopTime===null){stopTime=elapsed;manual=byUser}
+  $('mine').hidden=false;$('mine').style.left=(100*stopTime/duration)+'%';
+  const hadFocus=document.activeElement===$('action');
+  if(elapsed<editAt){
+    phase='early';
+    describe('벌써 멈추셨군요.','아직 수정 전이에요. 어떤 칸을 놓칠지 예상하고 이어 보세요.','▶　이어 보기',play);
+    return;
+  }
+  phase='pick';
+  $('pointer').style.display='none';
+  describe(byUser?'여기서 멈췄어요.':'게시 직전, 자동으로 멈췄어요.','메모와 맞지 않는 칸을 카드에서 직접 눌러 보세요.');
+  fields.forEach(b=>b.disabled=false);
+  if(byUser || hadFocus) fields[0].focus({preventScroll:true});
+}
+function select(i){
+  fields.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+  if(i!==lesson.key){
+    firstTry=false;describe('이 칸은 맞아요.',lesson.wrong);$('message').scrollIntoView({block:'nearest'});return;
+  }
+  describe(lesson.ask,index?'변경 메모를 보고 종료 시각을 고르세요.':'오늘 메모를 보고 총액을 고르세요.');
+  const choices=$('choices');choices.replaceChildren();
+  lesson.options.forEach((value,k)=>{
+    const button=document.createElement('button');
+    button.textContent=value;
+    button.onclick=()=>{
+      if(value!==lesson.new[i]){firstTry=false;feedback(lesson.hints[k]);return}
+      complete();
+    };
+    choices.append(button);
+  });
+  choices.hidden=false;
+  choices.firstChild.focus({preventScroll:true});
+  choices.scrollIntoView({block:'nearest'});
+}
+function complete(){
+  phase='correct';
+  fields.forEach((b,i)=>{
+    b.removeAttribute('aria-pressed');b.disabled=true;b.className='field done';b.lastChild.textContent=lesson.new[i];
+  });
+  $('say').textContent=index?'“두 시간, 이제 맞네요!”':'“네 개에 구천 원, 맞아요!”';
+  $('publish').textContent='✓ 수정 완료';
+  if(!index){
+    describe('4개에 9,000원, 이제 맞아요.','그대로 올렸다면 한 봉지에 1,500원을 덜 받았겠죠.','강사가 멈춘 순간  →',review);
+  }else{
+    describe(firstTry?'첫 시도에 종료 시각까지 맞혔어요.':'이제 두 시간을 온전히 쓸 수 있어요.','15:30부터 두 시간이면 17:30이에요. 빵집에서는 수량과 총액, 공방에서는 시작과 종료를 짝지어 확인했어요.','내 수업에 적용 ↓',()=>{$('request').scrollIntoView();$('topic').focus({preventScroll:true})});
+  }
+  $('action').focus({preventScroll:true});
+  $('action').scrollIntoView({block:'nearest'});
+}
+function review(){
+  phase='review';draw(copyAt);
+  $('teacher').hidden=false;$('teacher').style.left=(100*copyAt/duration)+'%';
+  $('publish').textContent='강사가 멈춘 장면 · 수정 전';
+  fields.forEach(b=>b.className='field marked');
+  const compare=manual?'내 첫 정지 '+(stopTime/1000).toFixed(1)+'초':'자동 정지 9초';
+  describe('강사 2초 · '+compare,'“어제 카드를 복사할게요.” 저는 여기서 멈춰요. 어제 수량과 총액이 함께 따라오니까요. 하나를 고치기 전에, 같이 확인할 두 칸부터 짚어 보세요.','다음 장면  →',()=>{start(1);$('lesson').scrollIntoView({block:'start'})});
+  $('action').scrollIntoView({block:'nearest'});
+}
+$('restart').onclick=()=>{start(index);$('action').focus({preventScroll:true})};
+$('reset').onclick=()=>{start(0);$('lesson').scrollIntoView();$('action').focus({preventScroll:true})};
+document.addEventListener('visibilitychange',()=>{
+  if(phase!=='play')return;
+  if(document.hidden)cancelAnimationFrame(frame);
+  else play();
+});
+$('topic').oninput=()=>{$('topic').setCustomValidity('');$('result').hidden=true};
+$('draft').onsubmit=e=>{
+  e.preventDefault();
+  const topic=$('topic').value.trim();
+  if(!topic){$('topic').setCustomValidity('수업 주제나 장면을 적어 주세요.');$('topic').reportValidity();return}
+  $('letter').value='안녕하세요. 제 현장 수업을 온라인 실습으로 만들고 싶습니다. 다루고 싶은 내용은 “'+topic+'”입니다. 수강생이 직접 멈추고 판단한 뒤 강사의 해설을 보고, 새 상황에서 혼자 풀어 보는 두 장면의 제작 방식과 견적을 문의드립니다.';
+  $('copied').textContent='';$('result').hidden=false;$('letter').focus();
+  $('result').scrollIntoView({block:'nearest'});
+};
+$('letter').oninput=()=>$('copied').textContent='';
+$('copy').onclick=async()=>{
+  const letter=$('letter');
+  try{await navigator.clipboard.writeText(letter.value)}
+  catch{
+    letter.focus();letter.select();
+    let copied=false;
+    try{copied=document.execCommand('copy')}catch{}
+    if(!copied){$('copied').textContent='선택된 문장을 직접 복사해 주세요.';return}
+  }
+  $('copied').textContent='복사했어요.';
+};
+$('inquire').addEventListener('click',e=>{
+  const topic=$('topic').value.trim();
+  const note=$('result').hidden?(topic?'“'+topic+'” 주제로 현장 강의를 온라인 실습으로 만들고 싶습니다. 제작 방식과 견적을 문의합니다.':''):$('letter').value.trim();
+  try{
+    sessionStorage.removeItem('ham_stop_class_note');
+    if(note)sessionStorage.setItem('ham_stop_class_note',note);
+  }catch{
+    if(note&&!confirm('이 브라우저에서는 문장을 가져갈 수 없어요. 취소하면 먼저 복사할 수 있습니다. 문의 화면을 여시겠어요?'))e.preventDefault();
+  }
+});
+start(0,!reduced.matches);
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 630" width="800" height="630" role="img" aria-label="소금빵 가게의 공지를 멈춰 보는 온라인 수업">
+<defs>
+<linearGradient id="crust" x2="0" y2="1"><stop stop-color="#ffdc88"/><stop offset=".25" stop-color="#f8a636"/><stop offset=".66" stop-color="#d06019"/><stop offset=".88" stop-color="#af4112"/><stop offset="1" stop-color="#ffbd46"/></linearGradient>
+<radialGradient id="shine" cx=".44" cy=".32" r=".7"><stop stop-color="#ffce65"/><stop offset=".42" stop-color="#f69724"/><stop offset=".82" stop-color="#c65511"/><stop offset="1" stop-color="#ffc969"/></radialGradient>
+<pattern id="cloth" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#ffeabe"/><path fill="#f1a43e" opacity=".2" d="M0 0H28V56H0ZM0 0H56V28H0Z"/></pattern>
+<g id="bun" stroke-width="2" stroke="#c9590b">
+<path fill="url(#crust)" d="M-146 6Q-138-37-57-48Q-5-60 49-49Q140-37 147 7Q158 43 100 43L-103 41Q-156 45-146 6Z"/>
+<path fill="url(#crust)" d="M-108-22Q-82-63-2-56Q91-58 109-20Q125 1 110 43Q38 57-108 43Q-123 17-108-22Z"/>
+<path fill="url(#shine)" d="M-70-36Q-47-75 31-60Q94-52 61 46Q-6 62-63 45Q-89-3-70-36Z"/>
+<path fill="none" stroke-linecap="round" stroke="#ffe6a1" stroke-width="6" d="M-55-32Q-40-51-15-48M-95-24L-89-30M84-24L91-15"/>
+<path stroke="white" stroke-width="7" d="M-41-3l8 2M-18-24l6-3M28-20l8 1M-7 8l8-4M30-37l4-3M-97 1l5-1M90-6l6 4M14-7l6 1"/>
+</g>
+</defs>
+<rect width="800" height="630" fill="#a9371b"/><rect x="26" y="26" width="748" height="578" rx="24" fill="#fff7e7"/>
+<g font-family="Apple SD Gothic Neo,Malgun Gothic,sans-serif" fill="#321e13" font-weight="800">
+<text x="74" y="100" font-size="27" letter-spacing="4" fill="#a9371b">HAM MEDIA　 /　체험 수업</text>
+<text x="68" y="191" font-size="67" letter-spacing="-3">잠깐! 올리기 전에</text>
+<rect x="67" y="229" width="666" height="299" rx="16" fill="url(#cloth)"/>
+<g transform="translate(272 379) rotate(-10)"><use href="#bun" transform="translate(-55 -64) scale(.91)"/><use href="#bun" transform="translate(198 -61) scale(.91)"/><use href="#bun" transform="translate(-18 51) scale(.94)"/><use href="#bun" transform="translate(250 56) scale(.94)"/></g>
+<circle cx="625" cy="379" r="79" fill="#30201c" stroke="#fff7e7" stroke-width="6"/>
+<path d="M608 349V409M642 349V409" stroke="#fff7e7" stroke-width="18"/>
+<path d="M72 565H728" stroke="#e8d8be" stroke-width="7"/><path d="M72 565H530" stroke="#b93517" stroke-width="7"/><circle cx="530" cy="565" r="12" fill="#b93517"/>
+</g></svg>
