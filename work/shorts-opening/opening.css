@@ -131,3 +131,38 @@
   .intro { margin-top: 14px; }
   .opening-copy, .screen { width: 100%; }
 }
+
+.footage-picker fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.footage-picker legend { margin-bottom: 7px; font-size: 14px; font-weight: 700; }
+
+.footage-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.footage-choices label {
+  display: inline-flex;
+  gap: 6px;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 9px;
+  border: 1px solid #aabdb3;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.footage-choices label:has(:checked) { background: #dce9df; border-color: #34745f; }
+.footage-choices input { margin: 0; accent-color: #24644f; }
+.footage-choices span { display: inline; margin: 0; text-decoration: none; }
+
+.footage-advice p {
+  margin: 10px 0 0;
+  padding: 9px 11px;
+  border-left: 3px solid #43816b;
+  background: #edf2e9;
+}
+
+.footage-advice strong { display: block; color: #103b32; }
+.inquiry .inquiry-price { margin: 12px 0 8px; font-size: 14px; }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>첫 2초에 뭘 보여줄까요? | HAM MEDIA</title>
+  <title>찍어 둔 영상으로 숏폼 편집 · 첫 2초 비교 | HAM MEDIA</title>
   <meta name="description" content="같은 촬영본을 두 가지 순서로 편집했습니다. 두 도입부를 비교하고, 가지고 있는 영상의 숏폼 편집을 문의해 보세요.">
   <link rel="canonical" href="https://hammedia.co.kr/work/shorts-opening/">
   <meta property="og:type" content="website">
@@ -12,8 +12,8 @@
   <meta property="og:url" content="https://hammedia.co.kr/work/shorts-opening/">
   <meta property="og:image" content="https://hammedia.co.kr/work/shorts-opening/poster-b.jpg">
   <link rel="stylesheet" href="/work/work.css">
-  <link rel="stylesheet" href="opening.css">
-  <script src="opening.js" defer></script>
+  <link rel="stylesheet" href="opening.css?v=footage-20261227">
+  <script src="opening.js?v=footage-20261227" defer></script>
 </head>
 <body>
   <header><a href="/" aria-label="HAM MEDIA 홈">HAM MEDIA</a><a href="/work/">우리가 해낸 일</a></header>
@@ -22,7 +22,7 @@
       <div class="opening-copy">
         <p class="category">숏폼 편집 사례</p>
         <h1>첫 2초에 뭘<br> 보여줄까요?</h1>
-        <p class="intro">같은 촬영본을 두 가지 순서로 편집했습니다. 시사회가 끝나는 장면과 “몇 초에서요?”라는 질문. 어느 쪽이 다음 장면을 더 보고 싶게 하나요?</p>
+        <p class="intro">시사회가 끝나는 장면부터 보는 편과 “몇 초에서요?”라는 질문부터 듣는 편입니다. 두 편의 첫 2초를 비교해 보세요.</p>
       </div>
 
       <div class="screen">
@@ -52,11 +52,27 @@
         </figure>
         <p class="film-credit">AI 연출 시트콤 <a href="https://www.youtube.com/shorts/QDBrMzHcxM4">〈어디서 웃으셨어요?〉 본편 보기</a></p>
       </div>
-        <div class="inquiry">
-          <h2>찍어 둔 영상이 있다면</h2>
-          <p>가지고 있는 영상과 처음 보는 손님에게 꼭 전하고 싶은 한 가지를 알려 주세요.</p>
-          <a class="button" href="/quote/?source=video-work-QDBrMzHcxM4&amp;service=video#quote-form">숏폼 편집 견적 문의 <span aria-hidden="true">→</span></a>
+      <div class="inquiry" id="my-footage">
+        <h2>내 영상은 어떤 장면부터?</h2>
+        <p>찍어 둔 영상에 가까운 것을 고르면 첫 컷을 제안해 드려요.</p>
+        <div class="footage-picker" hidden>
+          <fieldset>
+            <legend>내가 찍은 영상</legend>
+            <div class="footage-choices">
+              <label><input type="radio" name="opening" value="product"><span>메뉴·제품</span></label>
+              <label><input type="radio" name="opening" value="process"><span>작업 과정</span></label>
+              <label><input type="radio" name="opening" value="answer"><span>설명·인터뷰</span></label>
+            </div>
+          </fieldset>
+          <div class="footage-advice" aria-live="polite">
+            <p data-opening-advice="product" hidden><strong>손님이 받는 순간부터.</strong> 음식이 상에 놓이거나 제품이 손에 들리는 컷을 먼저 고르세요. 크기와 쓰임이 한눈에 들어옵니다.</p>
+            <p data-opening-advice="process" hidden><strong>완성된 모습부터.</strong> 결과를 1초 보여 주고, 그 결과가 만들어지는 손동작 하나로 돌아가세요.</p>
+            <p data-opening-advice="answer" hidden><strong>손님이 자주 묻는 말부터.</strong> 인사말 대신 실제 질문을 자막으로 올리고, 그 질문에 답하는 한 문장을 붙이세요.</p>
+          </div>
         </div>
+        <p class="inquiry-price">편당 견적 · 가지고 있는 사진과 영상으로 편집</p>
+        <a class="button" id="editing-quote" href="/quote/?source=video-work-QDBrMzHcxM4&amp;service=video#quote-form">숏폼 편집 견적 문의 <span aria-hidden="true">→</span></a>
+      </div>
     </article>
   </main>
 </body>

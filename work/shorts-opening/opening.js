@@ -37,3 +37,21 @@ for (const view of document.querySelectorAll('.clip-player')) {
 
 showClip(choices[0]);
 controls.hidden = false;
+
+const picker = document.querySelector('.footage-picker');
+const quote = document.getElementById('editing-quote');
+const advice = [...picker.querySelectorAll('[data-opening-advice]')];
+
+function updateQuote(selected) {
+  for (const item of advice) item.hidden = item.dataset.openingAdvice !== selected;
+  const next = new URL(quote.href);
+  if (selected) next.searchParams.set('opening', selected);
+  else next.searchParams.delete('opening');
+  quote.href = next;
+}
+
+picker.addEventListener('change', event => {
+  if (event.target.name === 'opening') updateQuote(event.target.value);
+});
+updateQuote(picker.querySelector('input:checked')?.value);
+picker.hidden = false;

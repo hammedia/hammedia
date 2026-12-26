@@ -106,6 +106,19 @@
     const examplesLink=document.getElementById('inquiry-examples-link');
     examplesLink.href=editingCase.href;
     examplesLink.textContent='보고 온 편집 사례 다시 보기 →';
+    if(editingCaseSource==='video-work-QDBrMzHcxM4'){
+      const openings={
+        product:'찍어 둔 메뉴·제품 영상으로 숏폼 편집을 문의합니다. 손님이 음식이나 제품을 받는 장면부터 보여 주고 싶습니다.',
+        process:'찍어 둔 작업 과정 영상으로 숏폼 편집을 문의합니다. 완성된 모습을 먼저 보여 주고 만드는 장면을 이어 보고 싶습니다.',
+        answer:'찍어 둔 설명·인터뷰 영상으로 숏폼 편집을 문의합니다. 손님이 자주 묻는 질문과 답변 한 문장을 앞에 두고 싶습니다.'
+      };
+      const opening=params.get('opening');
+      const task=document.getElementById('q1');
+      if(Object.hasOwn(openings,opening)&&!task.value.trim()){
+        task.value=openings[opening];
+        document.getElementById('inquiry-example').textContent='고르신 첫 장면을 아래에 옮겼어요. 보유한 자료와 원하는 결과를 더 적고, 내용을 확인해 보내 주세요.';
+      }
+    }
   }
   const productVideoSources=['video-product-structure','naver-heypcb-product-explainer'];
   const productExperience=source==='video-propeller-experience';
