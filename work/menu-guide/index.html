@@ -10,7 +10,7 @@
 <meta property="og:description" content="인원과 예산을 입력하면 함께 먹을 메뉴와 총액, 한 사람당 금액을 보여 주는 홈페이지를 만들었습니다. 아래 음식 그림과 추천 조합은 AI로 재구성한 예시입니다.">
 <meta property="og:image" content="https://hammedia.co.kr/work/menu-guide/case.png?v=a573cec9">
 <link rel="stylesheet" href="/work/work.css">
-<link rel="stylesheet" href="/work/menu-guide/visit-example.css">
+<link rel="stylesheet" href="/work/menu-guide/visit-example.css?v=20261226-one-more-guest">
 <script src="/assets/js/privacy-consent.js" data-measurement-id="G-TEBKMGWPQS"></script>
 </head>
 <body>
@@ -22,11 +22,17 @@
 </article>
 <section id="visit-example" aria-labelledby="visit-example-title">
   <h2 id="visit-example-title">마포바다 방문 안내 체험</h2>
-  <p>실제 예약은 마포바다 홈페이지에서 할 수 있어요.</p>
-  <iframe class="visit-example-frame" title="제철담은 마포바다 영업시간과 예약 방법 체험" src="https://mapobada.com/?view=visit" loading="lazy" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
-  <div class="visit-example-actions">
-    <a class="button" href="/quote/?source=work-menu-guide-visit&amp;service=page#quote-form">우리 가게 홈페이지 제작 가격·문의 →</a>
-    <a href="https://mapobada.com/#visit-planner" target="_blank" rel="noopener">마포바다 실제 홈페이지 ↗</a>
+  <div id="one-more-guest">
+    <iframe class="visit-example-demo" title="한 명만 더 눌러 보세요 · 마포바다 새 예약 예시" src="one-more-guest.html" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+  </div>
+  <div class="visit-example-existing">
+    <h3>날짜와 시간으로 방문 안내 확인</h3>
+    <p>실제 예약은 마포바다 홈페이지에서 할 수 있어요.</p>
+    <iframe class="visit-example-frame" title="제철담은 마포바다 영업시간과 예약 방법 체험" src="https://mapobada.com/?view=visit" loading="lazy" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+    <div class="visit-example-actions">
+      <a class="button" href="/quote/?source=work-menu-guide-visit&amp;service=page#quote-form">우리 가게 홈페이지 제작 가격·문의 →</a>
+      <a href="https://mapobada.com/#visit-planner" target="_blank" rel="noopener">마포바다 실제 홈페이지 ↗</a>
+    </div>
   </div>
 </section></main>
 </body>
