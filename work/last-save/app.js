@@ -7,9 +7,10 @@
   const movie = el('movie');
   const context = canvas.getContext('2d', { alpha:false, willReadFrequently:true });
   const recover = el('recover');
+  const again = el('again');
   const example = '오늘도 무사히, 여기까지.';
   const states = { edit:'editor', review:'review', done:'done' };
-  let worker, timeout, layout, movieUrl, composing = false, resetting = false;
+  let worker, timeout, layout, movieBlob, movieUrl, retryUrl, composing = false, resetting = false;
   // Two records in a pretend workspace. These have no paths or disk counterparts.
   let desk;
   function show(state) {
@@ -46,8 +47,11 @@
     movie.pause();
     movie.removeAttribute('src');
     movie.load();
-    for (const a of [recover,el('again')]) a.removeAttribute('href');
+    for (const a of [recover, again]) a.removeAttribute('href');
     URL.revokeObjectURL(movieUrl);
+    if (retryUrl) URL.revokeObjectURL(retryUrl);
+    retryUrl = null;
+    movieBlob = null;
     movieUrl = null;
   }
   function edit() {
@@ -105,9 +109,10 @@
         }
         if (!desk) return;
         if (data instanceof Uint8Array) {
-          movieUrl = URL.createObjectURL(new Blob([data],{type:'video/mp4'}));
+          movieBlob = new Blob([data], { type:'video/mp4' });
+          movieUrl = URL.createObjectURL(movieBlob);
           recover.href = movieUrl;
-          el('again').href = movieUrl;
+          again.href = movieUrl;
           el('waiting').hidden = true;
           recover.hidden = false;
           el('status').textContent = '영상 준비 완료. 임시 사본만 치우고 저장할 수 있어요.';
@@ -180,6 +185,12 @@
       show('done');
       el('status').textContent = 'MP4 다운로드를 요청했어요. 브라우저 다운로드 목록을 확인하세요.';
     },0);
+  });
+  again.addEventListener('click', () => {
+    // Ask for a fresh download of the same movie on this tap.
+    if (retryUrl) URL.revokeObjectURL(retryUrl);
+    retryUrl = URL.createObjectURL(movieBlob);
+    again.href = retryUrl;
   });
   input.addEventListener('compositionstart', () => { composing = true; });
   input.addEventListener('compositionend', () => { composing = false; preview(); });
