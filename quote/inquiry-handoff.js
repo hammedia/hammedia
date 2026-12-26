@@ -155,7 +155,21 @@
     document.getElementById('inquiry-example').textContent='연락처를 남겨 주세요. 가지고 계신 사진이나 영상, 원하는 날짜를 함께 적어도 좋아요.';
   }
   let stopClassText='현장 강의를 멈춰 보는 온라인 실습으로 만들고 싶습니다. 제작 범위와 견적을 문의합니다.';
-  const stopClass=source==='work-stop-class';
+  const kitTools={
+    'class-kit-ice':{"name": "아이스브레이킹 질문 카드", "href": "/tools/class-kit/ice/", "text": "‘아이스브레이킹 질문 카드’ 도구를 써 보고 문의합니다. 우리 모임의 분위기에 맞춘 첫 질문과 대화 카드 제작을 맡기고 싶습니다. 가능한 범위와 견적을 알려 주세요."},
+    'class-kit-bingo':{"name": "친구 찾기 빙고 만들기", "href": "/tools/class-kit/bingo/", "text": "‘친구 찾기 빙고 만들기’ 도구를 써 보고 문의합니다. 모임 주제에 맞춘 참가자 빙고와 첫 대화 활동지 제작을 맡기고 싶습니다. 가능한 범위와 견적을 알려 주세요."},
+    'class-kit-order':{"name": "순서 맞추기 활동지 만들기", "href": "/tools/class-kit/order/", "text": "‘순서 맞추기 활동지 만들기’ 도구를 써 보고 문의합니다. 수강생이 스스로 순서를 정하고 확인하는 실습 제작을 맡기고 싶습니다. 가능한 범위와 견적을 알려 주세요."},
+    'class-kit-choice':{"name": "양자택일 퀴즈 만들기", "href": "/tools/class-kit/choice/", "text": "‘양자택일 퀴즈 만들기’ 도구를 써 보고 문의합니다. 선택에 따라 결과가 달라지는 두 장면의 온라인 실습 제작을 맡기고 싶습니다. 가능한 범위와 견적을 알려 주세요."},
+    'class-kit-taboo':{"name": "금지어 게임", "href": "/tools/class-kit/taboo/", "text": "‘금지어 게임’ 도구를 써 보고 문의합니다. 교육에 꼭 필요한 용어를 익히는 맞춤형 설명 게임 제작을 맡기고 싶습니다. 가능한 범위와 견적을 알려 주세요."},
+    'class-kit-pairs':{"name": "짝 맞추기 게임", "href": "/tools/class-kit/pairs/", "text": "‘짝 맞추기 게임’ 도구를 써 보고 문의합니다. 수업 용어와 그림을 짝지어 익히는 복습용 게임 제작을 맡기고 싶습니다. 가능한 범위와 견적을 알려 주세요."},
+    'class-kit-draw':{"name": "발표자 뽑기", "href": "/tools/class-kit/draw/", "text": "‘발표자 뽑기’ 도구를 써 보고 문의합니다. 수강생이 돌아가며 참여하는 발표 순서와 미션 카드 제작을 맡기고 싶습니다. 가능한 범위와 견적을 알려 주세요."},
+    'class-kit-timer':{"name": "발표 타이머", "href": "/tools/class-kit/timer/", "text": "‘발표 타이머’ 도구를 써 보고 문의합니다. 발표 시간에 맞춘 실습 진행 화면과 발표 안내 자료 제작을 맡기고 싶습니다. 가능한 범위와 견적을 알려 주세요."},
+    'class-kit-feedback':{"name": "발표 피드백 활동지", "href": "/tools/class-kit/feedback/", "text": "‘발표 피드백 활동지’ 도구를 써 보고 문의합니다. 발표 목적별 관찰 기준과 동료 평가 활동지 제작을 맡기고 싶습니다. 가능한 범위와 견적을 알려 주세요."},
+    'class-kit-exit':{"name": "퇴실 티켓 만들기", "href": "/tools/class-kit/exit/", "text": "‘퇴실 티켓 만들기’ 도구를 써 보고 문의합니다. 수업을 마친 뒤 스스로 해 보는 과제와 마무리 질문지 제작을 맡기고 싶습니다. 가능한 범위와 견적을 알려 주세요."},
+    'class-kit-home':{"name": "수업 준비실", "href": "/tools/class-kit/", "text": "‘수업 준비실’ 도구를 써 보고 문의합니다. 현장 수업을 직접 풀어 보는 모바일 실습으로 옮기는 콘텐츠 제작을 맡기고 싶습니다. 가능한 범위와 견적을 알려 주세요."}
+  };
+  const kitTool=Object.hasOwn(kitTools,source)?kitTools[source]:null;
+  const stopClass=source==='work-stop-class'||!!kitTool;
   const reloadLesson=stopClass&&performance.getEntriesByType?.('navigation')?.[0]?.type==='reload';
   let lessonStorageError=false;
   if(stopClass){
@@ -164,15 +178,19 @@
     document.getElementById('q1').placeholder='예: 신입 직원이 가격표에서 잘못된 금액을 찾아 고치는 연습을 만들고 싶어요.';
     document.getElementById('q2').placeholder='예: 신입 교육 때 휴대폰에서 바로 해 보는 실습 두 장면';
     const examplesLink=document.getElementById('inquiry-examples-link');
-    examplesLink.href='/work/stop-class/';
-    examplesLink.textContent='소금빵 실습 다시 보기 →';
-    try {
+    examplesLink.href=kitTool?.href||'/work/stop-class/';
+    examplesLink.textContent=kitTool?kitTool.name+' 다시 보기 →':'소금빵 실습 다시 보기 →';
+    if(kitTool){
+      document.getElementById('form-title').textContent='맞춤 수업 자료 제작 문의';
+      document.getElementById('inquiry-example').textContent='수업 주제와 참여 인원, 만들고 싶은 자료를 알려 주세요. 예시 문장을 원하는 대로 고쳐 보세요.';
+    }else try {
       const note=sessionStorage.getItem('ham_stop_class_note');
       if(note && note.trim() && note.length<=500)stopClassText=note;
       sessionStorage.removeItem('ham_stop_class_note');
     }catch{}
   }
   const recipes={
+    ...kitTools,
     'field-wait':{"name":"식당 웨이팅 시간 계산기","href":"/tools/field/wait/","text":"‘식당 웨이팅 시간 계산기’ 사용 후 문의합니다. 가게의 대기 안내 화면에 필요한 자료와 예상 비용, 일정을 알려 주세요."},
     'field-batch':{"name":"단체 도시락 준비량 계산기","href":"/tools/field/batch/","text":"‘단체 도시락 준비량 계산기’ 사용 후 문의합니다. 단체 도시락 주문 페이지에 필요한 자료와 예상 비용, 일정을 알려 주세요."},
     'field-last-order':{"name":"라스트 오더 계산기","href":"/tools/field/last-order/","text":"‘라스트 오더 계산기’ 사용 후 문의합니다. 영업시간 안내 페이지에 필요한 자료와 예상 비용, 일정을 알려 주세요."},
@@ -258,7 +276,7 @@
   }
   const original=malangPurchase?'말랑공방 정식판 3,900원 구매를 문의합니다.':caseStudy?caseStudy.text:service?draft.drafts.find(row=>Array.isArray(row)&&row[0]===selected)?.[1]:'';
   const caseBox=document.getElementById('inquiry-case');
-  if(caseStudy&&caseBox&&!reservationGuide&&source!=='work-stop-class'){
+  if(caseStudy&&caseBox&&!reservationGuide&&!stopClass){
     caseBox.hidden=false;
     document.getElementById('inquiry-case-name').textContent=caseStudy.name;
     document.getElementById('inquiry-case-link').href=caseStudy.href;
