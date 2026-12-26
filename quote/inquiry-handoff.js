@@ -160,6 +160,17 @@
     }catch{}
   }
   const recipes={
+    'desk-menu':{"name": "단체 메뉴 예산 계산기", "href": "/tools/desk/menu/", "text": "단체 메뉴 예산 계산기 도구를 써 보고 문의합니다. 우리 가게 메뉴를 직접 조합하는 예약 페이지에 필요한 자료와 제작 기간, 비용을 알려 주세요."},
+    'desk-pickup':{"name": "포장 주문 수령 시간표", "href": "/tools/desk/pickup/", "text": "포장 주문 수령 시간표 도구를 써 보고 문의합니다. 우리 매장 전용 포장 예약 안내 화면에 필요한 자료와 제작 기간, 비용을 알려 주세요."},
+    'desk-soldout':{"name": "품절 안내문 만들기", "href": "/tools/desk/soldout/", "text": "품절 안내문 만들기 도구를 써 보고 문의합니다. 품절과 대체 메뉴를 함께 보여 주는 모바일 메뉴판에 필요한 자료와 제작 기간, 비용을 알려 주세요."},
+    'desk-shoot':{"name": "제품 숏폼 촬영표", "href": "/tools/desk/shoot/", "text": "제품 숏폼 촬영표 도구를 써 보고 문의합니다. 제품 시연 숏폼 촬영과 편집에 필요한 자료와 제작 기간, 비용을 알려 주세요."},
+    'desk-subtitle':{"name": "SRT 자막 파일 만들기", "href": "/tools/desk/subtitle/", "text": "SRT 자막 파일 만들기 도구를 써 보고 문의합니다. 영상에 맞춘 자막 타이밍 조정과 편집에 필요한 자료와 제작 기간, 비용을 알려 주세요."},
+    'desk-interview':{"name": "가게 소개 인터뷰 질문지", "href": "/tools/desk/interview/", "text": "가게 소개 인터뷰 질문지 도구를 써 보고 문의합니다. 가게 대표 인터뷰 기획과 소개 영상 제작에 필요한 자료와 제작 기간, 비용을 알려 주세요."},
+    'desk-slides':{"name": "강의 시작용 QR 슬라이드", "href": "/tools/desk/slides/", "text": "강의 시작용 QR 슬라이드 도구를 써 보고 문의합니다. 우리 수업 전용 QR 실습과 진행 자료에 필요한 자료와 제작 기간, 비용을 알려 주세요."},
+    'desk-run':{"name": "강의 시간표 계산기", "href": "/tools/desk/run/", "text": "강의 시간표 계산기 도구를 써 보고 문의합니다. 강의 진행표와 참여형 수업 자료 제작에 필요한 자료와 제작 기간, 비용을 알려 주세요."},
+    'desk-teams':{"name": "워크숍 조 편성표", "href": "/tools/desk/teams/", "text": "워크숍 조 편성표 도구를 써 보고 문의합니다. 행사에 맞춘 조 편성 화면과 참가자 안내 자료에 필요한 자료와 제작 기간, 비용을 알려 주세요."},
+    'desk-intro':{"name": "자기소개 시간 계산기", "href": "/tools/desk/intro/", "text": "자기소개 시간 계산기 도구를 써 보고 문의합니다. 행사용 자기소개 대본과 소개 영상 제작에 필요한 자료와 제작 기간, 비용을 알려 주세요."},
+
     'work-stop-class':{name:'소금빵 가게 · 멈춰 보는 온라인 수업',href:'/work/stop-class/',text:stopClassText},
     'work-menu-guide-one-more':{name:'한 명만 더 눌러 보세요',href:'/work/menu-guide/#one-more-guest',text:''},
     'work-room-change':{name:'몇 호에 도착했나요? · 갈림길 실습',href:'/work/room-change/',text:'강의실 변경 체험처럼, 실제 업무에서 자주 생기는 실수를 직접 선택하고 결과를 확인하는 모바일 실습을 만들고 싶습니다.'},
