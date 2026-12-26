@@ -58,6 +58,16 @@
   font-weight: 850;
 }
 .home-discovery .result span { display: block; margin-top: 3px; }
+.home-discovery .case-operations-video {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 5px;
+  color: #2a4f63;
+  font-size: 14px;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
 .home-discovery .case-image { position: relative; margin: 10px; margin-left: 6px; }
 .home-discovery .case-image img {
   display: block;
