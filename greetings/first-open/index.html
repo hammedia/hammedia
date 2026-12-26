@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 가게, 새해 첫 영업일 · 무료 알림 카드 만들기 | 햄미디어</title>
+<meta name="description" content="가게 이름과 2027년 1월 첫 영업시간을 넣어 손님에게 보낼 그림과 안내 문구를 만드세요. 가입 없이 무료로 저장할 수 있어요.">
+<link rel="canonical" href="https://hammedia.co.kr/greetings/first-open/">
+<meta property="og:title" content="사장님, 새해에 언제 문 열어요?">
+<meta property="og:description" content="2027년 첫 영업일을 한 장에 담으세요. 가게 이름과 시간을 넣고 무료로 저장해요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hammedia.co.kr/greetings/first-open/">
+<meta property="og:image" content="https://hammedia.co.kr/greetings/first-open/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="style.css">
+<script src="art.js" defer></script>
+<script src="studio.js" defer></script>
+</head>
+<body>
+<header><a href="/" class="logo"><span aria-hidden="true">✳</span> HAM MEDIA</a><a href="#video">가게 영상 제작 문의 ↘</a></header>
+<main>
+<div class="intro"><p class="kicker">2027 &nbsp; / &nbsp; 새해 첫 영업일</p>
+<h1>사장님, 새해에 언제 문 열어요?</h1>
+<p>가게 이름과 시간을 넣어 손님에게 보낼 카드를 만드세요.</p></div>
+<div class="studio">
+<section class="proof" aria-label="알림 카드 미리보기">
+<canvas width="1080" height="1350" id="card" role="img" aria-label="새해 첫 영업일 카드">그림을 표시하려면 자바스크립트를 켜 주세요.</canvas>
+<div class="themes" role="group" aria-label="그림 고르기">
+<button data-theme="sunrise" aria-pressed="true"><i></i>첫 해돋이</button>
+<button data-theme="snow" aria-pressed="false"><i></i>눈 내린 날</button>
+<button data-theme="night" aria-pressed="false"><i></i>별밤</button>
+</div>
+</section>
+<section class="editor" aria-label="가게 정보 입력">
+<label for="shop">가게 이름 <small>최대 16자</small></label>
+<input type="text" id="shop" placeholder="예시 가게 이름을 바꿔 주세요" maxlength="16" autocomplete="off">
+<div class="row">
+<div><label for="day">2027년 1월</label><select id="day"></select></div>
+<div><label for="hour">문 여는 시간</label><div class="clock"><select id="hour"></select><select id="minute" aria-label="분"></select></div></div>
+</div>
+<label for="note">단골에게 한마디 <small>선택 · 최대 26자</small></label>
+<input id="note" type="text" maxlength="26" value="새해에도 반갑게 맞이할게요." autocomplete="off">
+<div class="actions">
+<button class="save" id="save">카드 무료 저장 ↓</button><button id="share" hidden>공유하기 ↗</button>
+</div>
+<p class="tip">그림은 이 기기에서 만들어요. 세로형 PNG · 1080 × 1350</p>
+<div id="message" role="status"></div>
+<div id="after-save" hidden><a href="/quote/?service=video&amp;source=video-first-open-2027#quote-form">우리 가게 새해 영상 견적 문의 →</a></div>
+<details id="fallback" hidden><summary>저장이 안 되면 그림을 펼쳐 보세요</summary><p>그림을 길게 누르거나 우클릭해 저장하세요.</p><img id="exported" alt="완성된 영업일 카드"></details>
+<div class="caption"><div><b>카톡에 함께 보낼 글</b><button id="copy">문구 복사</button></div>
+<p id="text"></p></div>
+</section>
+</div>
+<section id="video">
+<div><p class="kicker">가게 영상 제작 &nbsp; / &nbsp; 편당 견적</p>
+<h2>문 여는 순간을 영상으로도 전해 보세요.</h2>
+<p>간판 불이 켜지고, 첫 손님을 맞을 준비를 하는 순간.<br>갖고 계신 사진과 영상으로 짧은 새해 인사를 만들어 보세요.</p>
+<a class="sample" href="https://youtube.com/shorts/3oA4DAcKzHo" target="_blank" rel="noopener">폰으로 찍은 고깃집 영상 사례 보기 ↗</a></div>
+<a class="order" href="/quote/?service=video&amp;source=video-first-open-2027#quote-form">우리 가게 영상 견적 문의 →</a>
+</section>
+<footer><a href="/services/">햄미디어 제작 사례</a><span>© HAM MEDIA</span></footer>
+</main>
+</body>
+</html>

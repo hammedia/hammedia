@@ -123,8 +123,13 @@
     mapobada:{name:'마포바다 홈페이지',href:'/services/#web-mapobada',text:'마포바다 홈페이지 사례를 보고 문의합니다.\n우리 가게의 소개와 메뉴, 찾아오는 길을 한곳에서 볼 수 있는 웹사이트를 만들고 싶습니다.'},
     hammedia:{name:'HAM MEDIA 자사 홈페이지',href:'/services/#web-hammedia',text:'HAM MEDIA 자사 홈페이지 사례를 보고 문의합니다.\n글과 작업 사례를 살리면서 서비스와 문의로 이어지는 웹사이트를 만들고 싶습니다.'}
   };
+  if(source==='video-first-open-2027'){
+    document.getElementById('form-title').textContent='우리 가게 새해 인사 영상 견적 문의';
+    document.getElementById('inquiry-example').textContent='연락처를 남겨 주세요. 가지고 계신 사진이나 영상, 원하는 날짜를 함께 적어도 좋아요.';
+  }
   const recipes={
     'work-room-change':{name:'몇 호에 도착했나요? · 갈림길 실습',href:'/work/room-change/',text:'강의실 변경 체험처럼, 실제 업무에서 자주 생기는 실수를 직접 선택하고 결과를 확인하는 모바일 실습을 만들고 싶습니다.'},
+    'video-first-open-2027':{name:'새해 첫 영업일 · 가게 영상 제작',href:'/greetings/first-open/',text:'새해 첫 영업일 카드를 보고 문의합니다. 가게 사진이나 영상으로 새해 인사 숏폼을 만들고 싶어요. 편당 견적과 가능한 일정을 알려 주세요.'},
     'recipe-old-photo-restore':{name:'AI 실전 레시피 · 오래된 가족사진 복원',href:'/recipes/old-photo-restore/',text:'사진 복원 레시피를 보고 문의합니다.\n복원하고 싶은 사진: [장수, 흑백/컬러, 손상 정도]\n원하는 결과: [복원본 파일 / 앨범 / 가족 영상]'},
     'recipe-dog-emoticon':{name:'AI 실전 레시피 · 강아지 이모티콘',href:'/recipes/dog-emoticon/',text:'강아지 이모티콘 레시피를 보고 문의합니다.\n만들고 싶은 것: [표정 그림 / 반려동물 영상 / 가게 마스코트]'},
     'recipe-store-photo-reels':{name:'AI 실전 레시피 · 가게 사진으로 홍보',href:'/recipes/store-photo-reels/',text:'가게 홍보 레시피를 보고 문의합니다.\n업종과 알리고 싶은 소식: [예: 횟집, 겨울 메뉴]\n가지고 있는 사진·영상: [대략 몇 장]'},
