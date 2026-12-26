@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>완성하는 데 1년이 걸린 하트 | HAM MEDIA</title>
+  <meta name="description" content="오늘 하트의 왼쪽을 그려 보세요. 가상의 1년 뒤, 그때 그 잉크로 오른쪽을 완성합니다.">
+  <link rel="canonical" href="https://hammedia.co.kr/work/year-heart/">
+  <meta property="og:title" content="완성하는 데 1년이 걸린 하트">
+  <meta property="og:description" content="오늘 하트의 왼쪽을 그려 보세요. 가상의 1년 뒤, 그때 그 잉크로 오른쪽을 완성합니다.">
+  <meta property="og:url" content="https://hammedia.co.kr/work/year-heart/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://hammedia.co.kr/work/year-heart/cover.jpg">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="letter.css">
+  <script src="letter.js" defer></script>
+</head>
+<body data-stage="first">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="nib" viewBox="0 0 32 36">
+        <path d="M7 3h18v6l5 9-14 17L2 18l5-9Z" fill="currentColor"/>
+        <path d="M7 8.5h18M16 21v14" stroke="#f9f7f3" stroke-width="1.8"/>
+        <path d="M16 23c-12-7-3-12 0-7 3-5 12 0 0 7Z" fill="#f9f7f3"/>
+      </symbol>
+      <symbol id="bottle" viewBox="0 0 42 48">
+        <path d="M13 10h16v5q10 2 10 9v16q0 5-5 5H8q-5 0-5-5V24q0-7 10-9Z" fill="#fffcf1" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M5 24q1-4 6-5t12 0q8 2 12 1l2 4v16q0 3-4 3H9q-4 0-4-3Z" fill="currentColor"/>
+        <path d="M7 25v14m3 1h20" fill="none" stroke="#fff" opacity=".32" stroke-linecap="round" stroke-width="1.4"/>
+        <rect x="10" y="2" width="22" height="11" rx="2.5" fill="#352f2a"/>
+        <path d="M12 10h18M14 15h14" stroke="#c7a46a" stroke-width="2"/>
+        <path d="M14 4v4m3-4v4m3-4v4m3-4v4m3-4v4" stroke="#706454"/>
+        <rect x="12" y="22" width="18" height="16" rx="1" fill="#fff8e8"/>
+        <path d="M21 24q-4 6-4 8a4 4 0 0 0 8 0q0-2-4-8Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="pen" viewBox="0 0 46 46">
+        <g transform="rotate(43 23 23)">
+          <rect x="17" y="-3" width="12" height="28" rx="3" fill="#213b39"/>
+          <path d="M17 15h12m-12 3h12" stroke="#d5ab5d" stroke-width="2"/>
+          <path d="M18 24h10l2 9-7 16-7-16Z" fill="#d9b05f" stroke="#785632"/>
+          <path d="M23 33v14" stroke="#785632"/><circle cx="23" cy="32" r="2" fill="#543e27"/>
+        </g>
+      </symbol>
+      <symbol id="sheets" viewBox="0 0 42 48">
+        <g fill="#fcf3dd" stroke="#967849" stroke-width="1.3" stroke-linejoin="round">
+          <path d="M10 5h25v34H10Z" transform="rotate(10 22 22)"/>
+          <path d="M7 7h26v34H7Z" transform="rotate(3 20 24)"/>
+          <path d="M4 8h27v35H4Z" transform="rotate(-8 18 26)" fill="#fffdf7"/>
+          <path d="M7 18l17-2m-16 7 17-2M9 28l17-2M10 33l9-1" opacity=".55"/>
+        </g>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+      <symbol id="undo-icon" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M4 10h10a6 6 0 0 1 0 12h-2"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="wrap">
+    <header>
+      <div class="brand"><svg aria-hidden="true"><use href="#nib"/></svg>InkTrio</div>
+      <button id="info" aria-haspopup="dialog">체험 안내 <span aria-hidden="true">i</span></button>
+    </header>
+    <main>
+      <section class="intro">
+        <h1>완성하는 데 <em>1년</em>이 걸린 하트</h1>
+        <p id="prompt" role="status">잉크를 골라 하트의 <strong>왼쪽</strong>만 그려 보세요.</p>
+        <div class="choices" id="inks" role="group" aria-label="가상 잉크 고르기">
+          <button data-ink="sea" aria-pressed="true"><svg aria-hidden="true"><use href="#bottle"/></svg>저녁바다</button>
+          <button data-ink="rose" aria-pressed="false"><svg aria-hidden="true"><use href="#bottle"/></svg>산딸기</button>
+          <button data-ink="grove" aria-pressed="false"><svg aria-hidden="true"><use href="#bottle"/></svg>솔숲</button>
+        </div>
+        <div id="tools" class="choices" role="group" aria-label="편지에 쓴 가상 문구" hidden>
+          <div><svg aria-hidden="true"><use href="#pen"/></svg>달빛 만년필</div>
+          <div><svg aria-hidden="true"><use href="#bottle"/></svg><span id="chosen"></span></div>
+          <div><svg aria-hidden="true"><use href="#sheets"/></svg>구름 종이</div>
+        </div>
+      </section>
+      <section class="work" aria-label="편지 그리기">
+        <article id="letter">
+          <div class="envelope" aria-hidden="true"><span>1년 뒤</span></div>
+          <div class="page">
+            <div class="heading">
+              <img id="to" src="to.svg" alt="1년 뒤의 나에게">
+              <span id="date">2026. 12. 27</span>
+              <svg class="stamp" viewBox="0 0 134 87" aria-hidden="true">
+                <g transform="rotate(7 92 40)">
+                  <rect x="61" y="6" width="62" height="72" fill="#fcf4df" stroke="#b49c74" stroke-width="2" stroke-dasharray="3 2"/>
+                  <path d="M65 10h54v64H65z" fill="currentColor"/>
+                  <path fill="#ffe5a2" d="M101 17a10 10 0 1 0 9 14 11 11 0 0 1-9-14Z"/>
+                  <g fill="#fff5ce"><circle cx="74" cy="24" r="1"/><circle cx="85" cy="17" r="1"/><circle cx="108" cy="43" r=".9"/><path d="m81 29 1 4 3 1-3 1-1 4-1-4-3-1 3-1z"/></g>
+                  <path d="m65 50 12-7 16 11 16-8 10 4v24H65Z" fill="#faf2cc" opacity=".38"/>
+                  <path d="m65 53 10-2 21 6 23-6v23H65Z" fill="#172e33" opacity=".7"/>
+                  <path d="M65 58h54v16H65Z" fill="#f8edd1" opacity=".85"/>
+                  <path d="M65 60h21m-14 3h21m-28 4h10m21-6h23m-18 5h13m-5 4h10m-41 0h14" stroke="currentColor" stroke-width="1.2"/>
+                </g>
+                <g transform="rotate(-10 45 43)" opacity=".68" fill="none" stroke="#806f5e" stroke-width="1.25">
+                  <circle cx="50" cy="45" r="21"/><circle cx="50" cy="45" r="17"/>
+                  <path d="M4 41q10-6 26 0M4 46q10-6 25 0M4 51q10-6 26 0m40-10q8 4 19 0m-18 5q7 4 18 0m-19 5q8 4 19 0"/>
+                  <text id="postmark" x="50" y="48" font-size="10" font-family="Georgia,serif" fill="#564334" stroke="none" text-anchor="middle">2026</text>
+                </g>
+              </svg>
+            </div>
+            <div id="pad" aria-label="하트 그리는 편지지">
+              <svg id="drawing" viewBox="0 0 340 218" aria-hidden="true">
+                <g id="guide" fill="none" stroke-linecap="round" stroke-dasharray="3 7">
+                  <path id="left" d="M170 56 C117 -21 7 44 71 123 C95 152 149 178 170 198"/>
+                  <path id="right" d="M170 56 C223 -21 333 44 269 123 C245 152 191 178 170 198"/>
+                  <circle id="start" cx="170" cy="56" r="5"/>
+                  <circle cx="170" cy="198" r="3.2"/>
+                </g>
+                <g id="past"></g><g id="now"></g>
+              </svg>
+            </div>
+            <div class="notes">
+              <span id="hint"></span>
+              <button id="undo" disabled><svg class="icon" aria-hidden="true"><use href="#undo-icon"/></svg>한 획 취소</button>
+              <button id="press" hidden>꾹 눌러 작년 보기</button>
+            </div>
+          </div>
+        </article>
+        <button class="action" id="next" disabled>
+          <span id="label">1년 뒤 미리 보기</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+        <div id="closing" hidden>
+          <p>두 해의 선이 한 장에 만났어요.<br>편지는 이 화면에만 남아요.</p>
+          <div><button id="again" type="button">처음부터</button><a id="about" href="/ham-media-archive/pages/fountain-pens.html#inktrio">InkTrio 앱 알아보기 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <a id="make-for-event" href="/quote/?source=work-year-heart#quote-form">우리 행사에도 이런 체험을 만들고 싶어요 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </section>
+      <footer>
+        <p>하트와 시간 여행은 가상 체험이에요.<br>그림은 이 화면에만 남고 새로고침하면 사라져요.</p>
+        <p>InkTrio 앱에서는 만년필·잉크·종이 조합과<br>필기 사진을 기록하고 다시 볼 수 있어요.</p>
+        <small>InkTrio &nbsp; · &nbsp; HAM MEDIA</small>
+        <p class="font-credit">편지 머리글 · <a href="https://help.naver.com/service/30016/contents/18088?osType=PC">네이버 나눔손글씨 펜</a></p>
+      </footer>
+    </main>
+  </div>
+  <dialog id="guidebook" aria-labelledby="title">
+    <form method="dialog">
+      <h2 id="title">InkTrio와 이 편지</h2>
+      <h3>앱에서 할 수 있는 일</h3>
+      <p>마음에 든 글씨가 있나요? 그때 쓴 만년필과 잉크, 종이를 한 조합으로 남겨 두세요. 다음에 그 느낌을 다시 내고 싶을 때 필기 사진과 함께 꺼내 볼 수 있어요.</p>
+      <h3>이 작품에서만 해 보는 일</h3>
+      <p>손으로 하트를 그리고 1년 뒤를 바로 미리 봐요. 날짜와 문구류는 모두 가상이에요. 편지를 예약하거나 앱에 저장하지 않아요.</p>
+      <p>첫 획을 그리면 잉크가 정해져요. 색을 바꾸려면 첫 장에서 한 획씩 취소해 주세요. 새로고침하면 처음으로 돌아가요.</p>
+      <button class="action">편지로 돌아가기</button>
+    </form>
+  </dialog>
+</body>
+</html>
