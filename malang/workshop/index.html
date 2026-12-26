@@ -431,7 +431,7 @@ function panel(title,html,buttons,lock=false){
  modal.oncancel=e=>{if(lock)e.preventDefault()}
  for(let [label,fn] of buttons){
   let b=document.createElement('button');b.className='btn'+(!modal.querySelector('button.btn')?' primary':'')
-  
+
   b.textContent=label;b.onclick=()=>{modal.close();fn?.()};modal.append(b)
  }
  modal.showModal();modal.scrollTop=0
