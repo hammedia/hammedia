@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>발표 시간표 만들기 | 햄미디어</title>
+<meta name="description" content="시작과 종료 시각, 발표자 수, 교체 시간을 넣어 발표 순서별 시간을 계산해요."><link rel="canonical" href="https://hammedia.co.kr/tools/field/talks/"><meta property="og:title" content="발표 시간표 만들기"><meta property="og:description" content="시작과 종료 시각, 발표자 수, 교체 시간을 넣어 발표 순서별 시간을 계산해요."><meta property="og:url" content="https://hammedia.co.kr/tools/field/talks/"><link rel="stylesheet" href="/tools/field/site.css"></head>
+<body><header><a class="brand" href="/">HAM MEDIA</a><a href="/tools/field/">현장 계산기 10개 ↗</a></header>
+<main><div style="--mark:#ffdbad"><section class="hero"><a class="label" href="../#event">← 행사 진행</a><h1>발표 시간표 만들기</h1><p class="lead">시작과 종료 시각, 발표자 수, 교체 시간을 넣어 발표 순서별 시간을 계산해요.</p></section>
+<div class="work"><form class="sheet" id="editor" autocomplete="off"><div class="spread"><h2>조건 바꾸기</h2><button class="chip" type="reset">예시 복원</button></div><div class="fields"><label>시작 시각<input type="time" name="start" required value="14:00"></label>
+<label>종료 시각<input type="time" name="end" required value="16:00"></label>
+<label>발표자 수 (명)<input type="number" name="speakers" required value="4" step="any" min="1" max="20"></label>
+<label>발표자 교체 시간 (분)<input type="number" name="change" required value="5" step="any" min="0" max="30"></label>
+<label class="full">행사 이름 (선택)<input name="name" maxlength="32" placeholder="보낼 문구 맨 앞에 넣어요"></label></div><small>입력한 내용은 이 화면에서만 계산해요. 개인 연락처 등 개인정보는 적지 마세요.</small><p class="help">종료가 시작보다 이르면 다음 날 종료로 계산해요. 같은 시각은 입력할 수 없어요.</p></form>
+<section><div class="result" aria-live="polite"><div class="tag"><span id="caption">발표 시간표 만들기</span><svg viewBox="0 -6 96 84" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle fill="#fff" stroke="none" opacity=".5" cx="49" cy="36" r="37"/><path d="M11 11H85V50H11ZM48 50V57M31 68L48 57L65 68M24 36V28M36 36V20M48 36V25M62 23H73M62 32H73"/></svg></div><h2 class="big" id="head">발표 26~27분</h2><div id="lines">발표자 4명 · 교체 15분
+14:00 시작
+16:00 종료</div></div><div class="actions"><button id="copy" class="primary">문구 복사</button><button id="save">TXT 저장 ↓</button></div><p id="msg" role="status"></p><h2>보낼 문구</h2><p id="text">발표는 안내된 순서대로 시작해 주세요. 발표 사이 교체 시간은 5분이에요.
+14:00~14:27 · 1번 발표 (27분)
+14:32~14:58 · 2번 발표 (26분)
+15:03~15:29 · 3번 발표 (26분)
+15:34~16:00 · 4번 발표 (26분)</p></section></div>
+<section class="offer"><div><h2>강연 영상 편집, 필요하세요?</h2><p>햄미디어에 원하는 내용을 알려 주세요. 위 입력값은 전달되지 않아요.</p></div><a class="cta" href="/quote/?source=field-talks&amp;service=page#quote-form">강연 영상 편집 문의 ↗</a></section><h2>함께 쓰는 도구</h2><div class="related"><a href="../badges/">행사 명찰 인쇄 매수 계산기 →</a><a href="../photo/">단체사진 줄 배치도 →</a></div></div><noscript>계산과 저장에는 자바스크립트가 필요해요. 현재 표시된 숫자는 예시예요.</noscript><script src="calculate.js"></script><script src="../field.js"></script></main><footer><a href="/">햄미디어</a><a href="/services/#work">제작 사례 보기 ↗</a></footer></body></html>
