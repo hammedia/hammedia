@@ -158,6 +158,8 @@ body.kb #stage{padding:4px 8px 2px!important}
 .govr{display:flex;gap:8px}
 .govr .btn.primary{flex:1;height:52px;font-size:16px;white-space:nowrap}
 #gquit{margin-top:8px;background:none;border:0;color:#fff;opacity:.75;font:700 14px var(--font);padding:8px 12px;text-decoration:underline}
+#gov .play-shelf-link{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:#ffe9a8;font:700 14px var(--font);text-underline-offset:3px}
+#gov .play-shelf-link:focus-visible{outline:2px solid #ffd67a;outline-offset:2px}
 .btn.primary.qrb{background:#FFF9EC;flex:.72}
 .btn.primary.moreb{background:#FFF9EC;flex:.42;font-size:22px}
 #ovqr{display:flex;flex-direction:column;align-items:center;gap:7px;width:100%}
@@ -199,7 +201,7 @@ body.kb #stage{padding:4px 8px 2px!important}
     <canvas id="cv" width="1080" height="1350" role="img" aria-label="이름 글자로 세울 말랑이 트리 밑그림"></canvas>
     <div id="hud" hidden aria-live="off"><span id="hudc">왁뿌볼 0/6</span><span id="hudn">꾹 0번</span></div>
     <div id="toast" hidden role="status"></div>
-    <div id="gov" hidden role="dialog" aria-label="게임 결과"><p id="govt"></p><p id="govs"></p><p id="govb"></p><div class="govr"><button type="button" class="btn primary gameb" id="gagain">다시 하기</button><button type="button" class="btn primary share" id="gshare">점수 자랑</button></div><button type="button" id="gquit">그만하기</button></div>
+    <div id="gov" hidden role="dialog" aria-label="게임 결과"><p id="govt"></p><p id="govs"></p><p id="govb"></p><div class="govr"><button type="button" class="btn primary gameb" id="gagain">다시 하기</button><button type="button" class="btn primary share" id="gshare">점수 자랑</button></div><button type="button" id="gquit">그만하기</button><a class="play-shelf-link" href="/play/">다른 놀이</a></div>
   </div>
   <section id="ctl" aria-label="조작">
     <div class="top">

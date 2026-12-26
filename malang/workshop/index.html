@@ -59,6 +59,9 @@ button:active:not(:disabled,.cell){transform:translateY(2px);box-shadow:none}
 .shake{animation:shake .26s}
 .hint{outline:4px dashed white;outline-offset:2px}
 nav{gap:9px;margin-top:6px}
+.play-shelf-link{align-self:center;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#482f39;font-weight:750;text-underline-offset:3px}
+.play-shelf-link:focus-visible{outline:3px solid #2265bb;outline-offset:2px}
+.night .play-shelf-link{color:#fff7e9}
 nav button{flex:1;padding:0 6px}
 nav .wide,.primary{flex:2;background:var(--sage);color:white;box-shadow:0 4px #164543,inset 0 2px #ffffff38;font-size:17px}
 nav .send{background:var(--berry);box-shadow:0 4px #75223c;animation:shine 1.4s infinite}
@@ -117,6 +120,7 @@ body.night{background-color:#30314d;background-image:radial-gradient(ellipse, #f
 <div class=status><span class=life></span><span id=chain></span><strong id=score></strong></div>
 <div id=tray></div>
 <nav><button id=undo>↶ 한 수</button><button id=action class=wide></button><button id=hint>힌트</button></nav><div id=notice></div>
+<a class="play-shelf-link" href="/play/">← 다른 놀이</a>
 </main>
 <dialog></dialog>
 <script>
