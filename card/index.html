@@ -1358,6 +1358,32 @@
       .welcome-links a { padding: 6px 0; color: var(--card-ink); font-size: 14px; text-underline-offset: 4px; }
       .card-welcome :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
       #welcome-save-note:not(:empty) { margin: 10px 0 0; font-size: 14px; }
+      .welcome-film {
+        margin-top: 12px;
+        border: 1px solid var(--card-line);
+        border-radius: 12px;
+        background: #0a1325;
+      }
+      .welcome-film summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 56px;
+        padding: 8px 12px;
+        cursor: pointer;
+        list-style: none;
+      }
+      .welcome-film summary::-webkit-details-marker { display: none; }
+      .welcome-film summary img { width: 32px; height: 46px; border-radius: 4px; object-fit: cover; }
+      .welcome-film summary small { display: block; color: var(--card-muted); }
+      .welcome-film video {
+        display: block;
+        width: min(100%, 340px);
+        height: auto;
+        max-height: 76svh;
+        margin: 0 auto 10px;
+        background: #05070f;
+      }
     </style>
   </head>
   <body class="home-body card-v2-body">
@@ -1379,6 +1405,18 @@
           <a href="/work/">작품 보기</a>
         </div>
         <p id="welcome-save-note" role="status"></p>
+        <details class="welcome-film" id="name-card-sitcom">
+          <summary>
+            <img src="films/name-card-20261226.jpg" width="32" height="46" alt="">
+            <span><small>명함이 만들어진 이야기 · 32초</small>대표님, 명함은 있으세요? <span aria-hidden="true">▶</span></span>
+          </summary>
+          <video controls playsinline preload="none" width="1080" height="1920"
+                 aria-label="대표님, 명함은 있으세요?"
+                 poster="films/name-card-20261226.jpg">
+            <source src="films/name-card-20261226.mp4" type="video/mp4">
+            <a href="films/name-card-20261226.mp4">영상 파일 열기</a>
+          </video>
+        </details>
         <div class="welcome-links">
           <a href="/intro/">회사 소개 영상 · 38초</a>
           <a href="/academy/classroom/">AI 교육 둘러보기</a>
@@ -1603,6 +1641,22 @@
         </section>
       </article>
     </main>
+    <script>
+      (() => {
+        const film = document.getElementById("name-card-sitcom");
+        const player = film.querySelector("video");
+        film.querySelector("summary").addEventListener("click", (event) => {
+          if (film.open) return;
+          event.preventDefault();
+          film.open = true;
+          player.play().catch(() => {});
+        });
+        film.addEventListener("toggle", () => {
+          if (!film.open) player.pause();
+        });
+        if (location.hash === "#name-card-sitcom") film.open = true;
+      })();
+    </script>
 
     <p class="screen-state" id="screen-state" role="status" aria-live="polite">함동민 명함 뒷면이 보입니다.</p>
 
