@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마지막 주문 무료 안내문 만들기 | 햄미디어</title>
+<meta name="description" content="점심과 저녁 마지막 주문 시각을 나란히 적어 헛걸음을 줄이세요. 가입 없이 PNG 저장과 카톡 문구 복사까지.">
+<link rel="canonical" href="https://hammedia.co.kr/greetings/shop-notes/last/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="마지막 주문 무료 안내문 만들기">
+<meta property="og:description" content="점심과 저녁 마지막 주문 시각을 나란히 적어 헛걸음을 줄이세요. 가입 없이 PNG 저장과 카톡 문구 복사까지.">
+<meta property="og:url" content="https://hammedia.co.kr/greetings/shop-notes/last/">
+<meta property="og:image" content="https://hammedia.co.kr/greetings/shop-notes/last/example.jpg">
+<link rel="stylesheet" href="/greetings/first-open/style.css">
+<link rel="stylesheet" href="../paper.css">
+<script defer src="../list.js"></script>
+<script defer src="../food.js"></script>
+<script defer src="../draw.js"></script>
+<script defer src="../tool.js"></script>
+</head>
+<body data-key="last">
+<header><a href="/" class="logo"><span aria-hidden="true">✳</span> HAM MEDIA</a><a href="../">가게 공지 10종 보기 ↗</a></header>
+<main>
+<div class="intro"><p class="kicker">마지막 주문 · 무료 카드</p><h1>지금 가도 먹을 수 있나요?</h1><p>점심과 저녁 마지막 주문 시각을 나란히 적어 헛걸음을 줄이세요.</p></div>
+<div class="studio">
+<section class="proof" aria-label="카드 미리보기"><canvas id="card" width="1080" height="1350" role="img" aria-label="마지막 주문"></canvas>
+<p id="state" class="tip">예시</p><noscript>그림을 편집하려면 자바스크립트를 켜 주세요.</noscript></section>
+<section class="editor" aria-label="내용 편집">
+<div class="tools"><b>우리 가게로 바꾸기</b><button id="example">빈칸에 예시 넣기</button></div>
+<label for="f0">가게 이름</label><input id="f0" data-limit="16" autocomplete="off" placeholder="한그릇 식당" required>
+<label for="f1">점심 마지막 주문</label><input id="f1" data-limit="20" autocomplete="off" placeholder="오후 2시 30분" required>
+<label for="f2">저녁 마지막 주문</label><input id="f2" data-limit="21" autocomplete="off" placeholder="오후 8시 30분" required>
+<label for="f3">쉬는 시간·휴무 <small>선택</small></label><input id="f3" data-limit="30" autocomplete="off" placeholder="오후 3시부터 5시까지 쉬어요." >
+<div class="actions"><button id="save" class="save">그림 무료 저장 ↓</button><button id="copy">카톡 문구 복사</button></div>
+<p class="tip">입력한 내용은 기기 안에서만 그림에 담겨요.</p>
+<div id="status" role="status"></div>
+<details hidden id="backup"><summary>저장이 안 되면 펼쳐서 그림을 길게 눌러 주세요</summary><img id="file" alt="저장용 공지 그림"></details>
+<div class="caption"><b>손님에게 보낼 글</b><p id="caption"></p></div>
+<a class="ask" href="/quote/?service=video&amp;source=video-notes-last#quote-form">이 소식을 영상으로 맡기기 · 편당 견적 →</a></section></div>
+<section id="video"><div><p class="kicker">햄미디어 · 가게 영상 제작</p><h2>김이 오르는 한 그릇이 식탁에 놓이는 순간</h2>
+<p>폰으로 찍어 둔 사진과 영상으로 가게 소식을 전해 보세요.</p>
+<a class="sample" href="/work/shorts-opening/">같은 영상, 두 가지 시작 비교하기 ↗</a></div>
+<a class="order" href="/quote/?service=video&amp;source=video-notes-last#quote-form">영상 견적 문의 →</a></section>
+<nav class="jump"><a href="../">다른 공지 고르기</a><a href="/greetings/first-open/">새해 영업일 알리기</a></nav>
+<footer><a href="/services/#first-open">햄미디어 제작 사례</a><a href="/greetings/first-open/">새해 첫 영업일 카드 →</a></footer>
+</main>
+</body>
+</html>

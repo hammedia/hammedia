@@ -197,6 +197,17 @@
     'work-stop-class':{name:'소금빵 가게 · 멈춰 보는 온라인 수업',href:'/work/stop-class/',text:stopClassText},
     'work-menu-guide-one-more':{name:'한 명만 더 눌러 보세요',href:'/work/menu-guide/#one-more-guest',text:''},
     'work-room-change':{name:'몇 호에 도착했나요? · 갈림길 실습',href:'/work/room-change/',text:'강의실 변경 체험처럼, 실제 업무에서 자주 생기는 실수를 직접 선택하고 결과를 확인하는 모바일 실습을 만들고 싶습니다.'},
+    'video-notes-bread':{"name":"빵 나오는 시간 · 가게 영상 제작","href":"/greetings/shop-notes/bread/","text":"빵 나오는 시간 카드를 보고 문의합니다. 빵을 꺼내는 장면과 굽는 시간 중심으로 짧은 영상을 만들고 싶습니다. 필요한 촬영 자료와 편당 견적을 알려 주세요."},
+    'video-notes-last':{"name":"마지막 주문 · 가게 영상 제작","href":"/greetings/shop-notes/last/","text":"마지막 주문 카드를 보고 문의합니다. 대표 음식과 마지막 주문 시간 중심으로 짧은 영상을 만들고 싶습니다. 필요한 촬영 자료와 편당 견적을 알려 주세요."},
+    'video-notes-sold':{"name":"품절 안내 · 가게 영상 제작","href":"/greetings/shop-notes/sold/","text":"품절 안내 카드를 보고 문의합니다. 디저트와 다시 판매하는 날짜 중심으로 짧은 영상을 만들고 싶습니다. 필요한 촬영 자료와 편당 견적을 알려 주세요."},
+    'video-notes-pickup':{"name":"케이크 픽업 · 가게 영상 제작","href":"/greetings/shop-notes/pickup/","text":"케이크 픽업 카드를 보고 문의합니다. 케이크와 매장 픽업 동선 중심으로 짧은 영상을 만들고 싶습니다. 필요한 촬영 자료와 편당 견적을 알려 주세요."},
+    'video-notes-seats':{"name":"단체 예약 · 가게 영상 제작","href":"/greetings/shop-notes/seats/","text":"단체 예약 카드를 보고 문의합니다. 단체석과 예약 방법 중심으로 짧은 영상을 만들고 싶습니다. 필요한 촬영 자료와 편당 견적을 알려 주세요."},
+    'video-notes-salon':{"name":"미용실 빈자리 · 가게 영상 제작","href":"/greetings/shop-notes/salon/","text":"미용실 빈자리 카드를 보고 문의합니다. 시술 공간과 빈자리 예약 방법 중심으로 짧은 영상을 만들고 싶습니다. 필요한 촬영 자료와 편당 견적을 알려 주세요."},
+    'video-notes-flower':{"name":"꽃다발 주문 마감 · 가게 영상 제작","href":"/greetings/shop-notes/flower/","text":"꽃다발 주문 마감 카드를 보고 문의합니다. 꽃다발 제작과 사전 주문 안내 중심으로 짧은 영상을 만들고 싶습니다. 필요한 촬영 자료와 편당 견적을 알려 주세요."},
+    'video-notes-class':{"name":"원데이 클래스 · 가게 영상 제작","href":"/greetings/shop-notes/class/","text":"원데이 클래스 카드를 보고 문의합니다. 원데이 수업과 참가 신청 안내 중심으로 짧은 영상을 만들고 싶습니다. 필요한 촬영 자료와 편당 견적을 알려 주세요."},
+    'video-notes-parking':{"name":"주차 안내 · 가게 영상 제작","href":"/greetings/shop-notes/parking/","text":"주차 안내 카드를 보고 문의합니다. 손님이 찾아오는 길과 주차장 입구 중심으로 짧은 영상을 만들고 싶습니다. 필요한 촬영 자료와 편당 견적을 알려 주세요."},
+    'video-notes-break':{"name":"임시 휴무 · 가게 영상 제작","href":"/greetings/shop-notes/break/","text":"임시 휴무 카드를 보고 문의합니다. 재개장 소식과 새롭게 달라진 가게 중심으로 짧은 영상을 만들고 싶습니다. 필요한 촬영 자료와 편당 견적을 알려 주세요."},
+    'video-notes-all':{"name":"우리 가게 공지 · 가게 영상 제작","href":"/greetings/shop-notes/","text":"우리 가게 공지 카드를 보고 문의합니다. 가게 소식 중심으로 짧은 영상을 만들고 싶습니다. 필요한 촬영 자료와 편당 견적을 알려 주세요."},
     'video-first-open-2027':{name:'새해 첫 영업일 · 가게 영상 제작',href:'/greetings/first-open/',text:'새해 첫 영업일 카드를 보고 문의합니다. 가게 사진이나 영상으로 새해 인사 숏폼을 만들고 싶어요. 편당 견적과 가능한 일정을 알려 주세요.'},
     'recipe-old-photo-restore':{name:'AI 실전 레시피 · 오래된 가족사진 복원',href:'/recipes/old-photo-restore/',text:'사진 복원 레시피를 보고 문의합니다.\n복원하고 싶은 사진: [장수, 흑백/컬러, 손상 정도]\n원하는 결과: [복원본 파일 / 앨범 / 가족 영상]'},
     'recipe-dog-emoticon':{name:'AI 실전 레시피 · 강아지 이모티콘',href:'/recipes/dog-emoticon/',text:'강아지 이모티콘 레시피를 보고 문의합니다.\n만들고 싶은 것: [표정 그림 / 반려동물 영상 / 가게 마스코트]'},
@@ -204,6 +215,10 @@
     'book-make':{name:'강의자료로 책 만들기 · 100쪽까지 49만 원',href:'/book/make/',text:'책 만들기를 보고 문의합니다.\n가지고 있는 자료: [슬라이드/글/일기, 몇 쪽]\n필요한 날짜: [언제까지]'},
     'recipe-hub':{name:'AI 실전 레시피',href:'/recipes/',text:''}
   };
+  if(source.startsWith('video-notes-') && Object.hasOwn(recipes,source)){
+    document.getElementById('form-title').textContent=recipes[source].name+' 문의';
+    document.getElementById('inquiry-example').textContent='문구를 가게에 맞게 바꾸고 연락처를 남겨 주세요. 아직 전송되지 않았어요.';
+  }
   const caseId=params.get('case');
   const experience=['day100-service','day100-ending'].includes(source);
   const recipe=Object.hasOwn(recipes,source)?recipes[source]:null;
