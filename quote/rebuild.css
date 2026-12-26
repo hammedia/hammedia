@@ -1,4 +1,9 @@
 .quote-page { --quote-error: #a32620; }
+.malang-purchase .mapo-case-summary,
+.malang-purchase .quote-hero,
+.malang-purchase .quote-expectations,
+.malang-purchase .quote-task-options,
+.malang-purchase .quote-alternative { display:none; }
 .quote-page p,.quote-page label,.quote-page dd { word-break:keep-all; overflow-wrap:anywhere; }
 .quote-hero { display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(2rem,6vw,6rem); align-items:center; }
 .quote-hero h1 { font-size:clamp(2.4rem,4.4vw,4.5rem); line-height:1.16; letter-spacing:-.02em; margin:.6rem 0 1.5rem; }

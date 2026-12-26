@@ -4,6 +4,20 @@
   const names={video:'영상 제작',page:'소개 페이지',document:'문서·책 편집',monthly:'월간 운영',automation:'반복 업무 정리'};
   const params=new URLSearchParams(location.search);
   const source=params.get('source')||'';
+  const malangPurchase=source==='malang-workshop-3900';
+  const malangTitle='말랑공방 정식판 3,900원 구매 문의';
+  if(malangPurchase){
+    document.documentElement.classList.add('malang-purchase');
+    document.title=malangTitle+' | HAM MEDIA';
+    document.getElementById('form-title').textContent=malangTitle;
+    document.getElementById('inquiry-example').textContent='아래 문의 내용을 확인하고 답변 받을 연락처만 적어 주세요. 문의 내용은 필요에 맞게 고칠 수 있어요.';
+    document.getElementById('q1').placeholder='말랑공방 정식판 3,900원 구매를 문의합니다.';
+    document.getElementById('qc-note').textContent='구매 문의 답변 용도로만 사용, 홍보에는 쓰지 않습니다.';
+    document.getElementById('quote-submit-btn').firstChild.textContent='구매 문의 보내기 ';
+    const examplesLink=document.getElementById('inquiry-examples-link');
+    examplesLink.href='/malang/workshop/';
+    examplesLink.textContent='말랑공방 무료 체험 다시 보기 →';
+  }
   const shopWebsiteSources=['home-featured','naver-restaurant-homepage-guide'];
   if(shopWebsiteSources.includes(source)){
     document.getElementById('form-title').textContent='가게 홈페이지 문의';
@@ -127,7 +141,7 @@
   const selected=source.replace(/^service-menu-/,'');
   const service=source.startsWith('service-menu-')&&Object.hasOwn(names,selected);
   const star=window.HamStarContext?.get();
-  if(!service&&!star&&!caseStudy)return;
+  if(!service&&!star&&!caseStudy&&!malangPurchase)return;
   const status=document.getElementById('inquiry-handoff-status');
   const form=document.getElementById('quote-request-form');
   let draft;
@@ -141,8 +155,8 @@
   }
   status.hidden=false;
   draft=draft?.version===1?draft:{version:1,drafts:[]};
-  const signature=(window.HamStarContext?.signature(star)||'')+(experience?'|experience=day100':recipe?'|recipe='+source:caseStudy?'|case='+caseId:'');
-  const original=caseStudy?caseStudy.text:service?draft.drafts.find(row=>Array.isArray(row)&&row[0]===selected)?.[1]:'';
+  const signature=(window.HamStarContext?.signature(star)||'')+(malangPurchase?'|purchase='+source:experience?'|experience=day100':recipe?'|recipe='+source:caseStudy?'|case='+caseId:'');
+  const original=malangPurchase?'말랑공방 정식판 3,900원 구매를 문의합니다.':caseStudy?caseStudy.text:service?draft.drafts.find(row=>Array.isArray(row)&&row[0]===selected)?.[1]:'';
   const caseBox=document.getElementById('inquiry-case');
   if(caseStudy&&caseBox){
     caseBox.hidden=false;
@@ -160,6 +174,7 @@
   document.getElementById('inquiry-original-text').textContent=original;
   fields.forEach(field=>{if(!field.value){const restored=(draft.quoteContext||'')===signature?draft.quote?.[field.id]:null;if(field.id==='q1')field.value=draft.quoteOriginal===original&&typeof restored==='string'?restored:original;else if(typeof restored==='string')field.value=restored;}});
   function report(){
+    if(malangPurchase){status.textContent='아직 문의가 전송되지 않았습니다.';return;}
     if(experience){status.textContent='어떤 업종에서 고객이 망설이는 선택을 보여주고 싶은지 알려주세요.';return;}
     if(caseStudy){status.textContent='원하는 일에 맞게 고쳐주세요. 아직 전송되지 않았습니다.';return;}
     if(!service){status.textContent='출발 정보를 이어받았습니다. 아래 내용을 확인하고 적어주세요. 아직 전송되지 않았습니다.';return;}
