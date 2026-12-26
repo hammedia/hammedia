@@ -1308,15 +1308,82 @@
           animation: none;
         }
       }
+      .card-welcome {
+        width: min(100%, 760px);
+        margin: 18px auto;
+        padding: clamp(20px, 5vw, 40px);
+        border: 1px solid var(--card-line);
+        border-radius: var(--card-radius);
+        background: linear-gradient(135deg, #121e35, #080e1a 70%);
+      }
+
+      .welcome-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--card-ink);
+        font-size: 13px;
+        letter-spacing: .12em;
+        text-decoration: none;
+      }
+
+      .welcome-brand img { width: 28px; height: 28px; object-fit: contain; }
+      .card-welcome h1 {
+        margin: 14px 0 6px;
+        color: var(--card-ink);
+        font-size: clamp(27px, 6.5vw, 52px);
+        line-height: 1.15;
+        letter-spacing: -.05em;
+        word-break: keep-all;
+      }
+      .card-welcome > p { margin: 0 0 16px; color: var(--card-muted); }
+      .welcome-actions, .welcome-links { display: flex; flex-wrap: wrap; gap: 8px; }
+      .welcome-actions > * {
+        display: inline-flex;
+        flex: 1 1 110px;
+        justify-content: center;
+        align-items: center;
+        min-height: 48px;
+        padding: 8px 10px;
+        border: 1px solid #7086a7;
+        border-radius: 10px;
+        background: #16233b;
+        color: var(--card-ink);
+        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
+      }
+      .welcome-actions button { background: var(--card-yellow); color: #131722; border-color: transparent; }
+      .welcome-links { margin-top: 10px; gap: 4px 16px; }
+      .welcome-links a { padding: 6px 0; color: var(--card-ink); font-size: 14px; text-underline-offset: 4px; }
+      .card-welcome :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+      #welcome-save-note:not(:empty) { margin: 10px 0 0; font-size: 14px; }
     </style>
   </head>
   <body class="home-body card-v2-body">
-    <a class="skip-link" href="#digital-card">디지털 명함으로 이동</a>
+    <a class="skip-link" href="#card-welcome">디지털 명함으로 이동</a>
 
     <canvas class="universe-space-canvas" id="universe-space" aria-hidden="true"></canvas>
     <canvas class="universe-ink-canvas" id="universe-ink" aria-hidden="true"></canvas>
 
     <main class="stage" aria-label="HAM MEDIA 클릭형 디지털 명함">
+      <section class="card-welcome" id="card-welcome" aria-labelledby="welcome-title">
+        <a class="welcome-brand" href="/" aria-label="HAM MEDIA 홈페이지">
+          <img src="/ham-media-archive/assets/images/brand/hammedia_mark_white.png" width="28" height="28" alt="">
+          HAM MEDIA
+        </a>
+        <h1 id="welcome-title">방금 만나신 함동민입니다</h1>
+        <p>AI 동료들과 영상, 홈페이지, 실무 교육을 만듭니다.</p>
+        <div class="welcome-actions">
+          <button id="welcome-save" type="button">연락처 저장</button>
+          <a href="/work/">작품 보기</a>
+        </div>
+        <p id="welcome-save-note" role="status"></p>
+        <div class="welcome-links">
+          <a href="/intro/">회사 소개 영상 · 38초</a>
+          <a href="/academy/classroom/">AI 교육 둘러보기</a>
+        </div>
+      </section>
       <article class="digital-card is-flipped" id="digital-card" data-testid="business-card-v2">
         <section class="card-face card-front" aria-label="HAM MEDIA 별자리 홈페이지 앞면" aria-hidden="true" inert>
           <div class="front-content">
@@ -1802,7 +1869,9 @@
           }
         }
 
-        btnSave.addEventListener("click", function () {
+        function saveContact(event) {
+          var welcomeSave = event.currentTarget.id === "welcome-save";
+          var welcomeNote = document.getElementById("welcome-save-note");
           var url = "";
           try {
             var blob = new Blob([vcardText()], { type: "text/vcard;charset=utf-8" });
@@ -1815,15 +1884,23 @@
             a.click();
             a.parentNode.removeChild(a);
           } catch (e) {
-            showNote("<b>안내</b>이 브라우저에서는 저장 파일을 만들 수 없습니다. 번호를 직접 복사해 주세요.");
+            if (welcomeSave) {
+              welcomeNote.textContent = "연락처 파일을 열 수 없습니다. 아래 명함에서 번호를 확인해 주세요.";
+            } else {
+              showNote("<b>안내</b>이 브라우저에서는 저장 파일을 만들 수 없습니다. 번호를 직접 복사해 주세요.");
+            }
             announce("연락처 파일을 만들 수 없습니다.");
             return;
           }
 
           /* 저장 파일이 준비된 뒤 각 기기에서 연락처에 추가하는 방법을 안내한다 */
-          showNote(
-            "<b>안내</b>연락처 파일 저장을 요청했습니다. 파일을 열어 주소록에 추가해 주세요. 아이폰은 열린 화면 아래 ‘새로운 연락처 만들기’를 누르세요."
-          );
+          if (welcomeSave) {
+            welcomeNote.textContent = "연락처 파일을 열어 주소록에 추가해 주세요.";
+          } else {
+            showNote(
+              "<b>안내</b>연락처 파일 저장을 요청했습니다. 파일을 열어 주소록에 추가해 주세요. 아이폰은 열린 화면 아래 ‘새로운 연락처 만들기’를 누르세요."
+            );
+          }
           announce(
             "연락처 파일 저장을 요청했습니다. 파일을 열어 주소록에 추가해 주세요. 아이폰은 열린 화면 아래 새로운 연락처 만들기를 누르세요."
           );
@@ -1831,7 +1908,9 @@
           if (url) {
             window.setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
           }
-        });
+        }
+        btnSave.addEventListener("click", saveContact);
+        document.getElementById("welcome-save").addEventListener("click", saveContact);
 
         /* ── 5. 명함 넘기기 — { title, url } 만 넘긴다 ────────── */
 
