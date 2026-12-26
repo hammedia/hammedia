@@ -26,6 +26,11 @@
       background: #101815;
     }
     .work-film a { text-decoration: underline; text-underline-offset: 4px; }
+    .work-film-card {
+      display: block;
+      width: fit-content;
+      margin: 12px auto 0;
+    }
     :focus-visible { outline: 3px solid #17674f; outline-offset: 4px; }
     @media (max-width: 740px) { .work-film { gap: 4px; } }
   </style>
@@ -38,11 +43,14 @@
         <h1>대표님, 자기소개도 저희가 합니까?</h1>
         <p>강사의 밤을 앞두고, 대표님의 자기소개를 AI 동료들이 맡았습니다.</p>
       </div>
-      <video id="film" controls playsinline preload="none" width="1080" height="1920"
-             poster="poster-v5.jpg" aria-label="대표님, 자기소개도 저희가 합니까?">
-        <source src="film-v5.mp4" type="video/mp4">
-        <a href="film-v5.mp4">영상 파일 열기</a>
-      </video>
+      <div>
+        <video id="film" controls playsinline preload="none" width="1080" height="1920"
+               poster="poster-v5.jpg" aria-label="대표님, 자기소개도 저희가 합니까?">
+          <source src="film-v5.mp4" type="video/mp4">
+          <a href="film-v5.mp4">영상 파일 열기</a>
+        </video>
+        <a class="button work-film-card" href="/card/">함동민 명함 열기</a>
+      </div>
     </article>
   </main>
 </body>
