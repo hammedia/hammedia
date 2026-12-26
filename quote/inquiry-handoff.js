@@ -4,6 +4,15 @@
   const names={video:'영상 제작',page:'소개 페이지',document:'문서·책 편집',monthly:'월간 운영',automation:'반복 업무 정리'};
   const params=new URLSearchParams(location.search);
   const source=params.get('source')||'';
+  const reservationGuide=source==='work-menu-guide-one-more';
+  if(reservationGuide){
+    document.getElementById('form-title').textContent='우리 가게 예약 안내 제작 문의';
+    document.getElementById('inquiry-example').textContent='인원이나 시간에 따라 예약 방법이 달라진다면, 지금 쓰는 기준을 한 줄 적어 주세요.';
+    document.getElementById('q1').placeholder='예: 4명까지는 온라인 신청, 5명부터는 전화 문의로 안내하고 싶어요.';
+    const examplesLink=document.getElementById('inquiry-examples-link');
+    examplesLink.href='/work/menu-guide/#one-more-guest';
+    examplesLink.textContent='예약 안내 체험 다시 보기 →';
+  }
   const malangPurchase=source==='malang-workshop-3900';
   const malangTitle='말랑공방 정식판 3,900원 구매 문의';
   if(malangPurchase){
@@ -128,6 +137,7 @@
     document.getElementById('inquiry-example').textContent='연락처를 남겨 주세요. 가지고 계신 사진이나 영상, 원하는 날짜를 함께 적어도 좋아요.';
   }
   const recipes={
+    'work-menu-guide-one-more':{name:'한 명만 더 눌러 보세요',href:'/work/menu-guide/#one-more-guest',text:''},
     'work-room-change':{name:'몇 호에 도착했나요? · 갈림길 실습',href:'/work/room-change/',text:'강의실 변경 체험처럼, 실제 업무에서 자주 생기는 실수를 직접 선택하고 결과를 확인하는 모바일 실습을 만들고 싶습니다.'},
     'video-first-open-2027':{name:'새해 첫 영업일 · 가게 영상 제작',href:'/greetings/first-open/',text:'새해 첫 영업일 카드를 보고 문의합니다. 가게 사진이나 영상으로 새해 인사 숏폼을 만들고 싶어요. 편당 견적과 가능한 일정을 알려 주세요.'},
     'recipe-old-photo-restore':{name:'AI 실전 레시피 · 오래된 가족사진 복원',href:'/recipes/old-photo-restore/',text:'사진 복원 레시피를 보고 문의합니다.\n복원하고 싶은 사진: [장수, 흑백/컬러, 손상 정도]\n원하는 결과: [복원본 파일 / 앨범 / 가족 영상]'},
@@ -180,7 +190,7 @@
   document.getElementById('inquiry-original-text').textContent=original;
   fields.forEach(field=>{if(!field.value){const restored=(draft.quoteContext||'')===signature?draft.quote?.[field.id]:null;if(field.id==='q1')field.value=draft.quoteOriginal===original&&typeof restored==='string'?restored:original;else if(typeof restored==='string')field.value=restored;}});
   function report(){
-    if(malangPurchase){status.textContent='아직 문의가 전송되지 않았습니다.';return;}
+    if(malangPurchase||reservationGuide){status.textContent='아직 문의가 전송되지 않았습니다.';return;}
     if(experience){status.textContent='어떤 업종에서 고객이 망설이는 선택을 보여주고 싶은지 알려주세요.';return;}
     if(caseStudy){status.textContent='원하는 일에 맞게 고쳐주세요. 아직 전송되지 않았습니다.';return;}
     if(!service){status.textContent='출발 정보를 이어받았습니다. 아래 내용을 확인하고 적어주세요. 아직 전송되지 않았습니다.';return;}
