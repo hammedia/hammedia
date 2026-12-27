@@ -15,6 +15,7 @@
     "/tools/experience-sheet/": "experience_sheet",
     "/tools/golf-lessons/": "golf_lessons",
     "/tools/desk/pickup/": "desk_pickup",
+    "/tools/desk/soldout/": "desk_soldout",
     "/recipes/": "recipes_hub",
     "/recipes/old-photo-restore/": "recipe_old_photo_restore",
     "/recipes/dog-emoticon/": "recipe_dog_emoticon",

@@ -38,6 +38,33 @@
     examplesLink.textContent='마포바다 홈페이지 사례 다시 보기 →';
   }
   const monthlyOperations=source==='service-menu-monthly';
+  if(source==='video-mapo-home-month'||source==='video-shop-news-month'){
+    const storageKey='ham_notice_month_v1';
+    const field=document.getElementById('q1');
+    const status=document.getElementById('inquiry-handoff-status');
+    const examples=document.getElementById('inquiry-examples-link');
+    document.getElementById('form-title').textContent='우리 가게 홍보·관리 문의';
+    document.getElementById('inquiry-example').textContent='첫 달 55만 원, 그다음 석 달 165만 원(부가세 포함)입니다. 자주 바뀌는 소식이나 대신 관리할 곳을 알려 주세요.';
+    examples.href='/tools/desk/soldout/'+(source==='video-mapo-home-month'?'?from=mapo-home':'')+'#news';
+    examples.textContent='가게 소식 예시 다시 보기 →';
+    field.placeholder='예) 주말마다 달라지는 메뉴와 품절 소식을 인스타와 홈페이지에 올리고 싶어요.';
+    let draft=null;
+    try{
+      const raw=sessionStorage.getItem(storageKey);
+      sessionStorage.removeItem(storageKey);
+      draft=JSON.parse(raw);
+    }catch{}
+    const now=Date.now();
+    if(!field.value.trim()&&draft?.source===source&&Number.isFinite(draft.until)&&draft.until>now&&draft.until<=now+300000&&
+       typeof draft.text==='string'&&draft.text.trim()&&draft.text.length<=field.maxLength){
+      field.value=draft.text;
+      field.dispatchEvent(new Event('input',{bubbles:true}));
+      status.textContent='선택하신 소식을 가져왔어요. 수정할 수 있고 아직 전송되지 않았어요.';
+      status.hidden=false;
+      document.getElementById('quote-request-form').addEventListener('quote-submitted',()=>{status.hidden=true;});
+    }
+    return;
+  }
   const mapobadaAd=source==='ig-ad-mapobada-1215'||source==='ig-ad-mapobada-1226';
   if(mapobadaAd){
     document.getElementById('mapo-case-try').href='/?source='+source+'#play-title';
