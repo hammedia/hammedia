@@ -105,11 +105,35 @@ body.night{background-color:#30314d;background-image:radial-gradient(ellipse, #f
 @media(min-width:780px) and (min-height:720px){
  main{width:490px}
 }
+@media(max-height:660px){
+ dialog:has(#stampJar){padding:12px 16px 15px}
+ dialog:has(#stampJar) h2{margin:2px 0 6px;font-size:23px}
+ #stampJar .jar{width:125px;margin:20px auto 10px}
+ .stamps{margin:6px 0}
+ .stamps svg{max-width:50px}
+ #stampClear{padding:4px 10px}
+ dialog:has(#stampJar) button.primary{margin-top:0}
+}
 #soyul{position:fixed;left:0;right:0;bottom:max(2px,env(safe-area-inset-bottom));text-align:center;font:800 10px/1 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#a53851;opacity:.75;pointer-events:none;z-index:1}
+#gift{width:44px;height:44px;display:grid;place-items:center;margin-right:1px}
+#gift svg{width:39px;height:39px;filter:drop-shadow(0 2px 0 #98365755)}
+#gift span{position:absolute;bottom:-3px;padding:1px 6px;background:#943653;border-radius:12px;color:white;font-size:11px;letter-spacing:0;text-shadow:none}
+.seal{position:absolute;width:40%;top:-7%;right:-12%;aspect-ratio:1;transform:rotate(12deg);z-index:1;filter:drop-shadow(0 3px 1px #70203140)}
+.jar .seal svg{width:100%;display:block;height:auto;position:static;filter:none}
+.shelf .seal{right:-9%;top:60%;width:44%}
+.gift-label{display:inline-block;border-radius:14px;padding:5px 13px;color:#a53851;background:#ffead9;font-size:14px}
+#stampJar .jar{margin:25px auto 14px}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 6px}
+.stamps button{font-size:14px;letter-spacing:-.05em;border:2px solid transparent;background:#faead5;padding:7px 1px 9px;border-radius:17px}
+.stamps button[aria-pressed=true]{border-color:#ac3c5a;background:#ffebed;color:#88263f}
+.stamps svg{max-width:68px;width:83%;height:auto;margin:0 auto 4px}
+#imprint{font-size:15px;color:#943653;min-height:24px}
+#stampClear{font-size:14px;padding:9px 12px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:345px){h1{font-size:20px;gap:0}.tools{gap:4px}.tools button{padding:0 6px}}
 </style>
 <div id=soyul>♥ 소율 소장본 · 말랑이 아이디어 낸 사람</div>
 <main>
-<header><h1><svg viewBox="0 0 40 40"><path d="M6 23C-4 19 1 7 10 9Q19 -5 29 9C40 6 45 21 34 23L32 35Q20 39 8 35Z" fill="#fffdf1" stroke="#482f39" stroke-width="2.5"/><path d="M8 29H32" stroke="#cf5563" stroke-width="4"/><path stroke="#482f39" stroke-linecap="round" stroke-width="3" d="M14 17v2m12 -2v2"/><path d="M17 20Q20 24 23 20" stroke="#482f39" fill="none" stroke-width="2"/></svg>말랑공방</h1>
+<header><h1><button id="gift" aria-label="선물 · 포장 도장" aria-haspopup="dialog"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#713339" stroke-width="2.1" stroke-linejoin="round"><path fill="#fa6672" d="M22 17C1 18 8-4 19 6L24 14C36-7 51 17 26 17Z"/><rect x="6" y="19" width="36" height="23" rx="5" fill="#ffac44"/><rect x="3" y="13" width="42" height="10" rx="4" fill="#ffe386"/><path fill="#ff7186" d="M20 13h8v29h-8z"/><path stroke="white" d="M8 17h7"/></svg><span>선물</span></button>말랑공방</h1>
 <div class=tools><button id=sound aria-label="효과음"></button><button id=book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="2" width="18" height="20" rx="4" fill="#ffc283"/><path d="M8 2v20M11 8h7m-7 4h5"/></svg><span id=count></span></button><button id=help aria-label="놀이 방법">?</button></div></header>
 <section class=ticket><div class=guest><div class=avatar></div><div><div class=small id=order></div><div class=talk aria-live=polite></div></div></div><div class=recipe></div></section>
 <div class=status><span class=life></span><span id=chain></span><strong id=score></strong></div>
@@ -448,9 +472,40 @@ function panel(title,html,buttons,lock=false){
  modal.showModal();modal.scrollTop=0
 }
 function change(mode){data.mode=mode;resume()}
+const seals=[
+ ['구름 토끼','#1a786e','#cbf8ee','<path fill="#fffcf1" d="M31 62C18 49 33 42 35 39C23 11 47 11 47 38H53C54 10 76 11 66 40C89 63 55 76 31 62Z"/><path d="M37 25L41 35M62 25L58 35" stroke="#fd8fa0" stroke-width="4"/><path fill="#9ee2ff" d="M28 76C13 72 18 56 32 59C38 47 53 55 54 60C64 52 73 56 72 62C85 63 84 78 71 78Z"/>',50],
+ ['우유 식빵','#b35a27','#ffedb0','<path fill="#ea923a" d="M27 48C12 32 30 20 42 24Q51 17 60 24C77 20 89 39 74 49V70Q74 76 68 76H33Q27 76 27 70Z"/><path fill="#fff2d7" stroke="none" d="M33 45Q18 30 43 30Q51 24 59 30Q82 29 68 46V69H33Z"/>',50],
+ ['별사탕','#9c4760','#ffdeeb','<path fill="#ffd85c" d="M45 22Q50 12 55 22L63 37L78 39Q88 40 80 49L69 60L72 75Q73 83 65 79L50 71L35 79Q27 83 28 74L31 60L19 48Q13 40 22 39L37 37Z"/><path d="M48 28L44 37" stroke="white"/>',52]
+]
+function sealIcon(i){
+ const [,color,bg,shape,y]=seals[i]
+ return `<svg aria-hidden="true" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" stroke="#fffdf1" stroke-width="5" fill="${color}"/><circle cx="50" cy="50" r="40" fill="${bg}" stroke="white" stroke-dasharray="3 5" stroke-width="3"/><g stroke="#60323b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.8">${shape}<g transform="translate(50,${y})"><path d="M-10 -2v2m20-2v2M-3 1Q0 6 3 1"/><path d="M-16 3h3m26 0h3" stroke="#ff8694" stroke-width="4"/></g></g></svg>`
+}
+function sealMark(){
+ return Number.isInteger(data.seal)&&seals[data.seal]?'<span class="seal" role="img" aria-label="'+seals[data.seal][0]+' 도장">'+sealIcon(data.seal)+'</span>':''
+}
+function openGift(){
+ const picks=seals.map(([name],i)=>`<button data-seal="${i}" aria-pressed="${data.seal===i}">${sealIcon(i)}${name}</button>`).join('')
+ panel('도장 세 개가 왔어!','<span class="gift-label">구름을 찾아 줘서 고마워!</span><div id="stampJar">'+jar('0152')+'</div><div id="imprint" aria-live="polite">세 개 다 네 거야. 하나 골라 봐!</div><div class="stamps">'+picks+'</div><div class="small">고르면 모든 병에 바로 찍혀.<br>언제든 공짜로 바꿀 수 있어!</div><button id="stampClear">도장 없이 쓰기</button>',[['공방으로 돌아가기']])
+ function stamp(i){
+  if(i===null)delete data.seal
+  else data.seal=i
+  save()
+  for(let b of modal.querySelectorAll('[data-seal]'))b.setAttribute('aria-pressed',String(+b.dataset.seal===i))
+  $('#stampJar').innerHTML=jar('0152')
+  $('#imprint').textContent=i===null?'도장을 뺐어.':seals[i][0]+' 도장을 찍었어!'
+  if(i!==null){
+   fx('pack')
+   animate($('#stampJar .seal'),[{transform:'rotate(-15deg) scale(1.6)',opacity:0},{transform:'rotate(12deg) scale(.85)',opacity:1},{transform:'rotate(12deg) scale(1)'}],300)
+  }
+ }
+ for(let b of modal.querySelectorAll('[data-seal]'))b.onclick=()=>stamp(+b.dataset.seal)
+ $('#stampClear').onclick=()=>stamp(null)
+}
+$('#gift').onclick=openGift
 function jar(seq){
  const pos=seq.length<=4?[[7,42],[47,42],[28,7],[52,12]]:[[2,43],[29,49],[55,42],[6,11],[48,10],[27,24]]
- return '<div class=jar style="--tone:'+palette[seq[0]][0]+'">'+[...seq].map((x,i)=>candy(x).replace('<svg',`<svg style="left:${pos[i][0]}%;top:${pos[i][1]}%;transform:rotate(${i%2?13:-12}deg)"`)).join('')+'</div>'
+ return '<div class=jar style="--tone:'+palette[seq[0]][0]+'">'+[...seq].map((x,i)=>candy(x).replace('<svg',`<svg style="left:${pos[i][0]}%;top:${pos[i][1]}%;transform:rotate(${i%2?13:-12}deg)"`)).join('')+sealMark()+'</div>'
 }
 function awards(){
  let count=data.day===today()?data.bottles||0:0
