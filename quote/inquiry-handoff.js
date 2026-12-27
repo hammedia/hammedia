@@ -191,6 +191,8 @@
   }
   const recipes={
     ...kitTools,
+    'field-home':{name:'현장 계산기 모음',href:'/tools/field/',text:'우리 현장에 맞는 계산기를 만들고 싶어요. 계산 결과를 안내문으로도 쓸 수 있을까요? 제작 비용과 기간이 궁금합니다.'},
+    'desk-home':{name:'가게·영상·강의 실무 도구 모음',href:'/tools/desk/',text:'자주 쓰는 자료를 자동으로 만드는 도구를 맡기고 싶어요. 제작 비용과 기간이 궁금합니다.'},
     'field-wait':{"name":"식당 웨이팅 시간 계산기","href":"/tools/field/wait/","text":"‘식당 웨이팅 시간 계산기’ 사용 후 문의합니다. 가게의 대기 안내 화면에 필요한 자료와 예상 비용, 일정을 알려 주세요."},
     'field-batch':{"name":"단체 도시락 준비량 계산기","href":"/tools/field/batch/","text":"‘단체 도시락 준비량 계산기’ 사용 후 문의합니다. 단체 도시락 주문 페이지에 필요한 자료와 예상 비용, 일정을 알려 주세요."},
     'field-last-order':{"name":"라스트 오더 계산기","href":"/tools/field/last-order/","text":"‘라스트 오더 계산기’ 사용 후 문의합니다. 영업시간 안내 페이지에 필요한 자료와 예상 비용, 일정을 알려 주세요."},
@@ -236,6 +238,14 @@
   if(source.startsWith('video-notes-') && Object.hasOwn(recipes,source)){
     document.getElementById('form-title').textContent=recipes[source].name+' 문의';
     document.getElementById('inquiry-example').textContent='문구를 가게에 맞게 바꾸고 연락처를 남겨 주세요. 아직 전송되지 않았어요.';
+  }
+  if(source==='field-home'||source==='desk-home'){
+    const field=source==='field-home';
+    document.getElementById('q1').placeholder=field?'계산할 숫자와 필요한 결과를 적어 주세요.':'어떤 자료를 자주 만드시나요?';
+    document.getElementById('form-title').textContent=field?'맞춤 계산기 제작 견적 문의':'맞춤 업무 도구 제작 견적 문의';
+    document.getElementById('inquiry-example').textContent=field
+      ?'예를 들어, 대기 인원을 넣으면 예상 시간과 손님께 보낼 문장이 나오게 하고 싶어요.'
+      :'단체 주문표, 촬영표, 강의 시간표처럼 자주 만드는 자료와 줄이고 싶은 일을 알려 주세요.';
   }
   const caseId=params.get('case');
   const experience=['day100-service','day100-ending'].includes(source);
