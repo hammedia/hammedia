@@ -38,9 +38,9 @@
     examplesLink.textContent='마포바다 홈페이지 사례 다시 보기 →';
   }
   const monthlyOperations=source==='service-menu-monthly';
-  const mapobadaAd=source==='ig-ad-mapobada-1215';
+  const mapobadaAd=source==='ig-ad-mapobada-1215'||source==='ig-ad-mapobada-1226';
   if(mapobadaAd){
-    document.getElementById('mapo-case-try').href='/?source=ig-ad-mapobada-1215#play-title';
+    document.getElementById('mapo-case-try').href='/?source='+source+'#play-title';
   }
   if(monthlyOperations||mapobadaAd){
     document.getElementById('form-title').textContent=mapobadaAd?'가게 홍보·관리 문의':'가게 월간 운영 문의';

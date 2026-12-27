@@ -5,7 +5,7 @@
   const status = form.querySelector('[role="status"]');
 
   const source = new URLSearchParams(location.search).get('source');
-  if (source === 'ig-ad-mapobada-1215') {
+  if (source === 'ig-ad-mapobada-1215' || source === 'ig-ad-mapobada-1226') {
     // Keep the campaign on the way back from trying the AI search.
     document.querySelectorAll('a[href^="/quote/"], a[href^="quote/"]').forEach((link) => {
       const destination = new URL(link.href);
