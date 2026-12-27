@@ -6,7 +6,7 @@
 <meta property="og:description" content="찾으시던 메뉴가 없을 때, 대신 고를 수 있는 메뉴까지 한 번에 안내하세요.">
 <link rel="canonical" href="https://hammedia.co.kr/tools/desk/soldout/">
 <link rel="stylesheet" href="/tools/desk/desk.css">
-<link rel="stylesheet" href="notice.css?v=20261228-reel">
+<link rel="stylesheet" href="notice.css?v=20261228-first">
 <script src="/assets/js/privacy-consent.js?v=20261228-notice" data-measurement-id="G-TEBKMGWPQS"></script></head>
 <body><header><a href="/">HAM MEDIA</a><a href="/tools/desk/">도구 10개 보기 ↗</a></header>
 <main><div class="tag" id="soldout">가게 운영　/　무료 도구 03</div>
@@ -22,15 +22,19 @@
 <section class="offer"><h2>품절과 대체 메뉴를 함께 보여 주는 모바일 메뉴판</h2><p>햄미디어에 맡기고 싶으세요? 도구 이름과 제작할 항목만 문의창에 들어가요. 입력한 자료는 자동으로 보내지 않아요.</p>
 <a class="cta" href="/quote/?source=desk-soldout#quote-form">제작 범위와 비용 문의하기 →</a></section></div></div>
 <section id="reel" aria-labelledby="film-title">
-  <video controls playsinline preload="none" width="360" height="640" poster="reel.png" aria-label="가게 소식 한 줄로 시작하는 햄미디어 광고 · 자막 포함" src="reel.mp4"></video>
   <div>
     <div class="tag">HAM MEDIA　/　대놓고 광고</div>
     <h2 id="film-title">다 팔렸는데,<br>아직도 손님이 오세요?</h2>
-    <p>한 줄만 쓰고 ‘마감한 뒤’를 눌러 보세요. 홈페이지와 인스타, 블로그에 올릴 문장이 바뀝니다.</p>
+    <div id="reel-demo">
+      <p><strong>처음 알릴 때</strong> 오늘 오후 5시부터 방어회를 준비해요.</p>
+      <p><strong>마감한 뒤</strong> 이 소식은 마감됐습니다.</p>
+    </div>
+    <p>홈페이지·인스타·블로그에 맞는 문장을 골라 직접 복사해 올리세요.</p>
     <a href="#news" class="cta">내 가게 소식 무료로 써 보기 ↓</a>
     <a href="#one-reel" class="notice-link">사진 릴스 한 편<span class="promo" hidden> · 행사가 15,000원</span> ↓</a>
-    <small>가상 식당을 예로 든 영상입니다. 등장인물은 AI로 연출했습니다.</small>
+    <small id="reel-note">사진 4~8장으로 세로 릴스 한 편을 만듭니다. 영상 속 식당은 가상이며 등장인물은 AI로 연출했습니다.</small>
   </div>
+  <video controls playsinline preload="none" width="360" height="640" poster="reel.png" aria-label="가게 소식 한 줄로 시작하는 햄미디어 광고 · 자막 포함" aria-describedby="reel-demo reel-note" src="reel.mp4"></video>
 </section>
 <section id="news" aria-labelledby="notice-title">
   <div class="tag">HAM MEDIA　/　가게 소식 무료 체험</div>
@@ -83,6 +87,7 @@
       <p><strong>상품가 15,000원</strong> · 크몽 구매 수수료 4.5% 포함 시 15,675원</p>
       <small>2026년 12월 31일까지 선착순 10명 한정입니다. 주문 전에 크몽에서 행사 적용 여부와 최종 금액을 확인해 주세요.</small>
     </div>
+    <a class="notice-link reel-example" href="/reels/mapobada-winter.mp4" target="_blank" rel="noopener noreferrer">사진으로 만든 〈겨울 한 상〉 25초 보기 ↗</a>
     <a class="cta" href="https://kmong.com/gig/867096" rel="noreferrer">크몽에서 가격 확인하고 주문하기 ↗</a>
     <small>여기서 쓴 글과 사진은 크몽으로 넘어가지 않아요. 필요한 문장은 위에서 복사해 두세요.</small>
   </div>
