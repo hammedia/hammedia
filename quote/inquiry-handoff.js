@@ -78,6 +78,7 @@
     examplesLink.textContent='마포바다 월간 운영 사례 다시 보기 →';
   }
   const academyLinks={
+    'academy-room-change':'/work/room-change/',
     'academy-workshop':'/academy/',
     'academy-workshop-hero':'/academy/',
     'academy-workshop-youtube-10min':'/academy/#shop-sign-practice',
@@ -95,6 +96,21 @@
     document.getElementById('q2').placeholder='예: 수업에서 만든 안내 문구 한 장을 매장에서 직접 써 보고 싶습니다';
     document.getElementById('q3').placeholder='예: 매장 직원 8명, 각자 노트북 사용';
     document.getElementById('q5').placeholder='예: 1월 둘째 주 평일 오후';
+  }
+  if(source==='academy-room-change'){
+    const topics={room:'강의실 변경',booking:'예약 시간 변경',stock:'메뉴 품절'};
+    const topic=params.get('topic');
+    const task=Object.hasOwn(topics,topic)?topics[topic]:'강의실 변경';
+    document.getElementById('form-title').textContent='기업·기관 AI 실습 교육비 문의';
+    document.getElementById('inquiry-example').textContent='선택한 상황을 넣었습니다. 우리 팀 사정에 맞게 고치고 연락처를 남겨 주세요. 인원과 희망일은 선택 사항입니다.';
+    const field=document.getElementById('q1');
+    if(!field.value)field.value=task+' 상황을 두 역할로 나눠, AI가 고친 안내를 이용자가 따라가며 확인하는 팀 교육을 문의합니다. 가능한 진행 방식과 비용을 알려 주세요.';
+    document.getElementById('q2').placeholder='예: 우리 팀이 반복해서 쓰는 확인 문장 한 장';
+    document.getElementById('q3').placeholder='예: 교육 담당자 10명, 각자 휴대폰 사용';
+  }
+  if(source==='work-room-change'){
+    document.getElementById('form-title').textContent='휴대폰 실습 화면 제작비 문의';
+    document.getElementById('inquiry-example').textContent='수업에서 참가자가 직접 선택해 볼 상황을 적어 주세요. 개인정보와 기밀은 넣지 마세요.';
   }
   const editingCases={
     'video-services-editing':{

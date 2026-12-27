@@ -175,8 +175,8 @@
   <p>함동민 · <a href="mailto:hammedia002@gmail.com">hammedia002@gmail.com</a></p>
   <a href="/privacy/">개인정보처리방침</a>
 </footer>
-  <script src="/assets/js/star-inquiry-context.js?v=20261227-mapobada-ad" defer></script>
-  <script src="inquiry-handoff.js?v=20261228-shop-notice" defer></script>
+  <script src="/assets/js/star-inquiry-context.js?v=20261228-team" defer></script>
+  <script src="inquiry-handoff.js?v=20261228-team" defer></script>
   <script type="module">
 
     const SUPABASE_URL = "https://jhdcznxbebekgninpdnt.supabase.co";
@@ -224,7 +224,7 @@
     document.addEventListener("DOMContentLoaded", () => {
       updateTaskChoice();
       optionalDetails.open = Array.from(optionalDetails.querySelectorAll("input, textarea")).some(field => field.value.trim());
-      taskOptions.hidden = ["field-home", "desk-home"].includes(new URLSearchParams(location.search).get("source"));
+      taskOptions.hidden = ["field-home", "desk-home", "academy-room-change", "work-room-change"].includes(new URLSearchParams(location.search).get("source"));
     });
 
     const validatedFields = Array.from(form.querySelectorAll("[required], #q2, #q3, #q5"));

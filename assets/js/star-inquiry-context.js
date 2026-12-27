@@ -61,7 +61,7 @@
     // Preserve known campaign sources within the existing 69-character source contract.
     const menuSource=/^service-menu-(video|page|document|monthly|automation)$/.test(base||'');
     const videoSource=/^video-[a-z0-9_-]{1,30}$/.test(base||'');
-    const academySource=/^academy-(workshop(-hero|-youtube-10min)?|classroom-workshop|shop-sign-practice)$/.test(base||'');
+    const academySource=/^academy-(workshop(-hero|-youtube-10min)?|classroom-workshop|shop-sign-practice|room-change)$/.test(base||'');
     const discoverySource=base==='home-featured'||base==='ig-ad-mapobada-1215'||base==='ig-ad-mapobada-1226'||base==='ig-ad-hero-1216'||base==='malang-workshop-3900';
     const prefix=menuSource||videoSource||academySource||discoverySource?base:'star-platform';
     const star='|s='+c.star;

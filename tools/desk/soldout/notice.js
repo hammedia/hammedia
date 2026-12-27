@@ -129,10 +129,15 @@
       draft.select();
     }
   });
+  let offerTimer;
   function updateOffer() {
-    const expired = Date.now() >= Date.parse('2027-01-01T00:00:00+09:00');
-    panel.querySelectorAll('#promo-terms,.promo').forEach(node => node.hidden = expired);
+    clearTimeout(offerTimer);
+    const remaining = Date.parse('2027-01-01T00:00:00+09:00') - Date.now();
+    const expired = remaining <= 0;
+    document.querySelectorAll('#promo-terms,#news .promo,#reel .promo').forEach(node => node.hidden = expired);
+    if (!expired) offerTimer = setTimeout(updateOffer,Math.min(remaining,86400000));
   }
+  document.querySelectorAll('#reel a').forEach(link=>link.addEventListener('click',()=>document.querySelector('#reel video').pause()));
   window.addEventListener('pageshow', () => { carry.checked = false; clearDraft(); updateOffer(); draw(); });
   document.addEventListener('visibilitychange',updateOffer);
   updateOffer();
