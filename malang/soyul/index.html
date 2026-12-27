@@ -55,6 +55,7 @@ button:active:not(:disabled,.cell){transform:translateY(2px);box-shadow:none}
 .hint{outline:4px dashed white;outline-offset:2px}
 nav{gap:9px;margin-top:6px}
 nav button{flex:1;padding:0 6px}
+#undo.rescue{background:var(--berry);color:white;box-shadow:0 4px #75223c;outline:3px solid white;outline-offset:2px}
 nav .wide,.primary{flex:2;background:var(--sage);color:white;box-shadow:0 4px #164543,inset 0 2px #ffffff38;font-size:17px}
 nav .send{background:var(--berry);box-shadow:0 4px #75223c;animation:shine 1.4s infinite}
 dialog{width:min(92vw,416px);max-height:92dvh;border:0;background:var(--cream);color:var(--ink);border-radius:30px;padding:23px 20px 26px;text-align:center;box-shadow:0 6px #d89a73,0 18px 60px #30172250}
@@ -302,7 +303,6 @@ function resume(){
  o=night()?daily(s.day,s.n):orders[s.n];draw()
  if(!s.life)fail()
  else if(s.sent)receipt()
- else if(!ready()&&!solve(s.tiles,o[4].slice(s.moves.length)))draw('길이 막혔어. 한 수 돌려 봐!')
 }
 function solve(pool,seq){
  if(!seq)return []
@@ -316,8 +316,14 @@ function soundIcon(){
  $('#sound').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor"/><path d="${data.muted?'M17 10l5 5m0-5l-5 5':'M17 9q3 3 0 6m3-9q5 6 0 12'}"/></svg>`
  $('#sound').setAttribute('aria-label',data.muted?'효과음 켜기':'효과음 끄기')
 }
+function blocked(){
+ return s.life>0&&s.moves.length>0&&!ready()&&!solve(s.tiles,o[4].slice(s.moves.length))
+}
 function draw(msg){
  save();soundIcon()
+ const stuck=blocked()
+ if(stuck)msg='막혔어! 아래 ‘한 수’를 눌러 봐.'
+ $('#undo').classList.toggle('rescue',stuck)
  document.body.classList.toggle('night',night())
  const hidden=night()&&s.covered&&!s.helped
  $('#count').textContent=Object.keys(data.wins).length+'/12'
@@ -330,7 +336,7 @@ function draw(msg){
  $('#chain').textContent=s.streak?s.streak+'연속':night()?'최고 '+data.best:'목표 '+(150+o[4].length*100+5*o[4].length*(o[4].length-1))+'점'
  $('#score').textContent=(s.total+s.points).toLocaleString()+'점'
  s.tiles.forEach((x,i)=>{
- let b=$('#tray').children[i];b.disabled=!x||ready()||s.sent||!s.life
+ let b=$('#tray').children[i];b.disabled=stuck||!x||ready()||s.sent||!s.life
  b.className='cell';b.setAttribute('aria-label',x?names[x[0]]+(s.wax[i]?' 왁스 '+(3-s.wax[i])+'번':'')+(x[1]?(hidden?' 아래 가림':' 아래 '+names[x[1]]):''):'빈칸')
  if(b.dataset.val===x+s.wax[i]+hidden)return
  b.dataset.val=x+s.wax[i]+hidden
@@ -394,8 +400,7 @@ function pick(i,pressed=false){
  s.streak++
  let gain=100+Math.min(10,s.streak-1)*10
  s.moves.push({i,x,wax,gain});s.points+=gain;s.tiles[i]=x.slice(1);s.wax[i]=0
- let ok=solve(s.tiles,o[4].slice(k+1))
- draw(ready()?null:!ok?'길이 막혔어. 한 수 돌려 봐!':(k===0?'오, 좋았어! ':s.streak+'연속! ')+'+'+gain+'점')
+ draw(ready()?null:(k===0?'오, 좋았어! ':s.streak+'연속! ')+'+'+gain+'점')
  pop(b)
 }
 function setDent(b,e){
@@ -418,10 +423,11 @@ for(let i=0;i<6;i++){
  b.onclick=e=>pick(i,e.detail>0)
 }
 function undo(){
+ let rabbit=!night()&&s.n===3&&s.moves.length===3&&blocked()
  let move=s.moves.pop()
  if(!move)return
  s.tiles[move.i]=move.x;s.wax[move.i]=move.wax;s.points-=move.gain;s.streak=0
- draw('다시 골라 봐.');pop($('#tray').children[move.i])
+ draw(rabbit?'왼쪽 아래 토끼를 누르면 구름이 나와!':'다시 골라 봐.');pop($('#tray').children[move.i])
 }
 $('#undo').onclick=undo
 $('#hint').onclick=()=>{
