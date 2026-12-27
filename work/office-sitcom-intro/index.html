@@ -26,6 +26,19 @@
       background: #101815;
     }
     .work-film a { text-decoration: underline; text-underline-offset: 4px; }
+    .language { font-size: .95rem; font-weight: 650; }
+    .language a { display:inline-block; padding-block:8px; }
+    .language [aria-current] { text-decoration:none; }
+    .work-film video::cue { background-color: rgba(7,14,19,.94); color: #fff; font-family: system-ui,sans-serif; }
+    .offer-link { display: block; text-align: center; font-weight: 650; padding: 10px 0; }
+    html[lang=en] { word-break: normal; }
+    html[lang=en] .work-film h1 { line-height:1.12; }
+    html[lang=en] .work-film p { line-height:1.45; }
+    @media(max-width:740px) {
+      main {padding-top:14px;}
+      .work-film p { margin-bottom:8px; }
+      .work-film video {max-height:67svh; width:auto; max-width:100%;}
+    }
     .work-film-card {
       display: block;
       width: fit-content;
@@ -40,6 +53,7 @@
   <main>
     <article class="work-film">
       <div>
+        <div class="language"><a href="#ko" lang="ko">한국어</a> · <a href="#english" lang="en">English subtitles</a></div>
         <h1>대표님, 자기소개도 저희가 합니까?</h1>
         <p>강사의 밤을 앞두고, 대표님의 자기소개를 AI 동료들이 맡았습니다.</p>
       </div>
@@ -47,11 +61,40 @@
         <video id="film" controls playsinline preload="none" width="1080" height="1920"
                poster="poster-v5.jpg" aria-label="대표님, 자기소개도 저희가 합니까?">
           <source src="film-v5.mp4" type="video/mp4">
+          <track kind="subtitles" src="office.en.vtt" srclang="en" label="English">
           <a href="film-v5.mp4">영상 파일 열기</a>
         </video>
         <a class="button work-film-card" href="/card/">함동민 명함 열기</a>
+        <a class="offer-link" href="/reels/">마포바다 사진 릴스와 제작 가격 보기 ↗</a>
       </div>
     </article>
   </main>
+  <script>
+    const film = document.getElementById('film');
+    const title = document.querySelector('h1');
+    const synopsis = document.querySelector('.work-film p');
+    const card = document.querySelector('.work-film-card');
+    const order = document.querySelector('.offer-link');
+    const archive = document.querySelector('header a:last-child');
+    const labels = [title, synopsis, card, order, archive];
+    const ko = labels.map(element => element.textContent);
+    const en = ['Boss, are we doing your intro, too?', 'The boss is at a networking event. His AI coworkers have to introduce him. A Korean office comedy with English subtitles.', 'Open Dongmin Ham’s contact card', 'See the restaurant reel & pricing ↗', 'Our work (한국어)'];
+    function setLanguage() {
+      const english = location.hash === '#english';
+      document.documentElement.lang = english ? 'en' : 'ko';
+      labels.forEach((element,index) => element.textContent = (english ? en : ko)[index]);
+      document.title = title.textContent + ' | HAM MEDIA';
+      film.setAttribute('aria-label',title.textContent);
+      if (film.textTracks.length) film.textTracks[0].mode = english ? 'showing' : 'disabled';
+      document.querySelector('header a').href = english ? '/index_en.html' : '/';
+      order.href = english ? '/reels/#english' : '/reels/';
+      document.querySelectorAll('.language a').forEach(link => {
+        if (link.lang === document.documentElement.lang) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('hashchange', setLanguage);
+    setLanguage();
+  </script>
 </body>
 </html>

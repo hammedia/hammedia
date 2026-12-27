@@ -96,7 +96,7 @@
       "name": "How much does it cost to film at my shop?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "HAM MEDIA offers a 60-minute shoot at your shop and two promotional reels for KRW 59,000 on Kmong. This offer is for the first 10 orders through December 31, 2026. Payment fees are extra. There is no travel fee in Seoul, Incheon or Gyeonggi. For other areas, please check the location and date with us before ordering. We deliver within seven days of filming."
+        "text": "Check Kmong for current pricing on a 60-minute shop shoot with two promotional reels. Payment fees are extra. There is no travel fee in Seoul, Incheon or Gyeonggi. For other areas, please check the location and date with us before ordering. We deliver within seven days of filming."
       }
     },
     {
@@ -112,7 +112,7 @@
       "name": "Can you make a video from photos alone?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We make one vertical reel of up to 30 seconds from 4–8 smartphone photos, with captions and background music. One photo reel costs KRW 15,000 on Kmong for the first 10 orders through December 31, 2026. Payment fees are extra."
+        "text": "We make one vertical reel of up to 30 seconds from 4–8 smartphone photos, with captions and background music. Check the current STANDARD price on Kmong. Payment fees are extra."
       }
     },
     {
@@ -156,6 +156,8 @@
   <link rel="stylesheet" href="/assets/css/home-discovery.css?v=20261226-mapo-case">
   <script defer src="/assets/js/home-discovery.js?v=20261227-mapobada-ad"></script>
   <link rel="describedby" href="/llms.txt">
+  <style>[data-reel-offer][hidden],[data-reel-regular][hidden]{display:none!important}</style>
+  <script src="/reels/offer.js" defer></script>
 </head>
   <body class="home-body home-reference home-experience home-result-first">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -233,19 +235,19 @@
           <h2 id="video-prices-title">Shop marketing prices</h2>
           <dl id="video-prices" class="video-prices">
             <div><dt>Shop marketing and management</dt><dd><strong>KRW 550,000 for the first month · KRW 1,650,000 for the following three months</strong><small>VAT included</small><a href="/quote/?source=home-video-faq#quote-form">See the quote page ↗</a></dd></div>
-            <div><dt>One-page shop website</dt><dd><strong>KRW 99,000</strong><small>Kmong price for one page through December 31, 2026, for the first 10 orders. Domain and Kmong payment fees are separate.</small><a href="https://kmong.com/gig/867089">Check the current price on Kmong ↗</a></dd></div>
-            <div><dt>60-minute shop shoot and two reels</dt><dd><strong>KRW 59,000</strong><small>Delivery within seven days of filming. Kmong offer for the first 10 orders through December 31, 2026. Payment fees are extra.</small><a href="https://kmong.com/gig/929689">Check filming prices and terms on Kmong ↗</a></dd></div>
-            <div><dt>One reel from photos</dt><dd><strong>KRW 15,000</strong><small>Three business days after we receive all the photos. Kmong STANDARD promotional price through December 31, 2026, for the first 10 orders. Payment fees are separate.</small><a href="https://kmong.com/gig/867096">Check the current price on Kmong ↗</a></dd></div>
+            <div><dt>One-page shop website</dt><dd><strong data-reel-offer hidden>KRW 99,000</strong><small><span data-reel-offer hidden>Kmong price for one page through December 31, 2026, for the first 10 orders.</span> Domain and Kmong payment fees are separate.</small><a href="https://kmong.com/gig/867089">Check the current price on Kmong ↗</a></dd></div>
+            <div><dt>60-minute shop shoot and two reels</dt><dd><strong data-reel-offer hidden>KRW 59,000</strong><small>Delivery within seven days of filming. <span data-reel-offer hidden>Kmong offer for the first 10 orders through December 31, 2026.</span> Payment fees are extra.</small><a href="https://kmong.com/gig/929689">Check filming prices and terms on Kmong ↗</a></dd></div>
+            <div><dt>One reel from photos</dt><dd><strong data-reel-offer hidden>KRW 15,000</strong><small>Three business days after we receive all the photos. <span data-reel-offer hidden>Kmong STANDARD promotional price through December 31, 2026, for the first 10 orders.</span> Payment fees are separate.</small><a href="https://kmong.com/gig/867096">Check the current price on Kmong ↗</a></dd></div>
           </dl>
           <section id="video-faq" class="video-faq" aria-labelledby="video-faq-title">
             <h2 id="video-faq-title">Questions about shop promo videos</h2>
             <details>
               <summary>Where can I hire someone to make a video for my shop?</summary>
-              <p><span class="video-faq-answer">HAM MEDIA makes promotional videos for shops. We can film your space and menu or turn your own photos and footage into reels and other short videos.</span> <a href="/reels/">See video examples ↗</a></p>
+              <p><span class="video-faq-answer">HAM MEDIA makes promotional videos for shops. We can film your space and menu or turn your own photos and footage into reels and other short videos.</span> <a href="/reels/#english">See a restaurant reel ↗</a> <a href="/work/office-sitcom-intro/#english">Watch our office comedy with English subtitles ↗</a></p>
             </details>
             <details>
               <summary>How much does it cost to film at my shop?</summary>
-              <p><span class="video-faq-answer">HAM MEDIA offers a 60-minute shoot at your shop and two promotional reels for KRW 59,000 on Kmong. This offer is for the first 10 orders through December 31, 2026. Payment fees are extra. There is no travel fee in Seoul, Incheon or Gyeonggi. For other areas, please check the location and date with us before ordering. We deliver within seven days of filming.</span> <a href="https://kmong.com/gig/929689">Check filming prices and terms on Kmong ↗</a></p>
+              <p><span class="video-faq-answer"><span data-reel-offer hidden>HAM MEDIA offers a 60-minute shoot at your shop and two promotional reels for KRW 59,000 on Kmong. This offer is for the first 10 orders through December 31, 2026.</span><span data-reel-regular hidden>Check Kmong for current pricing on a 60-minute shop shoot with two promotional reels.</span> Payment fees are extra. There is no travel fee in Seoul, Incheon or Gyeonggi. For other areas, please check the location and date with us before ordering. We deliver within seven days of filming.</span> <a href="https://kmong.com/gig/929689">Check filming prices and terms on Kmong ↗</a></p>
             </details>
             <details>
               <summary>What does shop marketing and management cost?</summary>
@@ -253,11 +255,11 @@
             </details>
             <details>
               <summary>Can you make a video from photos alone?</summary>
-              <p><span class="video-faq-answer">We make one vertical reel of up to 30 seconds from 4–8 smartphone photos, with captions and background music. One photo reel costs KRW 15,000 on Kmong for the first 10 orders through December 31, 2026. Payment fees are extra.</span> <a href="/reels/#photo-order">See how to order ↗</a></p>
+              <p><span class="video-faq-answer">We make one vertical reel of up to 30 seconds from 4–8 smartphone photos, with captions and background music. <span data-reel-offer hidden>One photo reel costs KRW 15,000 on Kmong for the first 10 orders through December 31, 2026.</span><span data-reel-regular hidden>Check the current STANDARD price on Kmong.</span> Payment fees are extra.</span> <a href="/reels/#english">See how to order ↗</a></p>
             </details>
             <details>
               <summary>How long does a photo reel take?</summary>
-              <p><span class="video-faq-answer">A photo reel takes three business days after we receive all the photos. We confirm the timeline for custom video projects in the written quote.</span> <a href="/reels/#photo-order">See the photo reel details ↗</a></p>
+              <p><span class="video-faq-answer">A photo reel takes three business days after we receive all the photos. We confirm the timeline for custom video projects in the written quote.</span> <a href="/reels/#english">See the photo reel details ↗</a></p>
             </details>
             <details>
               <summary>Can you manage my website and Naver Maps listing too?</summary>
@@ -305,7 +307,7 @@
           <h2 id="home-product-mapobada-title">Show people your shop.<br>Help them find it.</h2>
           <p class="home-client-lead">Give customers one place to see the menu, call, and get directions.</p>
           <nav class="home-client-services" aria-label="Explore our work">
-            <a href="/reels/" hreflang="ko">See photo-based short videos <span aria-hidden="true">↗</span></a>
+            <a href="/reels/#english" hreflang="en">See photo-based short videos <span aria-hidden="true">↗</span></a>
             <a href="/services/#case-mapobada" hreflang="ko">See business website examples <span aria-hidden="true">↗</span></a>
           </nav>
         </div>
