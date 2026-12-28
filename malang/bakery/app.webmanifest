@@ -1,0 +1,14 @@
+{
+  "name": "말랑공방 · 달빛 빵집",
+  "short_name": "달빛 빵집",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#27214f",
+  "background_color": "#27214f",
+  "icons": [
+    {"src":"bun-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"bun-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

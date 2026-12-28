@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang=ko>
 <meta charset=utf-8>
+<meta name="theme-color" content="#27214f">
+<meta name="description" content="달빛 빵집에서 토끼빵을 굽고 친구에게 빵 속 편지를 보내 봐! 설치 없이 바로 놀 수 있어.">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./bun-192.png">
+
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%23ff6575' x='1' y='1' width='38' height='38' rx='15'/%3E%3Cpath stroke='%23482f39' stroke-width='3' stroke-linecap='round' fill='none' d='M12 16v3m16-3v3M16 22q4 6 8 0'/%3E%3C/svg%3E">
 <meta name="robots" content="noindex,nofollow"><title>말랑공방 · 달빛 빵집</title>
@@ -105,6 +110,7 @@ body.night{background-color:#30314d;background-image:radial-gradient(ellipse, #f
  main{width:490px}
 }
 </style>
+<noscript>이 게임은 자바스크립트가 필요해. 주소를 복사해서 Chrome이나 Safari로 열어 봐!</noscript>
 <main>
 <header><h1><svg viewBox="0 0 40 40"><path d="M6 23C-4 19 1 7 10 9Q19 -5 29 9C40 6 45 21 34 23L32 35Q20 39 8 35Z" fill="#fffdf1" stroke="#482f39" stroke-width="2.5"/><path d="M8 29H32" stroke="#cf5563" stroke-width="4"/><path stroke="#482f39" stroke-linecap="round" stroke-width="3" d="M14 17v2m12 -2v2"/><path d="M17 20Q20 24 23 20" stroke="#482f39" fill="none" stroke-width="2"/></svg>말랑공방</h1>
 <div class=tools><button id=sound aria-label="효과음"></button><button id=book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="2" width="18" height="20" rx="4" fill="#ffc283"/><path d="M8 2v20M11 8h7m-7 4h5"/></svg><span id=count></span></button><button id=help aria-label="놀이 방법">?</button></div></header>
@@ -838,7 +844,7 @@ body:has(#moon[open]){overflow:hidden}
 .options{display:grid;gap:8px}
 .option{min-height:43px;line-height:1.35}
 .option[aria-pressed=true]:before{content:"✓ ";font-weight:900}
-.shop input{width:90%;border-radius:14px;border:2px solid #ffce8a;font:inherit;letter-spacing:inherit;padding:13px 10px;background:#fff9e7;color:#4c2f41;user-select:text;-webkit-user-select:text}
+.shop input,.shop textarea{width:90%;border-radius:14px;border:2px solid #ffce8a;font:inherit;letter-spacing:inherit;padding:13px 10px;background:#fff9e7;color:#4c2f41;user-select:text;-webkit-user-select:text}
 .shop form>*{width:100%;margin-bottom:12px}
 .hintline{margin:6px auto}
 .paper{background:#fff2d8;color:#592d41;padding:17px;border-radius:18px;line-height:1.6;box-shadow:0 5px #db9768}
@@ -945,6 +951,22 @@ button[data-ear]{padding:6px 1px;font-size:15px}
  .shop .mailbox{margin:6px auto}
  .collection .display{--slot:60px}
 }
+
+.fine #invite{font-weight:800;color:#ffdd87;text-decoration:underline;text-underline-offset:4px}
+.fine:has(span){flex-wrap:wrap}
+#moon.packed .hero{height:clamp(80px,16svh,150px);margin:0 auto 6px}
+#moon.packed .paper{padding:10px;line-height:1.4}
+#moon.packed .plain{min-height:42px}
+#moon #status{max-width:92%;line-height:1.4;overflow-wrap:anywhere}
+@media(max-height:680px){
+ #moon.packed .hero{height:76px;margin:0 auto}
+ #moon.packed .paper{padding:8px;margin:4px auto 6px;line-height:1.3}
+ #moon.packed .plain{min-height:38px}
+}
+dialog.simple-dialog:not([open]){display:none}
+dialog.simple-dialog[open]{display:block;position:fixed;inset:0;z-index:100;max-height:100vh;overflow:auto;box-shadow:0 0 0 100vmax #19142ed9}
+#moon.simple-dialog[open]{height:100vh;max-height:100vh}
+#mix.simple-dialog[open],#credits-dialog.simple-dialog[open]{z-index:101}
 
 .cell.order-guide{outline:4px solid #fff4a5;outline-offset:2px;box-shadow:inset 0 0 0 4px #6c3b80,0 0 0 7px #694877}
 .guide-tag{position:absolute;z-index:2;left:50%;bottom:1%;transform:translateX(-50%);white-space:nowrap;background:#fff4a5;color:#442446;border:2px solid #684274;border-radius:12px;padding:2px 5px;font-size:clamp(11px,3vw,15px);font-weight:900;pointer-events:none}
@@ -1815,7 +1837,26 @@ function decode(raw){
 }
 function linkFor(v){
  if(!/^https?:$/.test(location.protocol))return null;
- const u=new URL(location.href);u.search='';u.hash=encode(v);return u.href;
+ const u=new URL(location.href);u.search='';u.hash='';
+ if(v)u.searchParams.set('bread',encode(v))
+ return u.href
+}
+// Parse fixed codes only. Never follow a pasted URL or render its text.
+function readGift(raw){
+ const simple=decode(raw)
+ if(simple)return simple
+ for(const token of raw.trim().split(/\s+/)){
+  const value=token.replace(/[.,!。)]+$/,'')
+  const code=decode(value)
+  if(code)return code
+  if(!/^https?:\/\//i.test(value))continue
+  try{
+   const u=new URL(value)
+   const v=decode(u.searchParams.get('bread')||u.hash||u.pathname.split('/').pop())
+   if(v)return v
+  }catch{}
+ }
+ return null
 }
 
 const icon=(key)=>box('32 32',({
@@ -1891,7 +1932,10 @@ const nextOrder=()=>{
 }
 let special=null
 function clearRoute(){
- if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+ const u=new URL(location.href)
+ if(!u.hash&&!u.searchParams.has('bread'))return
+ u.hash='';u.searchParams.delete('bread')
+ try{history.replaceState(null,'',u.href)}catch{}
 }
 function face(id,glad=false){
  return `<div class="customer">${guest(id,glad)}<i style="--fur:${friends[id][1]}"></i></div>`
@@ -1904,7 +1948,8 @@ function page(title,html,back,cls='',receive=false){
  <div><small>말랑공방</small><h2 id="moon-title" tabindex="-1" autofocus>${title}</h2></div>
  ${receive?'<button id="enter" class="mail">'+icon('mail')+'코드 입력</button>':''}
  <button class="orb" id="settings" aria-label="소리와 진동 설정">${icon('gear')}</button></div>${html}
- <div class="fine"><button id="credits">만든 사람들</button>${canSave?'':'<span>이 창에서만 놀 수 있어요 · 저장 꺼짐</span>'}</div>`
+ <div class="fine">${!back&&linkFor()?'<button id="invite">친구 초대</button>':''}<button id="credits">만든 사람들</button>${canSave?'':'<span>이 창에서만 놀 수 있어요 · 저장 꺼짐</span>'}</div>`
+ if(find('#invite'))select('#invite',()=>invite(shop))
  if(back)select('[data-back]',back)
  select('#credits',()=>$('#credits-dialog').showModal())
  select('#settings',settings)
@@ -2153,11 +2198,12 @@ function showcase(){
 
 function giftMenu(){
  page('친구 선물',`<div class="hero">${loaf(tray.loaves[0]||{kind:0,l:2,r:0})}</div>
- <p>빵 속에 한마디를 숨겨 봐!</p>
+ ${linkFor()?'<button class="soft" id="invite">친구 초대하기</button>':'<p>빵 속에 한마디를 숨겨 봐!</p>'}
  ${tray.loaves.length?'<button class="gold" id="recent">방금 구운 빵 선물하기</button>':''}
  <button class="soft" id="bake">새 빵 구워서 선물하기</button>
  <button class="soft" id="near">한 기기로 주고받기</button>
  <button class="plain" id="receive">친구가 준 코드 입력하기</button>`,shop)
+ if(find('#invite'))select('#invite',()=>invite(giftMenu))
  if(find('#recent'))select('#recent',()=>decorate(tray.loaves[0]))
  select('#bake',()=>startGift())
  select('#near',()=>tray.loaves.length?decorate(tray.loaves[0],false,true):startGift(false,true))
@@ -2193,42 +2239,56 @@ function decorate(bread,reply=false,local=false){
  }
  editor()
 }
-function packed(v,reply){
- const code=encode(v),url=linkFor(v)
- page(reply?'답장 완성!':'선물 완성!',`<div class="hero">${loaf(v)}</div>
- <div class="paper"><strong>${code}</strong>같은 게임을 가진 친구에게 이 코드를 알려 줘.<br>‘친구 선물’에서 입력하면 돼!</div>
- <button class="gold" id="copy">${url?'선물 링크':'빵 코드'} 복사</button>
- ${url?'<button class="soft" id="copyCode">코드만 복사</button>':''}
- ${url&&navigator.share?'<button class="soft" id="share">공유 창 열기</button>':''}
- <div role="status" id="status"></div><button id="hand" class="plain">옆 친구에게 직접 건네기</button>
- <button id="home" class="plain">빵집으로 돌아가기</button>`,()=>decorate(v,reply),'packed',true)
+function invite(back){
+ const url=linkFor()
+ page('친구 초대',`<div class="hero">${loaf({kind:0,l:2,r:0})}</div>
+ <div class="paper">우리 같이 빵 구울래?<br>주소를 누르면 바로 놀 수 있어.<br><small>설치도 가입도 필요 없어!</small></div>
+ <button class="gold" id="copy">무료 게임 주소 복사</button>
+ ${navigator.share?'<button class="soft" id="share">친구에게 공유하기</button>':''}
+ <div role="status" id="status"></div><button id="home" class="plain">빵집으로 돌아가기</button>`,back,'packed')
+ bindSharing(url,'말랑공방 달빛 빵집에서 같이 빵 구울래?',url)
+ select('#home',shop)
+}
+function bindSharing(url,text,clip,code){
  const status=find('#status')
  const copy=async value=>{
   try{await navigator.clipboard.writeText(value);status.textContent='복사했어! 친구에게 붙여 넣어 줘.';return}catch{}
   if(!status.isConnected)return
-  const field=document.createElement('input')
+  const field=document.createElement('textarea')
   field.readOnly=true;field.value=value;field.setAttribute('aria-label','복사할 선물')
   status.replaceChildren(field);field.focus();field.select()
   try{if(document.execCommand('copy')){status.textContent='복사했어! 친구에게 붙여 넣어 줘.';return}}catch{}
   status.append('길게 눌러 직접 복사해 줘.')
  }
- select('#copy',()=>copy(url||code))
- if(url)select('#copyCode',()=>copy(code))
+ select('#copy',()=>copy(clip))
+ if(find('#copyCode'))select('#copyCode',()=>copy(code))
  if(find('#share'))select('#share',async()=>{
-  try{await navigator.share({title:'달빛 빵집',text:'내가 구운 빵을 열어 봐!',url})}
-  catch(e){if(e.name!=='AbortError')status.textContent='위에서 링크를 복사해 줘.'}
+  try{await navigator.share({title:'달빛 빵집',text,url})}
+  catch(e){if(e.name!=='AbortError')status.textContent='위에서 주소를 복사해 줘.'}
  })
+}
+function packed(v,reply){
+ const code=encode(v),url=linkFor(v)
+ page(reply?'답장 완성!':'선물 완성!',`<div class="hero">${loaf(v)}</div>
+ <div class="paper"><strong>${code}</strong>${url?'편지가 안 열리면 빵집에서<br>‘코드 입력’에 이 코드를 넣어 줘.':'같은 게임을 가진 친구에게 이 코드를 알려 줘.<br>‘친구 선물’에서 입력하면 돼!'}</div>
+ <button class="gold" id="copy">${url?'선물 링크와 코드':'빵 코드'} 복사</button>
+ ${url&&navigator.share?'<button class="soft" id="share">친구에게 공유하기</button>':''}
+ ${url?'<button class="plain" id="copyCode">코드만 복사</button>':''}
+ <div role="status" id="status"></div><button id="hand" class="plain">옆 친구에게 직접 건네기</button>
+ <button id="home" class="plain">빵집으로 돌아가기</button>`,()=>decorate(v,reply),'packed',true)
+ const help=`빵 코드 ${code}\n편지가 안 열리면 여기서 코드를 넣어 줘!\n${linkFor()}`
+ bindSharing(url,`내가 구운 빵을 열어 봐!\n${help}\n선물 바로 열기\n`,url?`선물 바로 열기\n${url}\n${help}`:code,code)
  select('#hand',()=>gift(v,notes[v.note]))
  select('#home',shop)
 }
 function enter(error=''){
- page('코드 입력',`<div class="hero">${icon('mail')}</div><p>친구가 준 빵 코드를 넣어 줘!</p>
- <form><input aria-label="빵 코드" placeholder="예) b1-0-1-2-0" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false">
+ page('코드 입력',`<div class="hero">${icon('mail')}</div><p>빵 코드나 선물 링크를 붙여 넣어 줘!</p>
+ <form><input aria-label="빵 코드" placeholder="예) b1-0-1-2-0" maxlength="2048" autocomplete="off" autocapitalize="off" spellcheck="false">
  <button type="submit" class="gold">선물 열기</button></form>
  <div role="status" id="status">${error}</div><button id="home" class="plain">빵집으로 돌아가기</button>`,shop)
  find('form').onsubmit=e=>{
   e.preventDefault()
-  const v=decode(find('input').value)
+  const v=readGift(find('input').value)
   if(!v){find('#status').textContent='코드를 다시 확인해 줘!';return}
   clearRoute();fx('paper');gift(v)
  }
@@ -2259,6 +2319,15 @@ $('#credits-close').onclick=()=>credit.close()
 const mix=document.createElement('dialog')
 mix.id='mix';mix.setAttribute('aria-labelledby','mix-title')
 document.body.append(mix)
+// Some in-app browsers have no native dialog. Keep the game above the workshop.
+function supportDialog(d){
+ if(typeof d.showModal==='function')return
+ d.classList.add('simple-dialog')
+ d.showModal=()=>{d.setAttribute('open','');d.open=true;d.focus()}
+ d.close=()=>{d.removeAttribute('open');d.open=false}
+}
+for(const d of [screen,mix,credit,modal])supportDialog(d)
+
 function settings(){
  mix.innerHTML=`<h2 id="mix-title">소리와 진동</h2><button id="music"></button><button id="effects"></button><button id="buzz"></button><p>진동은 지원하는 기기에서만 느껴져.</p><button id="closeMix">닫기</button>`
  function showState(){
@@ -2295,8 +2364,9 @@ function route(){
  if(hash==='#market')return marketHome()
  if(hash==='#workshop')return leave()
  if(hash==='#bakery')return shop()
- if(hash){
-  const v=decode(hash.slice(1))
+ const params=new URLSearchParams(location.search)
+ if(hash||params.has('bread')){
+  const v=decode(hash?hash.slice(1):params.get('bread'))
   if(v)return gift(v)
   return enter('선물 주소를 다시 확인해 줘.')
  }
