@@ -32,7 +32,7 @@
     return '<svg viewBox="0 0 200 164" aria-hidden="true"><ellipse cx="100" cy="147" rx="73" ry="9" fill="#9b6250" opacity=".18"/><path d="'+shape+'" fill="#e5a17e" stroke="#9e6047" stroke-width="3" transform="translate(0 5)"/><path d="'+shape+'" fill="#ffdaa6" stroke="#a9694b" stroke-width="2.5"/><path d="M54 84 Q63 65 78 65" fill="none" stroke="#fff0d0" stroke-width="5" stroke-linecap="round"/>'+decor+'</svg>';
   };
   const starsMarkup = n => '<span class="mv-bake-stars" aria-label="'+n+'점 별">'+[1,2,3].map(i=>'<span class="'+(i<=n?'lit':'')+'">★</span>').join('')+'</span>';
-  window.startBake = function(root, id, fx, onDone) {
+  window.startBake = function(root, id, fx, onDone, reply=false) {
     id = Math.max(0,Math.min(3,Number(id)||0));
     const sound = typeof fx === 'function' ? fx : function(){};
     let active=true, done=false, phase=0, knead=0, decor=[], score=1, raf=0, began=0, dragging=null, lastX=0, lastY=0, lastSound=0;
@@ -116,9 +116,9 @@
     }
     function result() {
       const art=window.VArt&&typeof window.VArt.bun==='function'?window.VArt.bun(id):raw(id,decor);
-      layout(3,'노릇노릇 완성!',score===3?'별에 딱 맞춰 구웠어요! 손님에게 건네요.':'맛있는 빵이 나왔어요. 다시 구워도 좋아요.',
+      layout(3,'노릇노릇 완성!',score===3?(reply?'별에 딱 맞춰 구웠어요! 친구에게 보내요.':'별에 딱 맞춰 구웠어요! 손님에게 건네요.'):'맛있는 빵이 나왔어요. 다시 구워도 좋아요.',
         '<div class="mv-bake-board mv-bake-finished">'+art+'</div>'+starsMarkup(score),
-        btn('다시 굽기','data-retry')+btn('손님에게 주기','data-give data-focus'));
+        btn('다시 굽기','data-retry')+btn(reply?'친구에게 답장빵 건네기':'손님에게 주기','data-give data-focus'));
       bind('[data-retry]',()=>{sound('tap');oven();focus();});
       bind('[data-give]',()=>{
         if(!active||done)return;
