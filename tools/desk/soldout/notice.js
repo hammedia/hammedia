@@ -132,7 +132,7 @@
   let offerTimer;
   function updateOffer() {
     clearTimeout(offerTimer);
-    const remaining = Date.parse('2027-01-01T00:00:00+09:00') - Date.now();
+    const remaining = Date.parse('2027-01-04T00:00:00+09:00') - Date.now();
     const expired = remaining <= 0;
     document.querySelectorAll('#promo-terms,#news .promo,#reel .promo').forEach(node => node.hidden = expired);
     if (!expired) offerTimer = setTimeout(updateOffer,Math.min(remaining,86400000));

@@ -188,7 +188,7 @@
         text-align: center;
       }
     }
-    [data-reel-offer][hidden] { display: none; }
+    [data-year-end-offer][hidden], [data-reel-offer][hidden] { display: none; }
     #photo-order { margin-top: 1.6rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
     #photo-order h2 { font-size: 1.4rem; margin-bottom: .5rem; }
     #photo-order img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
@@ -236,8 +236,8 @@
         <span>가게 사진으로 만드는 숏폼 한 편</span>
         <span class="price" data-reel-offer hidden>15,000원부터</span>
       </h1>
-      <p class="price-note" data-reel-offer hidden>오픈 이벤트 · 12월 31일까지 먼저 주문하신 10분 · 부가세 포함</p>
-      <p class="lead">가게 사진 4~8장으로 메뉴나 가게 소식을 담은 15~30초 릴스를 만들어 드려요. <span data-reel-offer hidden>가게로 가서 찍는 릴스는 두 편 59,000원, 롱폼 한 편과 숏폼 다섯 편은 350,000원이에요.</span></p>
+      <p class="price-note" data-reel-offer hidden>크몽 사진·방문 촬영 오픈가 · 2027년 1월 3일까지 선착순 10명 · 부가세 포함</p>
+      <p class="lead">가게 사진 4~8장으로 메뉴나 가게 소식을 담은 15~30초 릴스를 만들어 드려요. <span data-reel-offer hidden>가게 방문 촬영과 릴스 두 편은 59,000원, 가게 이야기를 담은 롱폼 한 편과 숏폼 다섯 편은 총 350,000원이에요.</span></p>
 
       <details class="photo-sample" id="photo-reel-sample">
         <summary>사진으로 만든 실제 릴스 보기</summary>
@@ -267,11 +267,11 @@
         <p>우리 가게 사진으로 만들면 어떤 느낌일까요? 사진은 기기 안에서만 사용해요.</p>
         <a class="chat-link chat-link--secondary" href="/reels/preview.html">내 사진으로 12초 미리보기 →</a>
         <p>가게를 알리거나 보험 설계사님 자신을 소개하고 싶으세요? 폰 사진 4~8장에 자막과 음악을 넣어 30초 이내 세로 영상 한 편으로 만들어 드려요.</p>
-        <p data-reel-offer hidden><strong>두 방법 모두 상품가 15,000원</strong> · 2026년 12월 31일까지 선착순 10명</p>
-        <p data-reel-offer hidden id="comic-offer"><strong>움직이는 만화로 만드는 설계사 소개 영상 30,000원</strong> · 부가세 포함 · 2026년 12월 31일까지 선착순 10분. 사진 대신 그림 속 인물이 움직이는 30초 안팎 세로 영상이에요. 카톡으로 “움직이는 만화 영상 문의합니다”라고 보내 주세요.</p>
+        <p data-reel-offer hidden><strong>크몽 사진 릴스 1편 15,000원</strong> · 2027년 1월 3일까지 선착순 10명</p>
+        <p data-year-end-offer hidden id="comic-offer"><strong>움직이는 만화로 만드는 설계사 소개 영상 30,000원</strong> · 부가세 포함 · 2026년 12월 31일까지 선착순 10분. 사진 대신 그림 속 인물이 움직이는 30초 안팎 세로 영상이에요. 카톡으로 “움직이는 만화 영상 문의합니다”라고 보내 주세요.</p>
         <div class="action-choice">
           <div>
-            <p class="payment" id="photo-kakao-note"><strong>채팅 시간 평일 9~18시.</strong> 사진이 아직 없어도 “설계사 소개 영상 한 편 문의합니다”라고 보내 주세요.</p>
+            <p class="payment" id="photo-kakao-note"><span data-year-end-offer hidden>카톡 사진 릴스 15,000원 · 2026년 12월 31일까지 선착순 10명<br></span><strong>채팅 시간 평일 9~18시.</strong> 사진이 아직 없어도 “설계사 소개 영상 한 편 문의합니다”라고 보내 주세요.</p>
             <a class="chat-link chat-link--secondary" href="https://pf.kakao.com/_xhiFiX/chat" aria-describedby="photo-kakao-note photo-kakao-payment">카톡으로 문의하기 <span aria-hidden="true">↗</span></a>
           </div>
           <div>
@@ -283,7 +283,7 @@
         <details id="english" lang="en">
           <summary>How to order in English</summary>
           <h3>One reel from your phone photos</h3>
-          <p class="en-price" data-reel-offer hidden><strong>KRW 15,000</strong> including VAT<br>First 10 orders through December 31, 2026</p>
+          <p class="en-price" data-reel-offer hidden><strong>KRW 15,000</strong> including VAT<br>First 10 orders on Kmong through January 3, 2027</p>
           <p>Send 4–8 photos and a line about your shop or menu. We’ll add captions and music to make a vertical video of up to 30 seconds.</p>
           <figure class="en-example">
             <video controls playsinline preload="none" width="720" height="1280"
@@ -299,10 +299,10 @@
           </div>
           <p><strong>KakaoTalk</strong> · Weekdays, 9 am–6 pm Korea time. Message us before sending photos if you’d like. Pay by bank transfer once we confirm your order in chat. Ask for a tax invoice when ordering if needed.</p>
           <p><strong>Kmong</strong> · Sign in and choose STANDARD on the Korean restaurant listing. Check the price before ordering. Kmong adds a 4.5% checkout fee.</p>
-          <p>Insurance agents can also order a photo reel to introduce themselves.<span data-reel-offer hidden> A moving comic introduction costs KRW 30,000 including VAT, with the same dates and order limit.</span></p>
+          <p>Insurance agents can also order a photo reel to introduce themselves.<span data-year-end-offer hidden> A moving comic introduction costs KRW 30,000 including VAT for the first 10 orders through December 31, 2026.</span></p>
           <a href="/index_en.html">HAM MEDIA in English ↗</a>
         </details>
-        <a data-reel-offer hidden href="/reels/photo-order.png"><img src="/reels/photo-order.png" width="1080" height="1350" alt="사진 4~8장으로 자막과 음악을 넣은 30초 이내 세로 릴스 한 편 주문하기. 안내 원본 보기"></a>
+        <a data-reel-offer hidden href="/reels/photo-order.png?v=20261228-0103"><img src="/reels/photo-order.png?v=20261228-0103" width="1080" height="1350" alt="사진 4~8장으로 자막과 음악을 넣은 30초 이내 세로 릴스 한 편 주문하기. 안내 원본 보기"></a>
       </section>
     </section>
 
@@ -310,7 +310,7 @@
       <figcaption>
         <h2>마포바다 · 굴을 왜 까서 내세요?</h2>
         <p id="example-description">김재민 대표가 손님을 보고 굴 내는 방식을 바꾼 이야기입니다. 인터뷰와 편집은 햄미디어가 맡았습니다.</p>
-        <p data-reel-offer hidden>가게로 가서 찍는 릴스는 두 편 59,000원, 사장님 인터뷰를 포함한 롱폼 한 편과 숏폼 다섯 편은 350,000원입니다.</p>
+        <p data-reel-offer hidden>크몽에서 방문 촬영과 릴스 두 편은 59,000원, 사장님 인터뷰를 포함한 롱폼 한 편과 숏폼 다섯 편은 총 350,000원입니다. 2027년 1월 3일까지 선착순 10명에게 적용됩니다.</p>
         <a class="chat-link" href="https://pf.kakao.com/_xhiFiX/chat">우리 가게 촬영 물어보기 <span aria-hidden="true">↗</span></a>
         <a class="quote" href="mailto:hammedia002@gmail.com">이메일로 촬영 문의 <span aria-hidden="true">↗</span></a>
       </figcaption>
@@ -344,7 +344,7 @@
       <h3>얼마나 걸리나요?</h3>
       <p>사진을 모두 받은 날부터 작업일 기준 3일이고, 수정은 2회 포함입니다. 답변을 기다리는 날은 작업일에서 뺍니다.</p>
       <h3>가격은 어떻게 되나요?</h3>
-      <p data-reel-offer hidden>사진으로 만드는 릴스 한 편은 15,000원, 방문 촬영과 릴스 두 편은 59,000원, 방문 촬영과 롱폼 한 편, 숏폼 다섯 편은 350,000원이며 모두 부가세 포함입니다. 보험 설계사 소개 영상을 움직이는 만화로 만들면 30,000원(부가세 포함)이에요. 2026년 12월 31일까지 먼저 주문하신 10분께 드리는 오픈 이벤트 값입니다. 서울, 인천, 경기는 출장비가 없습니다.</p>
+      <p data-reel-offer hidden>크몽에서 사진으로 만드는 릴스 한 편은 15,000원, 방문 촬영과 릴스 두 편은 59,000원, 방문 촬영과 롱폼 한 편, 숏폼 다섯 편은 총 350,000원이며 모두 부가세 포함입니다. 2027년 1월 3일까지 먼저 주문하신 10분께 적용하는 오픈가입니다. 서울, 인천, 경기는 출장비가 없습니다.</p>
       <p data-reel-regular>현재 상품별 가격은 크몽에서 확인해 주세요.</p>
       <h3>사진이 아직 준비되지 않았어요.</h3>
       <p>첫 문의는 사진이 다 준비되지 않아도 됩니다. 알리고 싶은 메뉴나 소식만 알려 주세요.</p>
@@ -358,7 +358,7 @@
       <a href="/privacy/">개인정보처리방침</a>
     </div>
   </footer>
-  <script src="/reels/offer.js"></script>
+  <script src="/reels/offer.js?v=20261228-0103"></script>
   <script>
     const english = document.getElementById('english');
     function showEnglishOrder() {
