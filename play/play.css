@@ -136,12 +136,8 @@ h1 {
 .game-bakery { --panel: #ffefbb; --accent: #492363; }
 .game-bakery .game-picture { background: #302552; }
 .game-bakery img { object-fit: contain; }
-@media (min-width: 720px) {
-  .games { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+.game-village { --panel: #d4f1df; --accent: #235440; }
+.game-village .game-picture { background: #a9dec9; }
 @media (max-width: 719px) {
-  .game-bakery { grid-column: 1 / -1; }
-  .game-bakery a { flex-direction: row; }
-  .game-bakery .game-picture { width: 39%; height: auto; }
-  .game-bakery .game-copy { border-top: none; }
+  .game-picture { height: clamp(114px, 36vw, 255px); }
 }

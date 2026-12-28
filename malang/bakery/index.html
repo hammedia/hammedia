@@ -2276,8 +2276,8 @@ function packed(v,reply){
  ${url?'<button class="plain" id="copyCode">코드만 복사</button>':''}
  <div role="status" id="status"></div><button id="hand" class="plain">옆 친구에게 직접 건네기</button>
  <button id="home" class="plain">빵집으로 돌아가기</button>`,()=>decorate(v,reply),'packed',true)
- const help=`빵 코드 ${code}\n편지가 안 열리면 여기서 코드를 넣어 줘!\n${linkFor()}`
- bindSharing(url,`내가 구운 빵을 열어 봐!\n${help}\n선물 바로 열기\n`,url?`선물 바로 열기\n${url}\n${help}`:code,code)
+ const help=`빵 코드 ${code}\n안 열리면 햄미디어 놀이터 → 달빛 빵집 → 코드 입력에서 이 코드를 넣어 줘.`
+ bindSharing(url,`내가 구운 빵을 열어 봐!\n${help}`,url?`선물 바로 열기\n${url}\n${help}`:code,code)
  select('#hand',()=>gift(v,notes[v.note]))
  select('#home',shop)
 }
