@@ -327,13 +327,6 @@ function start(n,carry=false){
  s=data[data.mode]={n,day,tiles:o[3].split(' '),wax:Array.from({length:6},(_,i)=>o[5].includes(i)?1:0),moves:[],life:carry?s.life:3,total:carry?s.total+s.points:0,streak:carry?s.streak:0,points:0,helped:false}
  draw()
 }
-function resume(){
- s=data[data.mode]
- if(!s||night()&&s.day!==today())return start(0)
- o=night()?daily(s.day,s.n):orders[s.n];draw()
- if(!s.life)fail()
- else if(s.sent)receipt()
-}
 function solve(pool,seq){
  if(!seq)return []
  for(let i=0;i<6;i++)if(pool[i][0]===seq[0]){
@@ -345,38 +338,6 @@ function solve(pool,seq){
 function soundIcon(){
  $('#sound').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor"/><path d="${data.muted?'M17 10l5 5m0-5l-5 5':'M17 9q3 3 0 6m3-9q5 6 0 12'}"/></svg>`
  $('#sound').setAttribute('aria-label',data.muted?'효과음 켜기':'효과음 끄기')
-}
-function blocked(){
- return s.life>0&&s.moves.length>0&&!ready()&&!solve(s.tiles,o[4].slice(s.moves.length))
-}
-function draw(msg){
- save();soundIcon()
- const stuck=blocked()
- if(stuck)msg='막혔어! 아래 ‘한 수’를 눌러 봐.'
- $('#undo').classList.toggle('rescue',stuck)
- document.body.classList.toggle('night',night())
- const hidden=night()&&s.covered&&!s.helped
- $('#count').textContent=Object.keys(data.wins).length+'/12'
- $('#book').setAttribute('aria-label','수집장 '+$('#count').textContent)
- $('.avatar').innerHTML=portrait(s.n)
- $('#order').textContent=(night()?'야시장 '+(s.n+1)+'번째':String(s.n+1).padStart(2,'0')+' / 12')+'　'+o[0]+'의 '+o[1]
- $('.talk').textContent=msg||(ready()?'다 담았다! 포장해 줘.':s.wax.some((v,i)=>v===2&&s.tiles[i][0]===o[4][s.moves.length])?'×1은 한 번 더 누르면 돼!':s.moves.length?'다음은 '+names[o[4][s.moves.length]]+'!':o[2])
- $('.recipe').innerHTML=[...o[4]].map((x,i)=>`<div aria-label="${i+1}번 ${names[x]}" class="step ${i<s.moves.length?'done':i===s.moves.length?'now':''}">${candy(x)}</div>`).join('<span class=sep>›</span>')
- $('.life').textContent='♥'.repeat(s.life)+'♡'.repeat(3-s.life)
- $('#chain').textContent=s.streak?s.streak+'연속':night()?'최고 '+data.best:'목표 '+(150+o[4].length*100+5*o[4].length*(o[4].length-1))+'점'
- $('#score').textContent=(s.total+s.points).toLocaleString()+'점'
- s.tiles.forEach((x,i)=>{
- let b=$('#tray').children[i];b.disabled=stuck||!x||ready()||s.sent||!s.life
- b.className='cell';b.setAttribute('aria-label',x?names[x[0]]+(s.wax[i]?' 왁스 '+(3-s.wax[i])+'번':'')+(x[1]?(hidden?' 아래 가림':' 아래 '+names[x[1]]):''):'빈칸')
- if(b.dataset.val===x+s.wax[i]+hidden)return
- b.dataset.val=x+s.wax[i]+hidden
- b.innerHTML=x?`<div class="toy ${x[0]==3?'cap':''}">${candy(x[0],s.wax[i])}</div>${x[1]?(hidden?'<div class="next cover">?</div>':'<div class=next>'+candy(x[1])+'</div>'):''}<span class=num>${i+1}</span>`:''
- })
- $('#undo').disabled=!s.moves.length
- $('#undo').style.opacity=s.moves.length?'1':'.55'
- $('#hint').disabled=ready()
- $('#action').className='wide'+(ready()?' send':night()?'':' m-open')
- $('#action').textContent=ready()?'포장해서 보내기':night()?'공방 돌아가기':'☾ 빵집 · 야시장'
 }
 function animate(el,frames,ms){
  if(!el||reduced)return
@@ -407,32 +368,6 @@ function pop(b){
  let t=b.firstChild;if(!t)return
  t.classList.remove('spring');void t.offsetWidth;t.classList.add('spring')
 }
-function pick(i,pressed=false){
- let b=$('#tray').children[i]
- if(modal.open||b.disabled)return
- let x=s.tiles[i],k=s.moves.length
- navigator.vibrate?.(s.wax[i]?23:12)
- if(x[0]!==o[4][k]){
-  fx('bad');s.life--;s.streak=0
-  draw('앗! '+names[o[4][k]]+' 차례야.');b.classList.add('shake')
-  if(!s.life)fail()
-  return
- }
- if(s.wax[i]===1){
-  fx('wax');s.wax[i]=2;draw('바삭! 같은 자리에 한 번 더.');burst(b,true);pop(b);return
- }
- let wax=s.wax[i]
- if(wax)fx('wax')
- if(x[0]==3){if(!pressed)fx('press');fx(3)}
- else if(!pressed)fx('down')
- burst(b,!!wax);fly(b,$('.now'))
- if(night())s.covered=true
- s.streak++
- let gain=100+Math.min(10,s.streak-1)*10
- s.moves.push({i,x,wax,gain});s.points+=gain;s.tiles[i]=x.slice(1);s.wax[i]=0
- draw(ready()?null:(k===0?'오, 좋았어! ':s.streak+'연속! ')+'+'+gain+'점')
- pop(b)
-}
 function setDent(b,e){
  let r=b.getBoundingClientRect()
  for(let [name,value] of [['--px',(e.clientX-r.left)/r.width],['--py',(e.clientY-r.top)/r.height]]){
@@ -451,21 +386,6 @@ for(let i=0;i<6;i++){
  }
  for(let event of ['pointercancel','pointerleave','pointerup'])b.addEventListener(event,()=>b.classList.remove('down'))
  b.onclick=e=>pick(i,e.detail>0)
-}
-function undo(){
- let rabbit=!night()&&s.n===3&&s.moves.length===3&&blocked()
- let move=s.moves.pop()
- if(!move)return
- s.tiles[move.i]=move.x;s.wax[move.i]=move.wax;s.points-=move.gain;s.streak=0
- draw(rabbit?'왼쪽 아래 토끼를 누르면 구름이 나와!':'다시 골라 봐.');pop($('#tray').children[move.i])
-}
-$('#undo').onclick=undo
-$('#hint').onclick=()=>{
- let path=solve(s.tiles,o[4].slice(s.moves.length))
- if(night())s.helped=true
- if(!path){draw('한 수씩 되돌려 길을 열어 줘.');$('#undo').classList.add('shake');return}
- s.helped=true;draw('점선 안의 '+names[s.tiles[path[0]][0]]+'!')
- $('#tray').children[path[0]].classList.add('hint')
 }
 function panel(title,html,buttons,lock=false){
  modal.innerHTML='<h2>'+title+'</h2>'+html
@@ -548,6 +468,171 @@ document.addEventListener('keydown',e=>{
  if(e.code==='KeyH')$('#hint').click()
  if(e.key==='Enter'&&ready()&&(document.activeElement===document.body||document.activeElement===$('#action')||document.activeElement.matches('.cell'))){e.preventDefault();pack()}
 })
+// The same shape can hide different ingredients. Only take a piece if the rest still fits.
+let orderGuide=null
+const places=['왼쪽 위','가운데 위','오른쪽 위','왼쪽 아래','가운데 아래','오른쪽 아래']
+function possible(i,tiles=s.tiles,at=s.moves.length){
+ const x=tiles[i]
+ if(!x||x[0]!==o[4][at])return false
+ const next=tiles.slice();next[i]=x.slice(1)
+ return !!solve(next,o[4].slice(at+1))
+}
+function blocked(){
+ return s.life>0&&!ready()&&!solve(s.tiles,o[4].slice(s.moves.length))
+}
+function events(){
+ if(s.events)return
+ s.events=[]
+ for(const m of s.moves){
+  if(m.wax===2)s.events.push({type:'wax',i:m.i})
+  s.events.push({type:'move'})
+ }
+ s.wax.forEach((w,i)=>{if(w===2)s.events.push({type:'wax',i})})
+}
+function repairOrder(){
+ if(s.sent||!s.life||!blocked()||!s.moves.length)return false
+ // Reconstruct the original tray. Find a full solution that changes the fewest
+ // previous choices, then replay only the already earned pieces.
+ const initial=s.tiles.slice(),old=s.moves.slice(),count=old.length
+ for(let j=count-1;j>=0;j--)initial[old[j].i]=old[j].x
+ let best=null,cost=Infinity
+ function search(tiles,at,path,changes){
+  if(changes>=cost)return
+  if(at===o[4].length){best=path;cost=changes;return}
+  const indices=[0,1,2,3,4,5].sort((a,b)=>Number(b===old[at]?.i)-Number(a===old[at]?.i))
+  for(const i of indices){
+   if(tiles[i][0]!==o[4][at])continue
+   const next=tiles.slice();next[i]=next[i].slice(1)
+   search(next,at+1,[...path,i],changes+Number(at<count&&i!==old[at].i))
+  }
+ }
+ search(initial,0,[],0)
+ if(!best)return false
+ const tiles=initial.slice(),wax=Array.from({length:6},(_,i)=>o[5].includes(i)?1:0),moves=[]
+ for(let j=0;j<count;j++){
+  const i=best[j],x=tiles[i],w=wax[i]?(old[j].i===i&&old[j].x===x?old[j].wax:2):0
+  moves.push({i,x,wax:w,gain:old[j].gain})
+  tiles[i]=x.slice(1);wax[i]=0
+ }
+ // Keep cracks on pieces that are still in the same place.
+ for(let i=0;i<6;i++)if(tiles[i]===s.tiles[i])wax[i]=s.wax[i]
+ s.tiles=tiles;s.wax=wax;s.moves=moves
+ delete s.events;events()
+ orderGuide=best[count]
+ return true
+}
+function guideText(i){
+ const taps=s.wax[i]===1?2:1
+ return places[i]+' ('+(i+1)+'번)을 '+taps+'번 눌러 줘!'
+}
+function resume(){
+ s=data[data.mode]
+ orderGuide=null
+ if(!s||night()&&s.day!==today())return start(0)
+ o=night()?daily(s.day,s.n):orders[s.n]
+ const fixed=repairOrder()
+ draw(fixed?'이어 풀 수 있게 정리했어. '+guideText(orderGuide):null)
+ if(!s.life)fail()
+ else if(s.sent)receipt()
+}
+function draw(msg){
+ events();save();soundIcon()
+ const stuck=blocked()
+ document.body.classList.toggle('night',night())
+ const hidden=night()&&s.covered&&!s.helped
+ $('#count').textContent=Object.keys(data.wins).length+'/12'
+ $('#book').setAttribute('aria-label','수집장 '+$('#count').textContent)
+ $('.avatar').innerHTML=portrait(s.n)
+ $('#order').textContent=(night()?'야시장 '+(s.n+1)+'번째':String(s.n+1).padStart(2,'0')+' / 12')+'　'+o[0]+'의 '+o[1]
+ $('.talk').textContent=msg||(ready()?'다 담았다! 포장해 줘.':s.moves.length?'다음은 '+names[o[4][s.moves.length]]+'!':o[2])
+ $('.recipe').innerHTML=[...o[4]].map((x,i)=>'<div aria-label="'+(i+1)+'번 '+names[x]+'" class="step '+(i<s.moves.length?'done':i===s.moves.length?'now':'')+'">'+candy(x)+'</div>').join('<span class=sep>›</span>')
+ $('.life').textContent='♥'.repeat(s.life)+'♡'.repeat(3-s.life)
+ $('#chain').textContent=s.streak?s.streak+'연속':night()?'최고 '+data.best:'목표 '+(150+o[4].length*100+5*o[4].length*(o[4].length-1))+'점'
+ $('#score').textContent=(s.total+s.points).toLocaleString()+'점'
+ s.tiles.forEach((x,i)=>{
+  const b=$('#tray').children[i],guided=i===orderGuide&&!ready()&&!stuck
+  b.disabled=!x||ready()||s.sent||!s.life
+  b.className='cell'+(guided?' order-guide':'')
+  b.setAttribute('aria-label',x?places[i]+' '+names[x[0]]+(s.wax[i]?' 왁스 '+(3-s.wax[i])+'번':'')+(x[1]?(hidden?' 아래 가림':' 아래 '+names[x[1]]):''):'빈칸')
+  const val=x+s.wax[i]+hidden
+  if(b.dataset.val!==val){
+   b.dataset.val=val
+   b.innerHTML=x?'<div class="toy '+(x[0]==3?'cap':'')+'">'+candy(x[0],s.wax[i])+'</div>'+(x[1]?(hidden?'<div class="next cover">?</div>':'<div class=next>'+candy(x[1])+'</div>'):'')+'<span class=num>'+(i+1)+'</span>':''
+  }
+  b.querySelector('.guide-tag')?.remove()
+  if(guided)b.insertAdjacentHTML('beforeend','<span class="guide-tag">여기 · '+(s.wax[i]===1?2:1)+'번</span>')
+ })
+ $('#undo').disabled=!s.events.length
+ $('#undo').style.opacity=s.events.length?'1':'.55'
+ $('#undo').classList.remove('rescue')
+ $('#hint').disabled=ready()||!s.life
+ $('#action').className='wide'+(ready()?' send':night()?'':' m-open')
+ $('#action').textContent=ready()?'포장해서 보내기':night()?'공방 돌아가기':'☾ 빵집 · 야시장'
+}
+function pointGuide(i,msg){
+ orderGuide=i
+ draw(msg||guideText(i))
+}
+function pick(i,pressed=false){
+ const b=$('#tray').children[i]
+ if(modal.open||b.disabled)return
+ const x=s.tiles[i],k=s.moves.length
+ if(x[0]!==o[4][k]){
+  fx('bad');s.life--;s.streak=0;orderGuide=null
+  draw('앗! '+names[o[4][k]]+' 차례야.');b.classList.add('shake')
+  if(!s.life)fail()
+  return
+ }
+ // Check the eventual removal even on the first wax tap.
+ if(!possible(i)){
+  const path=solve(s.tiles,o[4].slice(k))
+  if(path?.length)pointGuide(path[0],'이 칸은 다음 재료를 막아. '+guideText(path[0]))
+  return
+ }
+ if(!data.noBuzz)try{navigator.vibrate?.(s.wax[i]?23:12)}catch{}
+ orderGuide=null
+ if(s.wax[i]===1){
+  fx('wax');s.wax[i]=2;s.events.push({type:'wax',i})
+  pointGuide(i,'바삭! '+guideText(i));burst(b,true);pop(b);return
+ }
+ const wax=s.wax[i]
+ if(wax)fx('wax')
+ if(x[0]==3){if(!pressed)fx('press');fx(3)}
+ else if(!pressed)fx('down')
+ burst(b,!!wax);fly(b,$('.now'))
+ if(night())s.covered=true
+ s.streak++
+ const gain=100+Math.min(10,s.streak-1)*10
+ s.moves.push({i,x,wax,gain});s.events.push({type:'move'})
+ s.points+=gain;s.tiles[i]=x.slice(1);s.wax[i]=0
+ draw(ready()?null:(k===0?'오, 좋았어! ':s.streak+'연속! ')+'+'+gain+'점')
+ pop(b)
+}
+function undo(){
+ events()
+ const e=s.events.pop()
+ if(!e)return
+ orderGuide=null
+ if(e.type==='wax'){
+  s.wax[e.i]=1;draw('왁스가 다시 덮였어.');pop($('#tray').children[e.i]);return
+ }
+ const m=s.moves.pop()
+ if(!m)return
+ s.tiles[m.i]=m.x;s.wax[m.i]=m.wax;s.points-=m.gain;s.streak=0
+ draw('다시 골라 봐.');pop($('#tray').children[m.i])
+}
+$('#undo').onclick=undo
+$('#hint').onclick=()=>{
+ if(ready())return
+ repairOrder()
+ const path=solve(s.tiles,o[4].slice(s.moves.length))
+ if(night())s.helped=true
+ if(path?.length){s.helped=true;pointGuide(path[0])}
+}
+window.addEventListener('pageshow',()=>{
+ if(s&&o&&!ready()&&repairOrder())draw('이어 풀 수 있게 정리했어. '+guideText(orderGuide))
+})
+
 resume()
 </script>
 <!-- moon-market --><style>
@@ -860,6 +945,9 @@ button[data-ear]{padding:6px 1px;font-size:15px}
  .shop .mailbox{margin:6px auto}
  .collection .display{--slot:60px}
 }
+
+.cell.order-guide{outline:4px solid #fff4a5;outline-offset:2px;box-shadow:inset 0 0 0 4px #6c3b80,0 0 0 7px #694877}
+.guide-tag{position:absolute;z-index:2;left:50%;bottom:1%;transform:translateX(-50%);white-space:nowrap;background:#fff4a5;color:#442446;border:2px solid #684274;border-radius:12px;padding:2px 5px;font-size:clamp(11px,3vw,15px);font-weight:900;pointer-events:none}
 
 </style>
 <dialog id="credits-dialog" aria-labelledby="credits-title">
