@@ -1,25 +1,43 @@
 /* 말랑마을 놀이방 · 원화는 VArt, 진행 시계는 호출자가 관리한다. */
 (function (global) {
   'use strict';
-  const KEY = 'ham-malang-arcade-room-v1';
+  const KEY = 'ham-malang-arcade-room-v2';
   const breads = ['구름토끼빵','딸기하트빵','별꿀빵','초코고양이빵'];
   const animals = ['토끼','곰','고양이'], hats = ['제빵사','딸기','별'];
   let memory = { toys: {}, slots: [-1,-1,-1,-1,-1,-1], wall: 0, floor: 0 };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const art = () => global.VArt;
+  let raw=null,writable=true;
   function load() {
     try {
-      const v = JSON.parse(global.localStorage.getItem(KEY));
-      if (v && v.toys && Array.isArray(v.slots) && v.slots.length === 6)
-        memory = {toys: v.toys, slots: v.slots, wall: v.wall || 0, floor: v.floor || 0};
-    } catch (_) {}
+      if(!global.malangStorageReady)throw Error('migration');
+      raw=global.localStorage.getItem(KEY);
+      writable=true;
+      if(raw===null)memory={toys:{},slots:Array(6).fill(-1),wall:0,floor:0};
+      else {
+        const v=JSON.parse(raw);
+        if(!v||!v.toys||typeof v.toys!=='object'||Array.isArray(v.toys)||!Array.isArray(v.slots)||
+           ![5,6].includes(v.slots.length)||!v.slots.every(n=>Number.isInteger(n)&&n>=-1&&n<27)||
+           !Object.entries(v.toys).every(([id,num])=>/^([0-9]|1[0-9]|2[0-6])$/.test(id)&&Number.isSafeInteger(num)&&num>=0))throw Error('invalid');
+        memory={...v,slots:v.slots.length===5?[...v.slots,-1]:v.slots,wall:v.wall||0,floor:v.floor||0};
+      }
+    } catch (_) { writable=false; }
     return memory;
   }
-  function save() { try { global.localStorage.setItem(KEY, JSON.stringify(memory)); } catch (_) {} }
+  function changed(){try{return global.localStorage.getItem(KEY)!==raw}catch{return true}}
+  function save() {
+    if(!writable||changed())return false;
+    try {
+      const next=JSON.stringify(memory);
+      global.localStorage.setItem(KEY,next);
+      if(global.localStorage.getItem(KEY)!==next)return false;
+      raw=next;return true;
+    }catch(_){return false}
+  }
   function collect(id) {
     const m = load(); m.toys[id] = (Number(m.toys[id]) || 0) + 1;
     const empty = m.slots.indexOf(-1); if (empty >= 0) m.slots[empty] = id;
-    save();
+    return save();
   }
   function toy(id) { return art().chef(Math.floor(id / 9) % 3, Math.floor(id / 3) % 3, id % 3); }
   function toyName(id) { return animals[Math.floor(id / 9) % 3] + ' · ' + hats[Math.floor(id / 3) % 3] + ' 모자 · ' + ['산호','민트','보라'][id%3]; }
@@ -128,7 +146,7 @@
         }
         if (age>=1020 && !drop.done) {
           drop.done=true;
-          if (drop.hit>=0) { collect(prizes[drop.hit].id); scored++; if(ctx.score)ctx.score(scored); fx(ctx,'stamp'); buzz(ctx,45); msg.textContent='잡았다! 내 방에 보관했어요'; }
+          if (drop.hit>=0) { const kept=collect(prizes[drop.hit].id); scored++; if(ctx.score)ctx.score(scored); fx(ctx,'stamp'); buzz(ctx,45); msg.textContent=kept?'잡았다! 내 방에 보관했어요':'잡았다! 이 기기에 저장하지 못했어요'; }
           else { fx(ctx,'paper'); msg.textContent='아깝다! 다음 인형을 노려요'; }
         }
       } else {
@@ -217,6 +235,7 @@
     }
     function click(e) {
       const b=e.target.closest('button'); if(!b) return;
+      if(!writable||changed()){updated();return}
       if(b.dataset.toy!==undefined) {source=-1; chosen=+b.dataset.toy; status.textContent='놓을 자리를 눌러요.'; fx(ctx,'tap'); draw();}
       else if(b.dataset.remove!==undefined) {source=-1; chosen=-2; status.textContent='비울 자리를 눌러요.'; draw();}
       else if(b.dataset.slot!==undefined) {
@@ -233,12 +252,18 @@
           m.slots[i]=chosen;
           status.textContent=from>=0?'인형을 옮겼어요!':'인형을 놓았어요!';
         }
-        source=-1; chosen=-1; save(); fx(ctx,'paper'); draw();
+        source=-1; chosen=-1; if(!save())status.textContent='기록을 확인하고 다시 열어 주세요.'; fx(ctx,'paper'); draw();
       }
-      else if(b.dataset.color!==undefined) {const [j,i]=b.dataset.color.split(',').map(Number); if(j) m.floor=i; else m.wall=i; save(); fx(ctx,'paper'); draw();}
+      else if(b.dataset.color!==undefined) {const [j,i]=b.dataset.color.split(',').map(Number); if(j) m.floor=i; else m.wall=i; if(!save())status.textContent='기록을 확인하고 다시 열어 주세요.'; fx(ctx,'paper'); draw();}
     }
+    function updated(e){
+      if(e&&e.key!==KEY&&e.key!==null)return;
+      chosen=source=-1;draw();status.textContent=writable?'방이 달라져서 새로 불러왔어요.':'기존 기록을 보호하려고 저장을 멈췄어요.';
+    }
+    global.addEventListener('storage',updated);
     el.addEventListener('click',click); draw();
-    return ()=>{el.removeEventListener('click',click);el.remove();};
+    if(!writable)updated();
+    return ()=>{global.removeEventListener('storage',updated);el.removeEventListener('click',click);el.remove();};
   }
   global.MalangArcade=Object.freeze({claw,bell,room});
 })(window);

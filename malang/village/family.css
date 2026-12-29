@@ -1,0 +1,43 @@
+.mf-dialog {
+  box-sizing: border-box;
+  width: min(92vw, 460px);
+  max-height: min(86dvh, 760px);
+  overflow: auto;
+  border: 2px solid #d6a879;
+  border-radius: 22px;
+  padding: 20px;
+  background: #fff8e9;
+  color: #50321f;
+  font: 500 16px/1.55 system-ui, sans-serif;
+  box-shadow: 0 12px 48px #30201555;
+}
+.mf-dialog::backdrop { background: #26180c88; }
+.mf-dialog * { box-sizing: border-box; }
+.mf-dialog .mf-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.mf-dialog h2 { margin: 3px 0 8px; font-size: clamp(21px, 5vw, 28px); line-height: 1.25; }
+.mf-dialog small { color: #7b5038; font-weight: 700; }
+.mf-dialog p { margin: 10px 0; }
+.mf-dialog button, .mf-notice {
+  display: block; width: 100%; min-height: 44px; border: 1px solid #8a4c2e;
+  border-radius: 12px; padding: 9px 12px; margin: 8px 0;
+  background: #84492e; color: #fffaf1; font: 700 15px/1.3 system-ui, sans-serif;
+  cursor: pointer; text-align: center;
+}
+.mf-dialog .mf-secondary { background: #f7dfbb; color: #60371f; }
+.mf-dialog .mf-quiet { background: transparent; color: #69452c; border-color: #c5a786; }
+.mf-dialog .mf-head .mf-quiet { width: auto; margin: 0; flex: none; }
+.mf-dialog :focus-visible, .mf-notice:focus-visible { outline: 3px solid #347685; outline-offset: 2px; }
+.mf-dialog .mf-card { background: #ffefcf; border: 1px solid #e0bd8e; padding: 10px 12px; border-radius: 12px; }
+.mf-dialog .mf-more { border-top: 1px solid #d6b994; padding-top: 12px; margin-top: 15px; }
+.mf-dialog summary { cursor: pointer; font-weight: 700; }
+.mf-dialog label { display: block; margin: 12px 0; }
+.mf-dialog input, .mf-dialog textarea {
+  display: block; width: 100%; margin-top: 4px; padding: 9px;
+  border: 1px solid #ac8866; border-radius: 8px; background: #fffdf7;
+  color: #50321f; font: inherit;
+}
+.mf-dialog textarea { resize: vertical; }
+.mf-dialog .mf-status { color: #704727; font-size: 14px; font-weight: 650; }
+.mf-dialog .mf-qr { margin: 12px auto; width: min(100%, 240px); padding: 12px; background: white; }
+.mf-dialog .mf-qr svg { display: block; width: 100%; height: auto; }
+.mf-notice { position: fixed; z-index: 30; bottom: max(12px, env(safe-area-inset-bottom)); right: 12px; width: auto; max-width: calc(100vw - 24px); box-shadow: 0 3px 12px #30201555; }

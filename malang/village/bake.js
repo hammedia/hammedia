@@ -31,12 +31,19 @@
     return '<svg viewBox="0 0 200 164" aria-hidden="true"><ellipse cx="100" cy="147" rx="73" ry="9" fill="#9b6250" opacity=".18"/><path d="'+shape+'" fill="#e5a17e" stroke="#9e6047" stroke-width="3" transform="translate(0 5)"/><path d="'+shape+'" fill="#ffdaa6" stroke="#a9694b" stroke-width="2.5"/><path d="M54 84 Q63 65 78 65" fill="none" stroke="#fff0d0" stroke-width="5" stroke-linecap="round"/>'+decor+'</svg>';
   };
   const starsMarkup = n => '<span class="mv-bake-stars" aria-label="'+n+'점 별">'+[1,2,3].map(i=>'<span class="'+(i<=n?'lit':'')+'">★</span>').join('')+'</span>';
-  window.startBake = function(root, id, fx, onDone, reply=false) {
+  window.startBake = function(root, id, fx, onDone, reply=false, options={}) {
     id = Math.max(0,Math.min(names.length-1,Number(id)||0));
     const sound = typeof fx === 'function' ? fx : function(){};
-    let active=true, done=false, phase=0, knead=0, decor=[], score=1, raf=0, began=0, dragging=null, lastX=0, lastY=0, lastSound=0;
+    const snapshot=options.snapshot||{};
+    let active=true, done=false, phase=0, knead=Math.max(0,Math.min(100,Number(snapshot.knead)||0)),
+      decor=Array.isArray(snapshot.tops)?snapshot.tops.filter(n=>Number.isInteger(n)&&n>=0&&n<3).slice(0,3).map(n=>toppings[id][n]):[],
+      score=Math.max(1,Math.min(3,Number(snapshot.score)||1)), raf=0, began=0, dragging=null, lastX=0, lastY=0, lastSound=0, visibilityHandler=null;
+    function checkpoint(step){
+      if(typeof options.onProgress==='function')options.onProgress({phase:step,knead,tops:decor.map(t=>toppings[id].indexOf(t)),score});
+    }
     const cleanFrame=()=>{ if(raf) cancelAnimationFrame(raf); raf=0; };
-    const cancel=()=>{active=false;cleanFrame();root.replaceChildren();root.classList.remove('mv-bake');};
+    const detachVisibility=()=>{if(visibilityHandler)document.removeEventListener('visibilitychange',visibilityHandler);visibilityHandler=null};
+    const cancel=()=>{active=false;cleanFrame();detachVisibility();root.replaceChildren();root.classList.remove('mv-bake');};
     root.classList.add('mv-bake');
     function layout(step, title, hint, body, controls) {
       phase=step;
@@ -48,8 +55,9 @@
     const focus=()=>{const el=q('[data-focus]');if(el)el.focus({preventScroll:true});};
     function dough() {
       layout(0,names[id]+' 반죽하기','반죽을 누르거나 손가락으로 문질러 말랑하게 만들어요.',
-        '<div class="mv-bake-board"><button type="button" class="mv-bake-knead" data-focus aria-label="반죽 누르기, 스페이스 또는 엔터">'+raw(id,[])+'</button></div><div class="mv-bake-meter" role="progressbar" aria-label="반죽 상태" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>',
-        btn('꾸미러 가기','data-next',true));
+        '<div class="mv-bake-board"><button type="button" class="mv-bake-knead" data-focus aria-label="반죽 누르기, 스페이스 또는 엔터">'+raw(id,[])+'</button></div><div class="mv-bake-meter" role="progressbar" aria-label="반죽 상태" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(knead)+'"><i style="width:'+knead+'%"></i></div>',
+        btn('꾸미러 가기','data-next',knead<100));
+      checkpoint(0);
       const pad=q('.mv-bake-knead');
       function add(n) {
         if(!active||phase!==0||knead>=100)return;
@@ -58,6 +66,7 @@
         q('.mv-bake-meter').setAttribute('aria-valuenow',Math.round(knead));
         pad.style.setProperty('--squish',String(.94+knead*.0006));
         q('[data-next]').disabled=knead<100;
+        checkpoint(0);
         if(Date.now()-lastSound>140){sound('dough');lastSound=Date.now();}
       }
       pad.addEventListener('pointerdown',e=>{
@@ -79,9 +88,12 @@
       layout(1,'토핑을 올려요','좋아하는 토핑을 골라 세 번 꾸며요.',
         '<div class="mv-bake-board mv-bake-preview">'+raw(id,decor)+'</div><div class="mv-bake-toppings">'+toppings[id].map((t,i)=>'<button type="button" data-top="'+i+'" '+(i===0?'data-focus':'')+'><svg viewBox="-14 -14 28 28" aria-hidden="true">'+marks[t]+'</svg><span>'+t+'</span></button>').join('')+'</div>',
         btn('오븐으로 · '+decor.length+'/3','data-next',decor.length<3));
+      checkpoint(1);
+      if(decor.length===3)root.querySelectorAll('[data-top]').forEach(x=>x.disabled=true);
       root.querySelectorAll('[data-top]').forEach(b=>b.addEventListener('click',()=>{
         if(decor.length>=3)return;
         decor.push(toppings[id][Number(b.dataset.top)]);sound('stamp');
+        checkpoint(1);
         q('.mv-bake-preview').innerHTML=raw(id,decor);
         q('[data-next]').textContent='오븐으로 · '+decor.length+'/3';
         q('[data-next]').disabled=decor.length<3;
@@ -90,20 +102,21 @@
       bind('[data-next]',()=>{if(decor.length===3){sound('oven');oven();focus();}});
     }
     function oven() {
-      cleanFrame();
+      cleanFrame();detachVisibility();
+      checkpoint(2);
       layout(2,'오븐에서 굽기','움직이는 불빛이 별에 닿을 때 꺼내요.',
         '<div class="mv-bake-board mv-bake-oven"><div class="mv-bake-window">'+raw(id,decor)+'</div><span class="mv-bake-heat">♨</span></div><div class="mv-bake-track" role="meter" aria-label="굽기 온도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><b>★</b><i></i></div>',
         btn('지금 꺼내기','data-stop data-focus'));
       let stopped=false;
       const stop=()=>{
         if(stopped||!active)return;
-        stopped=true;cleanFrame();
+        stopped=true;cleanFrame();detachVisibility();
         const p=Math.min(1,Math.max(0,(performance.now()-began)/5200));
         score=p>=.62&&p<=.78?3:p>=.42&&p<=.9?2:1;
         sound('paper');result();
       };
       bind('[data-stop]',stop);
-      began=performance.now();
+      began=performance.now();let pausedAt=document.hidden?began:null;
       const tick=now=>{
         if(!active||stopped)return;
         const p=Math.min(1,(now-began)/5200);
@@ -111,10 +124,17 @@
         q('.mv-bake-track').setAttribute('aria-valuenow',Math.round(p*100));
         if(p>=1){stop();return;} raf=requestAnimationFrame(tick);
       };
-      raf=requestAnimationFrame(tick);
+      visibilityHandler=()=>{
+        if(stopped||!active)return;
+        if(document.hidden){pausedAt=performance.now();cleanFrame()}
+        else if(pausedAt!==null){began+=performance.now()-pausedAt;pausedAt=null;raf=requestAnimationFrame(tick)}
+      };
+      document.addEventListener('visibilitychange',visibilityHandler);
+      if(pausedAt===null)raf=requestAnimationFrame(tick);
     }
     function result() {
-      const art=id>=4?raw(id,decor):window.VArt.bun(id);
+      checkpoint(3);
+      const art=raw(id,decor);
       layout(3,'노릇노릇 완성!',score===3?(reply?'별에 딱 맞춰 구웠어요! 친구에게 보내요.':'별에 딱 맞춰 구웠어요! 손님에게 건네요.'):'맛있는 빵이 나왔어요. 다시 구워도 좋아요.',
         '<div class="mv-bake-board mv-bake-finished">'+art+'</div>'+starsMarkup(score),
         btn('다시 굽기','data-retry')+btn(reply?'친구에게 답장빵 건네기':'손님에게 주기','data-give data-focus'));
@@ -126,7 +146,10 @@
         if(typeof onDone==='function')onDone(score,decor.map(t=>toppings[id].indexOf(t)));
       });
     }
-    dough();
+    if(snapshot.phase===3&&decor.length===3)result();
+    else if(snapshot.phase===2&&decor.length===3)oven();
+    else if(snapshot.phase===1){knead=100;decorate();}
+    else dough();
     return cancel;
   };
 })();

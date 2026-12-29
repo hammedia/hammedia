@@ -1,0 +1,10 @@
+.mv-port{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+.mv-port button{margin:0;min-height:42px;padding:7px 3px;font-family:inherit;font-size:14px;font-weight:750;background:#fff8e8;border:1.5px solid #e6bc95;color:#70402b;border-radius:15px;box-shadow:0 2px #ebc69c}
+.mv-port #playPals{background:#fae2ea;border-color:#e7aab6;box-shadow:0 2px #db99a8;color:#782850}
+#fair .mv-port{margin-top:14px}
+#fair .mv-port button{font-size:14px;border:1px solid #ffffff40;background:#ffffff12;color:#fff3dc;box-shadow:none}
+#fair .mv-port #playPals{background:#ffe0dd;color:#602a47}
+.mv-hint{max-width:470px;margin:6px auto 16px;text-align:center;color:#744636;font-size:13px;line-height:1.5}
+.mv-hint summary{cursor:pointer;font-weight:750;padding:10px}
+.mv-hint p{text-align:left;margin:.5em 1em}
+.mv-keep{font-size:12px;text-align:center;margin:4px auto 10px;color:#795636}
