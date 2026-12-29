@@ -3,6 +3,7 @@
 .enter-sticky{position:sticky;bottom:max(10px,env(safe-area-inset-bottom));z-index:3}.choose-panel .tabs{margin:9px 0}.choose-panel .choices{margin:7px 0}.reply-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.reply-choices svg{max-width:75px}@media(max-width:719px){.shell{padding-top:10px}.top{margin-bottom:9px}.choose-panel{margin-top:12px;padding:13px}.choose-panel .choice svg{max-width:67px}.choose-panel .sub{margin:4px 0 7px}.choose-panel .eyebrow{margin:0 0 2px}.choose-panel h1{font-size:25px}.choose-panel .primary{margin-top:7px}.choose-panel .tabs button{padding:6px 10px;font-size:14px}}
 .coin-gold{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:linear-gradient(#ffe59d,#e5a84a);border:2px solid #bc8236;color:#965c23;font-size:12px;line-height:1;vertical-align:-2px}
 
+#newFair{display:flex;align-items:center;justify-content:space-between;gap:3px;margin:1px 0 10px;background:linear-gradient(112deg,#332957,#6d4490);padding:10px 14px;border-radius:15px;box-shadow:0 3px #412956;color:#fff7da;font-size:clamp(12px,3.65vw,15px);text-decoration:none;font-weight:750}#newFair strong{color:#ffdd86;font-size:inherit}body:has(.mv-bake) #newFair{display:none}
 /* The credit follows the play area so the main action stays in place. */
 .maker-credit{width:fit-content;max-width:100%;margin:15px auto 0;color:#77513b;font-size:13px}
 .maker-credit summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;border:1px solid #e5c39f;border-radius:20px;padding:6px 10px;background:#fff7e5;font-weight:700}
@@ -13,3 +14,19 @@
 .credit-star{color:#a76b28}
 .maker-credit p{padding:8px 10px 2px;line-height:1.5;font-size:13px}
 .brand small.named-credit{font-size:12px;letter-spacing:-.02em;color:#884b38;line-height:1.25}
+
+/* The ingredient shelf keeps the selected recipe and its action together. */
+.supply-panel{max-width:760px;margin:17px auto 0}
+.supply-preview{background:#fff4df;border:1px solid #e4c39d;border-radius:17px;padding:10px 12px 13px}
+.supply-preview .order{margin:0;background:transparent}
+.supply-preview .order .bun{width:78px}
+.supply-preview .primary:disabled{background:#eadcc8;box-shadow:none;color:#735d4d;cursor:default}
+.supply-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0 4px}
+.supply-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-width:0;padding:6px 4px 9px;border:1px solid #e0ba92;border-radius:15px;background:#fff7e5;text-align:center;line-height:1.25;box-shadow:0 2px 0 #e5c5a2}
+.supply-card svg{width:min(100%,100px);height:auto;aspect-ratio:1}
+.supply-card strong{font-size:15px}
+.supply-card small{font-size:12px;overflow-wrap:anywhere;color:#78503b}
+.supply-card span{margin-top:auto;padding:3px 7px;background:#e1efda;border-radius:12px;font-size:11px;color:#4d6249}
+.supply-card[aria-pressed=true]{border-color:#c76a50;background:#ffe4ca;box-shadow:0 0 0 2px #f5ae91}
+@media(max-width:520px){.supply-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.supply-card small{font-size:11px}}
+@media(max-width:340px){.supply-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

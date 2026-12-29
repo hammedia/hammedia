@@ -1,0 +1,43 @@
+.ms-game{box-sizing:border-box;width:100%;min-width:0;color:#563a36;font-family:inherit;container-type:inline-size}
+.ms-game *{box-sizing:border-box}
+.ms-game button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ms-game button:focus-visible{outline:3px solid #257761;outline-offset:2px}
+.ms-game svg{display:block;width:100%;height:100%;pointer-events:none}
+.ms-game .ms-card{width:100%;padding:12px clamp(10px,3.6cqw,19px);border:1px solid #d5a47e;border-radius:22px;background:radial-gradient(ellipse at 10% 0%,#fff9e9,transparent 56%),#fbe8ca;box-shadow:0 3px 0 #d4a17e,inset 0 1px 0 #fff8e7;overflow:hidden}
+.ms-game .ms-kicker{font-size:11px;font-weight:800;color:#825237;letter-spacing:.01em}
+.ms-game h2{font-size:clamp(20px,7cqw,30px);line-height:1.15;margin:4px 0;color:#663e35}
+.ms-game .ms-guide{font-size:clamp(13px,4cqw,17px);line-height:1.4;margin:4px 0 9px;font-weight:650}
+.ms-game .ms-order{display:flex;align-items:center;gap:9px;border:1px solid #e2bc94;background:#fff6df;border-radius:13px;padding:3px 8px}
+.ms-game .ms-order small{font-size:12px;font-weight:800;white-space:nowrap}
+.ms-game .ms-recipe{display:flex;flex:1;justify-content:center;min-width:0}
+.ms-game .ms-recipe span{width:clamp(34px,16cqw,70px);height:clamp(34px,16cqw,70px)}
+.ms-game .ms-recipe .is-done{opacity:.55;filter:saturate(.65)}
+.ms-game .ms-skewer{position:relative;display:flex;align-items:center;justify-content:center;height:clamp(65px,23cqw,110px);margin:7px 0;background:radial-gradient(ellipse at 50% 90%,#d5a77b55,transparent 65%),#f5d9ac;border:1px solid #dfb58a;border-radius:14px;overflow:hidden}
+.ms-game .ms-skewer i{position:absolute;left:8%;right:8%;height:5px;background:linear-gradient(#fbe8b6,#ab713f);border-radius:5px;transform:rotate(-5deg)}
+.ms-game .ms-skewer b{position:relative;width:clamp(38px,19cqw,85px);height:clamp(38px,19cqw,85px);margin:0 -2px}
+.ms-game .ms-skewer b:nth-of-type(2){transform:translateY(-3px)}
+.ms-game .ms-skewer b:nth-of-type(3){transform:translateY(-6px)}
+.ms-game .ms-empty{border:2px dashed #bd9467;border-radius:50%;background:#f9e5c2b8;transform:scale(.7)}
+.ms-game .ms-fruits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.ms-game .ms-fruits button,.ms-game .ms-pan button{min-width:0;border:1px solid #d4a47f;background:#fff2d9;border-radius:12px;padding:3px 2px 5px;box-shadow:0 2px 0 #c99b75;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.ms-game .ms-fruits button svg{width:100%;height:clamp(38px,18cqw,80px)}
+.ms-game button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+.ms-game .ms-action{width:100%;min-height:43px;border:1px solid #aa654c;border-radius:13px;background:linear-gradient(#ffbf91,#ed936e);box-shadow:0 3px 0 #b77656;font-weight:850;font-size:clamp(15px,4.5cqw,20px)}
+.ms-game .ms-meter{height:20px;margin:9px 3px;border:1px solid #c69b70;border-radius:20px;position:relative;background:linear-gradient(90deg,#df9b75,#efc68b 55%,#8ac5a0 56%,#8ac5a0 76%,#e9b082 77%);}
+.ms-game .ms-meter b{position:absolute;left:66%;top:50%;transform:translate(-50%,-50%);color:#73512b;font-size:14px}
+.ms-game .ms-meter i{position:absolute;top:-3px;bottom:-3px;width:5px;border-radius:5px;background:#744132;box-shadow:0 0 0 1px #fff3d0;left:0}
+.ms-game .ms-note,.ms-game .ms-progress,.ms-game .ms-sauce{text-align:center;font-size:12px;font-weight:750;line-height:1.35;margin-top:8px;color:#79533f}
+.ms-game .ms-pan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:7px;border:2px solid #87624e;border-radius:16px;background:linear-gradient(145deg,#916f58,#553f37);box-shadow:inset 0 2px 4px #382b26}
+.ms-game .ms-pan button{border:2px solid #ae8866;background:radial-gradient(ellipse,#46332c,#604739);box-shadow:inset 0 2px 3px #33231e;color:#ffe6b6;padding:2px;border-radius:50%;aspect-ratio:1/1;position:relative}
+.ms-game .ms-pan button span{display:block;width:80%;height:80%;transition:transform .18s}
+.ms-game .ms-pan button small{font-size:clamp(9px,2.8cqw,13px);line-height:1.1}
+.ms-game .ms-pan button.is-ready{border-color:#a8e7b0;box-shadow:0 0 0 2px #87bd89,inset 0 0 8px #a5d68a;color:#cbffc3}
+.ms-game .ms-pan button.is-hot{border-color:#e59361}
+.ms-game .ms-pan button:disabled{cursor:default;opacity:.8}
+.ms-game .ms-pan button:disabled span{transform:rotate(25deg)}
+.ms-game .ms-tako .ms-action,.ms-game.ms-tako .ms-action{margin-top:9px}
+.ms-game .ms-sauce{padding:7px;background:repeating-linear-gradient(165deg,#9d5230 0 3px,#e9b776 4px 10px);border-radius:10px;color:#fff1cf;text-shadow:0 1px 3px #4c2b20}
+@media(prefers-reduced-motion:reduce){.ms-game *{transition:none!important}}
+.ms-game .ms-note.ms-pop{animation:ms-pop .55s ease-out}
+@keyframes ms-pop{0%{transform:scale(.85);color:#a4402c}35%{transform:scale(1.12);color:#a4402c}100%{transform:scale(1);color:#79533f}}
+@media(prefers-reduced-motion:reduce){.ms-game .ms-note.ms-pop{animation:none}}

@@ -1,17 +1,14 @@
 /* A small, self-contained bakery game. The host owns sound and rewards. */
 (function () {
   'use strict';
-  const names = ['구름토끼빵','딸기하트빵','별꿀빵','초코고양이빵'];
+  const recipes=window.VArt.recipes, names=recipes.map(r=>r.name);
   const shapes = [
     'M46 107 Q29 74 64 62 Q87 46 111 60 Q150 52 157 84 Q177 111 148 132 Q101 155 59 134 Q43 128 46 107Z',
     'M100 142 C80 129 39 105 40 80 Q43 48 72 55 Q89 57 100 72 Q117 52 136 55 Q164 57 160 86 Q158 110 100 142Z',
     'M100 46 Q104 42 109 54 L123 75 L150 79 Q164 81 154 92 L135 110 L140 134 Q142 145 130 140 L100 126 L72 141 Q60 146 62 133 L67 110 L46 92 Q35 81 50 79 L77 75 L92 51Z',
     'M46 90 L48 52 Q49 45 56 49 L79 66 Q99 57 122 66 L145 48 Q153 44 153 56 L155 88 Q174 123 138 137 Q99 153 61 135 Q33 120 46 90Z'
   ];
-  const toppings = [
-    ['솜사탕','꿀방울','민트별'],['딸기','생크림','초코칩'],
-    ['꿀방울','별가루','민트별'],['초코칩','딸기','생크림']
-  ];
+  const toppings=recipes.map(r=>r.toppings);
   const marks = {
     '솜사탕':'<path d="M-8 2 Q-11 -4 -6 -6 Q-2 -12 3 -7 Q10 -8 10 -2 Q13 4 6 7 Q-2 10 -8 2Z" fill="#fff5e6" stroke="#e1b7aa" stroke-width="1.8"/>',
     '꿀방울':'<path d="M0 -10 Q12 1 7 7 Q0 13 -7 7 Q-12 1 0 -10Z" fill="#efb844" stroke="#ac692f" stroke-width="1.8"/><path d="M-4 1 Q-5 4 -2 5" fill="none" stroke="#fff2a5" stroke-width="2" stroke-linecap="round"/>',
@@ -21,8 +18,10 @@
     '초코칩':'<path d="M0 -9 Q10 0 8 5 Q0 11 -8 5 Q-10 0 0 -9Z" fill="#875039" stroke="#623626" stroke-width="1.8"/>',
     '별가루':'<path d="M0 -10 L3 -4 L9 -3 L5 2 L6 9 L0 6 L-7 9 L-5 2 L-10 -3 L-3 -4Z" fill="#ffe28a" stroke="#bf8135" stroke-width="1.6"/>'
   };
+  Object.assign(marks,window.VArt.extraMarks);
   const points = [[72,83],[104,78],[132,89],[88,108],[119,116],[64,109],[100,132],[143,108],[84,68]];
   const raw = (id, toppingsOn) => {
+    if(id>=4)return window.VArt.finished(id,toppingsOn.map(t=>toppings[id].indexOf(t)));
     const shape = shapes[id];
     let decor = '';
     toppingsOn.forEach((t,i) => {
@@ -33,7 +32,7 @@
   };
   const starsMarkup = n => '<span class="mv-bake-stars" aria-label="'+n+'점 별">'+[1,2,3].map(i=>'<span class="'+(i<=n?'lit':'')+'">★</span>').join('')+'</span>';
   window.startBake = function(root, id, fx, onDone, reply=false) {
-    id = Math.max(0,Math.min(3,Number(id)||0));
+    id = Math.max(0,Math.min(names.length-1,Number(id)||0));
     const sound = typeof fx === 'function' ? fx : function(){};
     let active=true, done=false, phase=0, knead=0, decor=[], score=1, raf=0, began=0, dragging=null, lastX=0, lastY=0, lastSound=0;
     const cleanFrame=()=>{ if(raf) cancelAnimationFrame(raf); raf=0; };
@@ -115,7 +114,7 @@
       raf=requestAnimationFrame(tick);
     }
     function result() {
-      const art=window.VArt&&typeof window.VArt.bun==='function'?window.VArt.bun(id):raw(id,decor);
+      const art=id>=4?raw(id,decor):window.VArt.bun(id);
       layout(3,'노릇노릇 완성!',score===3?(reply?'별에 딱 맞춰 구웠어요! 친구에게 보내요.':'별에 딱 맞춰 구웠어요! 손님에게 건네요.'):'맛있는 빵이 나왔어요. 다시 구워도 좋아요.',
         '<div class="mv-bake-board mv-bake-finished">'+art+'</div>'+starsMarkup(score),
         btn('다시 굽기','data-retry')+btn(reply?'친구에게 답장빵 건네기':'손님에게 주기','data-give data-focus'));

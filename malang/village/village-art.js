@@ -97,12 +97,82 @@
     }
     return wrap('0 0 160 160',defs,s);
   }
+  // Shared recipes keep the shop, baking board and gift viewer in agreement.
+  const recipes = [
+    ['구름토끼빵','밀가루',0,['솜사탕','꿀방울','민트별']],
+    ['딸기하트빵','딸기',3,['딸기','생크림','초코칩']],
+    ['별꿀빵','별꿀',7,['꿀방울','별가루','민트별']],
+    ['초코고양이빵','초콜릿',10,['초코칩','딸기','생크림']],
+    ['달빛크루아상','버터',5,['버터조각','꿀방울','별가루']],
+    ['포도구름빵','포도',6,['포도알','솜사탕','민트별']],
+    ['말차거북빵','말차',8,['말차잎','초코칩','별가루']],
+    ['레몬조개빵','레몬',10,['레몬조각','생크림','꿀방울']],
+    ['복숭아꽃빵','복숭아',12,['복숭아꽃','딸기','솜사탕']],
+    ['블루베리소용돌이빵','블루베리',14,['블루베리알','민트별','생크림']],
+    ['단호박버섯빵','단호박',16,['호박씨','꿀방울','초코칩']],
+    ['무지개롤빵','무지개슈가',18,['무지개설탕','별가루','딸기']]
+  ].map(([name,ingredient,price,toppings])=>({name,ingredient,price,toppings}));
+  const extraMarks = {
+    '버터조각':path('M-9 -3 L3 -9 L10 -5 L10 4 L-2 10 L-9 5Z','#ffdc78')+path('M-9 -3 L-2 2 L10 -5 M-2 2 V10','none'),
+    '포도알':circle(-4,-3,5,'#996cb6')+circle(4,-4,5,'#b48bd0')+circle(0,4,5,'#8054a3')+path('M0 -9 q2 -4 5 -3','none'),
+    '말차잎':path('M-9 7 Q-10 -5 9 -9 Q10 7 -9 7Z','#75ab72')+path('M-8 7 L7 -7 M-3 2 l-1 -5 M1 -2 l5 0','none'),
+    '레몬조각':path('M-10 4 Q-7 -10 9 -7 Q10 7 -10 4Z','#f8d854')+path('M-6 2 L6 -4 M0 -1 l-1 -5 M1 -1 l5 3','none'),
+    '복숭아꽃':path('M0 -7 Q-8 -13 -8 -5 Q-15 -2 -8 3 Q-9 11 -1 7 Q5 13 8 5 Q15 1 8 -4 Q8 -12 0 -7Z','#f2a7a1')+circle(0,0,3,'#f5ce6e'),
+    '블루베리알':circle(-4,1,6,'#687cb8')+circle(5,-3,6,'#8796ca')+path('M2 -5 l3 2 3 -2 M-7 -1 l3 2 3 -2','none'),
+    '호박씨':path('M-9 1 Q-3 -9 9 -3 Q5 8 -9 1Z','#91b47a')+path('M-6 1 L6 -2','none'),
+    '무지개설탕':path('M-9 -5 l5 -3 4 5 -5 4Z','#ed827e')+path('M-1 -8 l5 -2 4 5 -5 4Z','#8cb8dc')+path('M-4 3 l5 -3 4 5 -5 4Z','#9bc58f')+path('M5 1 l4 -2 3 4 -4 4Z','#e8bb65')
+  };
+  function newBun(id,p) {
+    let s='';
+    switch(id) {
+      case 4:
+        s+=path('M16 71 Q22 44 48 38 Q65 27 83 37 Q110 42 113 71 Q100 65 91 74 Q74 95 64 97 Q48 95 35 77 Q25 69 16 76Z',p('gold'));
+        s+=path('M36 46 Q32 58 42 78 M49 39 Q46 63 60 91 M69 34 Q64 62 73 89 M88 40 Q78 56 91 74 M104 51 Q94 58 99 69','none','stroke="#b57745" stroke-width="2.2"'); break;
+      case 5:
+        s+=path('M23 76 Q10 65 22 53 Q27 44 41 47 Q45 32 61 35 Q76 26 87 40 Q106 39 110 53 Q120 67 104 80 Q85 96 62 96 Q37 97 23 76Z',p('lilac'));
+        for(const [x,y] of [[36,60],[52,49],[67,45],[82,51],[97,61],[49,69],[66,65],[82,73],[63,83]])s+=circle(x,y,8,p('lilac'),'stroke="#8666a5" stroke-width="1.2"');break;
+      case 6:
+        s+=path('M19 75 Q19 61 35 61 Q46 42 69 42 Q94 44 103 64 Q115 65 117 75 Q115 86 103 86 L95 94 L85 90 L45 93 L34 90 Q19 92 19 75Z',p('mint'));
+        s+=path('M33 74 Q38 42 68 39 Q94 42 102 74 Q73 89 33 74Z',p('mint'));
+        s+=path('M53 52 l17 -7 15 11 -5 14 -21 1 -9 -9Z M33 74 l17 -12 M59 71 l-7 10 M80 70 l14 8','none','stroke="#4d8b72"');s+=circle(108,72,2.5,ink);break;
+      case 7:
+        s+=path('M19 75 Q25 42 62 35 Q99 40 111 72 Q102 91 67 99 Q32 94 19 75Z',p('gold'));
+        s+=path('M23 72 Q34 43 62 39 Q88 42 105 72 Q84 88 65 91 Q40 90 23 72Z','#f9df77');
+        for(const x of [35,48,63,78,91])s+=path('M64 90 Q'+x+' 66 '+x+' 49','none','stroke="#cba44b" stroke-width="1.8"');break;
+      case 8:
+        for(let i=0;i<5;i++){const a=i*Math.PI*2/5;s+=ellipse(64+23*Math.sin(a),64+23*Math.cos(a),16,17,p('rose'),'stroke="#a85d55"');}
+        s+=circle(64,64,15,p('gold'));s+=sparkles(56,56,.55);break;
+      case 9:
+        s+=path('M19 71 Q17 44 43 37 Q65 25 90 39 Q111 52 109 73 Q107 98 76 101 Q41 108 24 89Z',p('lilac'));
+        s+=path('M92 75 C88 95 42 97 33 72 C22 46 67 35 88 53 C108 70 75 90 56 78 C42 69 54 55 68 57 Q83 59 75 70 Q69 76 61 68','none','stroke="#79569c" stroke-width="4"');
+        s+=path('M36 51 q13 -13 31 -10','none','stroke="#e8d4f4" stroke-width="3"');break;
+      case 10:
+        s+=path('M52 64 L79 64 L85 94 Q70 103 48 94Z',p('milk'));
+        s+=path('M15 68 Q22 34 63 30 Q105 32 114 68 Q94 79 65 77 Q29 79 15 68Z',p('gold'));
+        for(const [x,y] of [[38,59],[59,43],[82,52],[97,65]])s+=ellipse(x,y,5,3,'#ffda8b','stroke="none"');break;
+      case 11:
+        s+=path('M20 68 Q21 43 44 37 L90 37 Q111 41 113 66 Q116 91 94 99 L45 101 Q19 98 20 68Z',p('gold'));
+        for(const [x,c] of [[30,'#e994a0'],[45,'#e9af67'],[60,'#e5d16e'],[75,'#83bc9c'],[90,'#9992cb']])s+=path('M'+x+' 44 q15 20 1 50 l8 0 q15 -26 0 -50Z',c,'stroke="none"');break;
+    }
+    return s;
+  }
+  function finished(id,tops) {
+    const svg=bun(id), recipe=recipes[id]||recipes[0];
+    const positions=[[35,64],[64,57],[93,68]];
+    const marks=(tops||[0,1,2]).map((n,i)=>{
+      const [x,y]=positions[i]||positions[0],mark=extraMarks[recipe.toppings[n]];
+      return mark?group(mark,`translate(${x} ${y}) scale(.75)`):'';
+    }).join('');
+    return svg.replace('</svg>',marks+'</svg>');
+  }
   // Four small bakery illustrations, sharing the same lighting and linework.
   function bun(id) {
-    id=pick(id,4);
+    id=pick(id,recipes.length);
     const {defs,p}=paints();
     let s=ellipse(64,105,47,10,'#71463b','stroke="none" opacity=".18"');
-    if(id===0) {
+    if(id>=4) {
+      s+=newBun(id,p);
+    } else if(id===0) {
       s+=path('M39 65 Q29 42 36 24 Q40 15 47 20 Q56 24 57 50 Q59 31 67 23 Q75 18 80 25 Q88 36 77 60Z',p('milk'));
       s+=path('M43 28 q-3 13 5 29 M73 29 q-6 11 -7 23','none','stroke="#e8a39a" stroke-width="4"');
       s+=path('M21 75 Q24 56 43 53 Q58 48 75 54 Q96 55 105 73 Q114 93 94 101 Q77 109 50 105 Q26 102 20 89 Q17 82 21 75Z',p('milk'));
@@ -284,5 +354,5 @@
     }
     return wrap('0 0 360 215',defs,s);
   }
-  root.VArt = Object.freeze({chef,bun,shop});
+  root.VArt = Object.freeze({chef,bun,shop,recipes,extraMarks,finished});
 })(typeof window !== 'undefined' ? window : globalThis);

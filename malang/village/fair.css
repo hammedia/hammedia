@@ -1,0 +1,21 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 28%,#59417d,transparent 60%),linear-gradient(#191733,#332b5a);color:#fff6dd;font:600 15px/1.45 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;word-break:keep-all}button,a,input{font:inherit;color:inherit;touch-action:manipulation}button,a{border:0;text-decoration:none;cursor:pointer}button{background:none}button:active{transform:translateY(2px)}button:disabled{opacity:.6}button:focus-visible,a:focus-visible{outline:3px solid #7ee7dc}
+#fair{max-width:490px;margin:auto;padding:env(safe-area-inset-top) 12px calc(14px + env(safe-area-inset-bottom))}
+#fair>header,.fair-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:6px;text-align:center}#fair>header b{font-size:21px;line-height:1.15}#fair>header small{display:block;color:#ffda87;font-size:12px}#door,#music,.fair-back{border-radius:50%;border:1px solid #ffffff4a;font-size:24px;background:#1b143961;display:grid;place-items:center;width:41px;height:41px;line-height:1}
+#fair.playing>header{display:none}#fair.playing{padding-left:6px;padding-right:6px}#stage{text-align:center}
+.fair-marquee{position:relative;padding:18px 4px 10px;background:radial-gradient(circle at 90% 36%,#fff7c4 0 24px,#f6c36870 25px,transparent 32px);border-top:1px solid #95779e}
+.fair-marquee:before{content:"";position:absolute;inset:-6px 0 auto;height:14px;background:radial-gradient(circle,#ffd799 4px,transparent 5px) 0 0/28px 14px;filter:drop-shadow(0 0 5px #ffb065)}
+.fair-marquee h1{margin:5px 0;font-size:clamp(21px,5vw,26px);text-shadow:0 3px 0 #593455}.fair-marquee p,.fair-sub{font-size:14px;margin:4px 0 12px;color:#efe4ff}
+.fair-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 10px}
+.fair-card{border-radius:22px 22px 18px 18px;padding:0 3px 12px;background:linear-gradient(140deg,var(--light),var(--tint));color:#4c2635;box-shadow:0 5px 0 var(--shadow),inset 0 0 0 2px #fff6;border:0;overflow:hidden}
+.fair-card:before{content:"";display:block;margin:0 -3px;height:15px;background:repeating-linear-gradient(90deg,var(--shadow) 0 10%,#fff0cf 10% 20%);border-radius:0 0 10px 10px;box-shadow:0 3px #4a263126}
+.fair-card svg{display:block;margin:5px auto 2px;width:100%;height:clamp(68px,13vh,115px);filter:drop-shadow(0 5px 0 #73382924)}
+.fair-card b{font-size:clamp(16px,4.5vw,21px);display:block;letter-spacing:-.5px}.fair-card span{display:block;font-size:12px}
+.fair-row,.fair-btn{display:flex;align-items:center;justify-content:center;width:100%;gap:6px;margin:10px 0;padding:13px 8px;border-radius:16px;background:#ffffff14;color:#fff1da;border:1px solid #ffffff38;font-weight:800}
+.fair-btn{background:#ffce72;color:#482536;box-shadow:0 4px #da794d;border:0;margin:14px 0;font-size:17px}.fair-links{display:flex;gap:8px;margin-top:10px}.fair-links>*{flex:1;font-size:14px}
+.fair-panel{background:#30224de8;border:1px solid #e4beff50;border-radius:24px;padding:16px 18px;box-shadow:0 7px #140e3040;margin:8px 0}
+.fair-panel h1,.fair-panel h2{margin:4px 0;color:#ffe6a4}.fair-panel p{margin:8px 0}.fair-panel input{display:block;width:100%;color:#41304e;background:#fff8df;border:0;padding:10px;border-radius:8px;font-size:13px}
+.fair-qr{margin:auto;background:white;padding:7px;border-radius:16px;width:min(195px,80%)}.fair-qr svg{display:block;width:100%;height:auto}
+.fair-icon{max-width:180px;display:block;margin:0 auto}.fair-clock{font-size:23px;color:#ffdc79;min-width:54px}.fair-bar{padding:6px 4px;font-size:14px}.fair-bar b{font-size:19px}.fair-bar span{white-space:nowrap}.fair-back{font-size:18px;width:35px;height:35px}
+#playfield{position:relative;width:100%;height:clamp(460px,calc(100dvh - 74px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),720px);max-width:440px;margin:auto}
+#notice{font-size:14px;text-align:center;color:#ffdf94;margin:8px 0}.fair-huge{font-size:68px;font-weight:900;color:#ffda87}.fair-mark{color:#ffdc8b}
+@media(max-width:355px){#fair{padding-left:7px;padding-right:7px}.fair-marquee{background:none}.fair-panel{padding:12px}.fair-card span{font-size:11px}.fair-bar{font-size:12px}}

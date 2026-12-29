@@ -757,6 +757,8 @@ body:has(#moon[open]){overflow:hidden}
 .bakery-top{display:flex;align-items:center;gap:8px;text-align:left;width:92%;min-height:50px;margin-bottom:12px}
 .bakery-top>svg{width:37px;height:37px;filter:drop-shadow(0 0 9px #ffb34877)}
 .bakery-top small{display:block;color:#ffcf87;font-size:12px;letter-spacing:.15em;margin-bottom:2px}
+#moon .m-four{display:block;text-align:center;background:linear-gradient(125deg,#ffe8ac,#ffb46d);color:#623142;padding:8px 2px;margin:0 0 14px;border-radius:18px;text-decoration:none;box-shadow:0 4px #ad5360}
+#moon .m-four b{display:block;font-size:17px}#moon .m-four span{display:block;font-size:12px;margin-top:2px}
 .bakery-top small.credit-by,#moon .m-head .credit-by{display:block;color:#ffda94;font-size:13px;font-weight:800;letter-spacing:0;line-height:1.2}
 .bakery-top>div{flex:1}
 #moon .bakery-top h2{font-weight:900;font-size:clamp(19px,5.9vw,27px)}
@@ -1789,6 +1791,7 @@ function marketHome(){
  const roof=box('380 41','<path fill="#722d4d" d="M0 0H380V26H0Z"/>'+Array.from({length:12},(_,i)=>`<path d="M${i*32-2} 0h32v20a16 16 0 0 1-32 0z" fill="${i%2?'#ffe3ae':'#fa8272'}"/>`).join(''),'m-canopy').replace('viewBox=','preserveAspectRatio="none" viewBox=')
  const hasMemory=data.night?.day===today()
  show('달빛 야시장',`<p class="m-line">오늘은 어느 가게부터 가 볼까?</p>
+ ${/^https?:$/.test(location.protocol)?'<a class="m-four" href="/malang/village/fair.html?play=4'+MalangCredit.suffix(friendCredit)+'"><b>친구랑 놀기　›</b><span>탕후루 · 타코야키 · 인형 뽑기 · 빵! 잡았다</span></a>':''}
  <button class="m-booth m-bake" data-stall="0">${roof}${bakingSign()}<strong>달빛 빵집</strong><small>꾹꾹 반죽해 손님에게!</small><span class="m-go">빵 만들기　›</span></button>
  <div class="m-stalls">
  <button class="m-booth m-pond" data-stall="1"><strong>별빛 낚시</strong><small>${market.best[1]?'최고 '+'★'.repeat(market.best[1]):'물고기를 낚아 봐!'}</small>${fishSign()}</button>

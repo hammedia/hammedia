@@ -113,3 +113,5 @@
 @media (prefers-reduced-motion:reduce) {
   .mv-bake *, .mv-bake *::before, .mv-bake *::after { animation:none !important; transition:none !important; }
 }
+.mv-bake .mv-bake-toppings button{min-height:44px}
+.mv-bake .mv-bake-toppings button span{overflow-wrap:anywhere}
