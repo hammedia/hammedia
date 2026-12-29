@@ -1,18 +1,56 @@
 'use strict';
 const $=s=>document.querySelector(s), app=$('#app'), dlg=$('#dialog'), A=window.VArt;
-const creditTools=window.MalangCredit||{read:async()=>null,suffix:(_credit,route='')=>route?'#'+route:''};
+// Older cached pages do not have the credit elements or the credit script.
+const legacyCreditMarkup=!$('#brandSubtitle');
+const subtitle=$('#brandSubtitle')||$('.brand small')||document.createElement('small');
+subtitle.id='brandSubtitle';
+if(!subtitle.isConnected)($('.brand span:last-child')||$('.brand')||app.parentElement||document.body).append(subtitle);
+if(!$('#creditName')){
+  const details=document.createElement('details'),summary=document.createElement('summary');
+  details.className='maker-credit';
+  const star=document.createElement('span'),name=document.createElement('span'),idea=document.createElement('p');
+  star.className='credit-star';star.setAttribute('aria-hidden','true');star.textContent='✦';
+  name.id='creditName';idea.id='creditIdea';
+  idea.textContent='내 제빵사부터 꾸미고, 빵을 팔아 새 재료를 사는 아이디어를 더했어요.';
+  summary.append(star,name);details.append(summary,idea);app.insertAdjacentElement('afterend',details);
+}
+let footer=$('footer');
+if(!footer){footer=document.createElement('footer');(app.parentElement||document.body).append(footer)}
+for(const [id,route,label] of [['bakeryLink','bakery','빵집 · 친구 편지'],['marketLink','market','달빛 야시장']]){
+  const el=document.getElementById(id)||footer.querySelector('a[href$="#'+route+'"]')||document.createElement('a');
+  el.id=id;
+  if(!el.isConnected){el.href='/malang/bakery/#'+route;el.textContent=label;footer.append(el)}
+}
+if(legacyCreditMarkup){
+  const style=document.createElement('style');
+  style.textContent='.brand small.named-credit{font-size:12px;letter-spacing:-.02em;color:#884b38;line-height:1.25}.maker-credit{width:fit-content;max-width:100%;margin:15px auto 0;color:#77513b;font-size:13px}.maker-credit summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;border:1px solid #e5c39f;border-radius:20px;padding:6px 10px;background:#fff7e5;font-weight:700}.maker-credit summary::after{content:"⌄"}.maker-credit[open] summary::after{content:"⌃"}.maker-credit p{padding:8px 10px 2px;line-height:1.5}.credit-star{color:#a76b28}';
+  document.head.append(style);
+}
+const fallbackCredit={read:async()=>null,suffix:(_credit,route='')=>route?'#'+route:''};
+let creditTools=window.MalangCredit||fallbackCredit;
+const creditScriptBase=document.currentScript?.src||location.href;
+const creditToolsReady=window.MalangCredit?Promise.resolve(creditTools):new Promise(resolve=>{
+  const script=document.createElement('script');
+  const finish=()=>{clearTimeout(timer);creditTools=window.MalangCredit||fallbackCredit;resolve(creditTools)};
+  const timer=setTimeout(finish,5000);
+  script.onload=finish;script.onerror=finish;
+  try{
+    script.src=new URL('./credit.js?v=3',creditScriptBase).href;
+    document.head.append(script);
+  }catch{finish()}
+});
 let credit=null,creditVersion=0,creditReady;
 function showCredit(){
   $('#brandSubtitle').textContent=credit?'기획 참여 '+credit.name:'MOONLIGHT BAKERY';
   $('#brandSubtitle').classList.toggle('named-credit',!!credit);
   $('#creditName').textContent=credit?'어떤 아이디어를 냈을까?':'기획 참여 · 어린이 기획자';
-  $('#bakeryLink').href='/malang/bakery/'+creditTools.suffix(credit,'bakery');
-  $('#marketLink').href='/malang/bakery/'+creditTools.suffix(credit,'market');
+  $('#bakeryLink').href='/malang/bakery/'+(credit?'?play=2':'')+creditTools.suffix(credit,'bakery');
+  $('#marketLink').href='/malang/bakery/'+(credit?'?play=2':'')+creditTools.suffix(credit,'market');
 }
 function refreshCredit(){
   const version=++creditVersion,hash=location.hash;
   credit=null;showCredit();
-  creditReady=creditTools.read(hash).then(next=>{
+  creditReady=creditToolsReady.then(tools=>tools.read(hash)).then(next=>{
     if(version===creditVersion&&hash===location.hash){credit=next;showCredit()}
   });
 }
@@ -37,7 +75,7 @@ window.addEventListener('pagehide',()=>{background=true;syncMusic();for(const a 
 function fx(k){if(state.buzz&&['dough','oven','stamp'].includes(k)){try{navigator.vibrate?.(k==='oven'?[15,25,20]:15)}catch{}}if(!state.sound)return;try{if(!sounds[k]){sounds[k]=new Audio('./audio/'+k+'.mp3');sounds[k].volume=.65}const a=sounds[k];a.currentTime=0;a.volume=.65;a.play().catch(()=>{})}catch{}}
 const art=(s,c='')=>'<div class="'+c+'">'+s+'</div>';
 function scene(look=state,guest=false){return '<section class="hero"><div class="scene">'+art(A.shop(look.theme,look.table,look.sign,look.tool),'shopart')+art(A.chef(look.face,look.hat,look.apron),'chef')+(guest?art(A.chef((state.turn+1)%3,1,1),'guest'):'')+'<span class="glow">✦ · ✧</span></div><div class="hero-caption"><span>☾ '+(look===state?'나의':'친구의')+' 달빛 빵집</span><span class="pill">'+(guest?'손님 도착':'별빛 마을')+'</span></div></section>'}
-function coin(){ $('#coins').innerHTML='<span class="coin-gold" aria-hidden="true">✦</span> '+state.coins;$('#coins').setAttribute('aria-label','내 코인 '+state.coins+'개') }
+function coin(){const el=$('#coins');if(!el)return;el.innerHTML='<span class="coin-gold" aria-hidden="true">✦</span> '+state.coins;el.setAttribute('aria-label','내 코인 '+state.coins+'개') }
 function bind(sel,fn){document.querySelectorAll(sel).forEach(el=>el.onclick=()=>fn(el))}
 function page(html){coin();app.innerHTML=html}
 function choice(k){return '<div class="choices">'+labels[k].map((n,i)=>'<button class="choice" data-k="'+k+'" data-i="'+i+'" aria-pressed="'+(state[k]===i)+'">'+(k==='face'||k==='hat'||k==='apron'?A.chef(k==='face'?i:state.face,k==='hat'?i:state.hat,k==='apron'?i:state.apron):'<span class="swatch" style="background:'+['#eaa27d','#94c9b0','#bd9cce'][i]+'"></span>')+n+'</button>').join('')+'</div>'}
@@ -89,7 +127,7 @@ function decode(raw){
  if(!/^(?:2[0-2]{7}[0-3][0-2]{3}\d{2}|1[0-2]{7}[0-3]\d{2})$/.test(s)||checksum(s.slice(0,-2))!==s.slice(-2))return null;
  const look={};keys.forEach((k,i)=>look[k]=+s[i+1]);return {...look,id:+s[8],tops:s[0]==='2'?[...s.slice(9,12)].map(Number):[0,1,2],code:s}
 }
-function link(code){return 'https://hammedia.co.kr/malang/village/?v=g'+Number(code).toString(36)+creditTools.suffix(credit)}
+function link(code){return 'https://hammedia.co.kr/malang/village/?v=g'+Number(code).toString(36)+(credit?'&play=2':'')+creditTools.suffix(credit)}
 function modal(html){dlg.innerHTML=html;if(!dlg.hasAttribute('open')){if(typeof dlg.showModal==='function')dlg.showModal();else{dlg.setAttribute('open','');dlg.classList.add('dialog-fallback')}}}
 function close(){if(typeof dlg.close==='function')dlg.close();else{dlg.removeAttribute('open');dlg.classList.remove('dialog-fallback')}}
 function copyFallback(field){field.focus();field.select();try{return document.execCommand('copy')}catch{return false}}
@@ -108,8 +146,8 @@ function restore(){
  $('#close').onclick=close;$('#openGift').onclick=async()=>{const raw=$('#paste').value,g=decode(raw);if(!g){$('#msg').textContent='링크를 찾을 수 없어요. 받은 링크나 문자를 다시 확인해 주세요.';return}try{const url=raw.match(/https?:\/\/[^\s]+/i);const incomingCredit=url&&await creditTools.read(new URL(url[0]).hash);if(incomingCredit){creditVersion++;credit=incomingCredit;showCredit()}}catch{}gift=g;close();showGift()}
 }
 function showGift(){if(!gift)return home();mode='gift';page('<div class="layout">'+scene(gift)+'<section class="panel result"><p class="eyebrow">친구가 보낸 빵집</p><h1>선물이 도착했어!</h1>'+art(bunArt(gift.id,gift.tops),'giftart')+'<p>친구의 '+breads[gift.id]+'</p><button class="primary" id="reply">답장빵 굽기　→</button><button class="secondary" id="own">내 빵집으로</button><p class="hint">친구의 가게를 구경해도 내 저장은 그대로예요.</p></section></div>');$('#reply').onclick=()=>{modal('<h2>어떤 답장빵을 구울까?</h2><div class="choices reply-choices">'+breads.map((n,i)=>'<button class="choice" data-reply="'+i+'">'+A.bun(i)+n+'</button>').join('')+'</div><button class="minor" id="close">닫기</button>');$('#close').onclick=close;bind('[data-reply]',el=>{const id=+el.dataset.reply;close();bake(id,true)})};$('#own').onclick=()=>{gift=null;clearGiftUrl();state.ready?home():choose()}}
-function clearGiftUrl(){try{if(location.search)history.replaceState(null,'',location.pathname+location.hash)}catch{}}
+function clearGiftUrl(){try{if(location.search)history.replaceState(null,'',location.pathname+(credit?'?play=2':'')+location.hash)}catch{}}
 function settings(){modal('<h2>소리와 진동</h2><label class="setting">배경 음악<input id="musicOn" type="checkbox" '+(state.music?'checked':'')+'></label><label class="setting">효과음<input id="soundOn" type="checkbox" '+(state.sound?'checked':'')+'></label><label class="setting">진동<input id="buzzOn" type="checkbox" '+(state.buzz?'checked':'')+'></label><p class="hint">진동은 지원하는 기기에서만 작동해요.</p><button class="primary" id="close">완료</button>');$('#musicOn').onchange=e=>{state.music=e.target.checked;save();syncMusic()};$('#soundOn').onchange=e=>{state.sound=e.target.checked;if(!state.sound)for(const a of Object.values(sounds))a.pause();save()};$('#buzzOn').onchange=e=>{state.buzz=e.target.checked;save()};$('#close').onclick=close}
-$('#settings').onclick=settings;$('#restore').onclick=restore;
-$('.brand').onclick=e=>{e.preventDefault();gift=null;clearGiftUrl();state.ready?home():choose()};
+if($('#settings'))$('#settings').onclick=settings;if($('#restore'))$('#restore').onclick=restore;
+if($('.brand'))$('.brand').onclick=e=>{e.preventDefault();gift=null;clearGiftUrl();state.ready?home():choose()};
 const incoming=decode(location.search);if(incoming){gift=incoming;showGift()}else {state.ready?home():choose();if(new URLSearchParams(location.search).has('v'))modal('<h2>선물 링크를 열 수 없어요</h2><p>친구가 보낸 링크나 문자를 붙여넣어 다시 열어 줘.</p><button class="primary" id="recover">받은 링크 붙여넣기</button><button class="minor" id="dismiss">닫기</button>'),$('#recover').onclick=restore,$('#dismiss').onclick=close}
