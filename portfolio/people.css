@@ -1,0 +1,47 @@
+/* Portfolio introduction and film links */
+#about.section {
+  max-width: 1060px;
+  padding: clamp(26px, 5vw, 64px) clamp(20px, 4vw, 48px);
+  line-height: 1.55;
+  letter-spacing: -.022em;
+  color: var(--warm);
+}
+#hm-people {
+  font: 800 clamp(23px, 4vw, 38px)/1.2 var(--font);
+  letter-spacing: -.05em;
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+.hm-lead, .hm-watch { display: flex; align-items: center; gap: 16px; }
+.hm-lead img { width: clamp(76px, 10vw, 100px); height: auto; border-radius: 14px; }
+.hm-lead p { font-size: clamp(17px, 2.2vw, 23px); line-height: 1.42; }
+.hm-lead strong { display: block; font-weight: 800; margin-bottom: .18em; }
+.hm-life { margin: 16px 0 22px; max-width: 46em; color: var(--muted); }
+.hm-films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.hm-films article { border-top: 2px solid var(--sky); padding-top: 18px; }
+.hm-watch { color: inherit; text-decoration: none; }
+.hm-still { position: relative; width: 38%; flex: none; }
+.hm-still img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; border-radius: 12px; }
+.hm-watch strong { display: block; font-size: 1.2rem; line-height: 1.32; letter-spacing: -.04em; }
+.hm-play, .hm-crew a, .hm-films h3 a { color: var(--green); font-weight: 750; }
+.hm-play { display: inline-block; font-size: .92rem; margin-top: 6px; }
+.hm-watch:hover strong, .hm-watch:focus-visible strong { text-decoration: underline; }
+.hm-films h3 { font-size: 1rem; line-height: 1.45; margin: 15px 0 5px; letter-spacing: -.035em; }
+.hm-films p { color: var(--muted); font-size: .96rem; margin: 6px 0; }
+.hm-films .hm-numbers { font-weight: 750; color: var(--warm); }
+.hm-numbers time { display: block; color: var(--muted); font-size: .84rem; font-weight: 450; }
+.hm-crew { margin-top: 16px; border-top: 1px solid var(--line); padding: 12px 0 16px; }
+.hm-crew a { display: inline-block; padding: 9px 0; text-underline-offset: 4px; }
+.hm-crew p { font-size: .83rem; color: var(--muted); }
+.hm-story summary { cursor: pointer; padding: 12px 0; font-weight: 650; }
+.hm-story[open] summary { margin-bottom: 16px; }
+@media (max-width: 740px) {
+  .hm-films { grid-template-columns: 1fr; gap: 16px; }
+  .hm-watch strong { font-size: 1.1rem; }
+  .hm-watch { gap: 12px; }
+  .hm-still { width: 36%; }
+  .hm-life { font-size: .96rem; }
+}
+html:not(:lang(ko)) #about { scroll-margin-top: 74px; }
+.hm-films .hm-channel { display: inline-block; color: inherit; font-size: .9rem; text-underline-offset: 3px; }
+.hm-films article:last-child .hm-still img { aspect-ratio: 16/9; }

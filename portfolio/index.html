@@ -1476,6 +1476,7 @@
     .all-works-foot { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; justify-content: space-between; align-items: center; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
     @media (max-width: 640px) { .all-works { padding: 3.2rem 16px; } .works-grid, .works-more .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; } .works-group h3 { font-size: 1.15rem; } }
   </style>
+  <link rel="stylesheet" href="people.css">
 </head>
 <body>
 
@@ -1658,7 +1659,7 @@
       </div>
     </article>
     <article class="work-case is-tall" id="kim-case">
-      <a class="work-case-media" href="https://www.youtube.com/watch?v=sgVzKxMxCEM" target="_blank" rel="noopener noreferrer"><img src="https://img.youtube.com/vi/sgVzKxMxCEM/maxresdefault.jpg" width="1280" height="720" loading="lazy" alt="성형외과전문의 김종명 채널의 의료 정보 영상 썸네일"></a>
+      <a class="work-case-media" href="https://www.youtube.com/watch?v=sgVzKxMxCEM" target="_blank" rel="noopener noreferrer"><img src="https://i.ytimg.com/vi/sgVzKxMxCEM/maxres2.jpg" width="1280" height="720" loading="lazy" alt="성형외과전문의 김종명 채널의 의료 정보 영상 썸네일"></a>
       <div class="work-case-copy">
         <p class="project-type">클라이언트 유튜브 제작</p>
         <h3 class="work-case-title">의사의 전문 지식을 환자가 이해하는 영상으로</h3>
@@ -1672,8 +1673,41 @@
 </section>
 
 <!-- POSITIONING -->
-<section class="section fade-up" id="about">
-  <h2 class="sec-title">콘텐츠보다 먼저, 사람과 현장을 운영해왔습니다</h2>
+<section class="section" id="about" aria-labelledby="hm-people">
+  <h2 id="hm-people">햄미디어는 이런 사람들입니다</h2>
+  <div class="hm-lead">
+    <img width="100" height="125" src="assets/images/profile-hamdongmin.jpg" alt="카메라를 든 함동민">
+    <p><strong>햄미디어 함동민입니다.</strong> 손님이 자주 묻는 말에서 영상의 첫 장면을 찾습니다.</p>
+  </div>
+  <p class="hm-life">스타벅스에서 13년 3개월 동안 점장과 지역매니저, 사내 강사로 일했습니다. 올해의 매니저상과 올해의 지역 매니저상을 받았습니다.</p>
+  <div class="hm-films">
+    <article>
+      <a class="hm-watch" href="https://www.youtube.com/watch?v=T3UyLQLAloU" target="_blank" rel="noopener noreferrer" aria-label="우리끼리오디오 · We Are the World (Part 2/7) · 이 목소리, 누구였지? · 영상 보기">
+          <span class="hm-still"><img src="https://i.ytimg.com/vi/T3UyLQLAloU/sddefault.jpg" loading="lazy" width="320" height="180" alt=""></span>
+          <span><strong>이 목소리, 누구였지?</strong><span class="hm-play">영상 보기 ↗</span></span>
+        </a>
+      <h3>우리끼리오디오 · We Are the World (Part 2/7)</h3>
+      <p>노래하는 얼굴이 바뀔 때마다 가수 이름을 붙였습니다. 처음 보는 분도 끝까지 따라오실 수 있게요.</p>
+      <p class="hm-numbers">쇼츠 한 편 1,400만 회 · 구독자 55,700명<time datetime="2026-12-29">2026. 12. 29. 기준</time></p>
+      <p>12월 28일에는 음악과 오디오 이야기로 쇼츠 일곱 편을 올렸습니다.</p>
+    </article>
+    <article>
+      <a class="hm-watch" href="https://www.youtube.com/watch?v=sgVzKxMxCEM" target="_blank" rel="noopener noreferrer" aria-label="성형외과전문의 김종명 · 얼마나 아픈가요? · 영상 보기">
+          <span class="hm-still"><img src="https://i.ytimg.com/vi/sgVzKxMxCEM/maxres2.jpg" loading="lazy" width="320" height="180" alt=""></span>
+          <span><strong>얼마나 아픈가요?</strong><span class="hm-play">영상 보기 ↗</span></span>
+        </a>
+      <h3>성형외과전문의 김종명</h3>
+      <p>2025년 9월 ~ 2026년 7월<br><a class="hm-channel" href="https://www.youtube.com/@김종명원장" target="_blank" rel="noopener noreferrer">youtube.com/@김종명원장</a></p>
+      <p>채널을 열고 기획부터 촬영, 편집, 게시까지 맡았습니다. 촬영 전엔 질문지를 만들고 첫 장면엔 환자의 질문을 담았습니다. 의료 표현은 따로 검토했습니다.</p>
+    </article>
+  </div>
+  <div class="hm-crew">
+    <a href="/work/office-sitcom-intro/">일하는 모습 보기 →</a>
+    <p>햄미디어는 AI 동료들과 함께 매일 영상을 만듭니다.</p>
+  </div>
+  <details class="hm-story">
+    <summary>함동민의 이야기 더 읽기</summary>
+    <h2 class="sec-title">콘텐츠보다 먼저, 사람과 현장을 운영해왔습니다</h2>
 
   <div class="positioning-wrap">
     <div class="positioning-copy">
@@ -1687,6 +1721,7 @@
       <p>인천을 기반으로 기획, 촬영, 편집, 홈페이지 제작과 AI 업무 구조를 직접 다룹니다.</p>
     </div>
   </div>
+  </details>
 </section>
 
 <!-- WORK CATEGORIES -->

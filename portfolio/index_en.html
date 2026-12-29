@@ -1283,6 +1283,7 @@
     .works-feature .work-case-copy { min-width: 0; }
     @media (max-width: 640px) { .works-feature .work-case { grid-template-columns: 1fr; } .works-feature .work-case-media { aspect-ratio: 16 / 9; } }
   </style>
+  <link rel="stylesheet" href="people.css">
 </head>
 <body>
 
@@ -1428,8 +1429,41 @@
 </section>
 
 <!-- POSITIONING -->
-<section class="section fade-up" id="about">
-  <p class="sec-label">The Person Behind HAM MEDIA</p>
+<section class="section" id="about" aria-labelledby="hm-people">
+  <h2 id="hm-people">Meet HAM MEDIA</h2>
+  <div class="hm-lead">
+    <img width="100" height="125" src="assets/images/profile-hamdongmin.jpg" alt="Dongmin Ham with his camera">
+    <p><strong>I’m Dongmin Ham.</strong> I open a film with a question customers often ask.</p>
+  </div>
+  <p class="hm-life">I spent 13 years and 3 months at Starbucks Korea as a store manager, district manager and in-house trainer. I received the Manager of the Year and District Manager of the Year awards.</p>
+  <div class="hm-films">
+    <article>
+      <a class="hm-watch" href="https://www.youtube.com/watch?v=T3UyLQLAloU" target="_blank" rel="noopener noreferrer" aria-label="Ookkio · We Are the World (Part 2/7) · Whose voice is that? · Watch video">
+          <span class="hm-still"><img src="https://i.ytimg.com/vi/T3UyLQLAloU/sddefault.jpg" loading="lazy" width="320" height="180" alt=""></span>
+          <span><strong>Whose voice is that?</strong><span class="hm-play">Watch video ↗</span></span>
+        </a>
+      <h3>Ookkio · We Are the World (Part 2/7)</h3>
+      <p>Each time a new singer appeared, we added their name so even first-time viewers could follow the song.</p>
+      <p class="hm-numbers">14 million views on one Short · 55,700 subscribers<time datetime="2026-12-29">As of 29 Dec 2026</time></p>
+      <p>On 28 December we published seven Shorts about music and audio.</p>
+    </article>
+    <article>
+      <a class="hm-watch" href="https://www.youtube.com/watch?v=sgVzKxMxCEM" target="_blank" rel="noopener noreferrer" aria-label="Dr. Kim Jongmyung · Plastic Surgeon · How much does it hurt? · Watch video">
+          <span class="hm-still"><img src="https://i.ytimg.com/vi/sgVzKxMxCEM/maxres2.jpg" loading="lazy" width="320" height="180" alt=""></span>
+          <span><strong>How much does it hurt?</strong><span class="hm-play">Watch video ↗</span></span>
+        </a>
+      <h3>Dr. Kim Jongmyung · Plastic Surgeon</h3>
+      <p>September 2025 – July 2026<br><a class="hm-channel" href="https://www.youtube.com/@김종명원장" target="_blank" rel="noopener noreferrer">youtube.com/@김종명원장</a></p>
+      <p>We launched the channel, planned, filmed, edited and published the videos. We prepared questions before filming, opened with a patient’s question and reviewed the medical wording separately.</p>
+    </article>
+  </div>
+  <div class="hm-crew">
+    <a href="/work/office-sitcom-intro/">Watch us at work →</a>
+    <p>We make videos every day with our AI colleagues.</p>
+  </div>
+  <details class="hm-story">
+    <summary>More about Dongmin Ham</summary>
+    <p class="sec-label">The Person Behind HAM MEDIA</p>
   <h2 class="sec-title">Not scattered roles. One direction.</h2>
 
   <div class="positioning-wrap">
@@ -1443,6 +1477,7 @@
       <p>I turn field-tested operations into ways for people and AI to work together.</p>
     </div>
   </div>
+  </details>
 </section>
 
 <!-- CORE CAPABILITIES -->
@@ -1672,7 +1707,7 @@
       </div>
       <div class="video-wrap">
         <div class="video-embed" data-video-id="sgVzKxMxCEM">
-          <div class="video-thumb" style="background-image:url('https://img.youtube.com/vi/sgVzKxMxCEM/hqdefault.jpg')"></div>
+          <div class="video-thumb" style="background-image:url('https://i.ytimg.com/vi/sgVzKxMxCEM/maxres2.jpg')"></div>
           <button class="video-play" aria-label="Play video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
         </div>
       </div>
