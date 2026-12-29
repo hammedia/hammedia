@@ -3941,7 +3941,7 @@
   // Align direct essay links after the writing gallery above them has laid out.
   (() => {
     const essay = document.getElementById(location.hash.slice(1));
-    if (!essay?.matches(".star-new-essay") || window.matchMedia("(min-width: 761px)").matches) return;
+    if (!essay?.matches(".star-new-essay")) return;
     const pending = new AbortController();
     for (const event of ["pointerdown", "keydown", "wheel", "touchstart"]) {
       window.addEventListener(event, () => pending.abort(), { once: true, passive: true, signal: pending.signal });
