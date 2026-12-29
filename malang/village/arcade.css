@@ -98,3 +98,5 @@
 @media (prefers-reduced-motion:reduce) {
   .ma-arcade .ma-jaw-left, .ma-arcade .ma-jaw-right { transition:none; }
 }
+
+.ma-arcade .ma-slot[aria-pressed="true"] { outline:3px solid #26675d; border-radius:18px; background:#ffffe9ab; }

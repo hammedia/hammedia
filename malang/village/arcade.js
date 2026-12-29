@@ -201,8 +201,8 @@
     return life(ctx,el,()=>display(now()));
   }
   function room(ctx) {
-    let m=load(), chosen=-1;
-    const el=shell(ctx,`<div class="ma-heading"><b>내 방</b><span>인형을 골라 자리를 바꿔요. 시간 제한은 없어요.</span></div>
+    let m=load(), chosen=-1, source=-1;
+    const el=shell(ctx,`<div class="ma-heading"><b>내 방</b><span>인형을 누르고 옮길 자리를 눌러요.</span></div>
       <div class="ma-room-scene"><div class="ma-room-window">☾</div><div class="ma-shelves"></div></div>
       <div class="ma-room-controls"><div class="ma-room-colors"></div><p class="ma-room-status" role="status"></p><div class="ma-inventory"></div></div>`, 'ma-room');
     const shelves=el.querySelector('.ma-shelves'), inv=el.querySelector('.ma-inventory'), colors=el.querySelector('.ma-room-colors'), status=el.querySelector('.ma-room-status');
@@ -210,19 +210,30 @@
     function draw() {
       m=load(); el.querySelector('.ma-room-scene').style.setProperty('--wall',walls[m.wall]||walls[0]);
       el.querySelector('.ma-room-scene').style.setProperty('--floor',floors[m.floor]||floors[0]);
-      shelves.innerHTML=m.slots.map((id,i)=>`<button type="button" class="ma-slot" data-slot="${i}" aria-label="${i+1}번 자리">${id>=0&&id<27?toy(id):'<span>＋</span>'}</button>`).join('');
+      shelves.innerHTML=m.slots.map((id,i)=>`<button type="button" class="ma-slot" aria-pressed="${source===i}" data-slot="${i}" aria-label="${i+1}번 자리">${id>=0&&id<27?toy(id):'<span>＋</span>'}</button>`).join('');
       inv.innerHTML=Object.keys(m.toys).filter(k=>+k>=0&&+k<27&&m.toys[k]>0).map(k=>`<button type="button" class="ma-inv ${chosen===+k?'selected':''}" data-toy="${k}">${toy(+k)}<small>${esc(toyName(+k))} ×${m.toys[k]}</small></button>`).join('') || '<p>아직 인형이 없어요. 뽑기에서 인형을 데려와요!</p>';
       inv.innerHTML+=`<button type="button" class="ma-remove ${chosen===-2?'selected':''}" data-remove="1">자리 비우기</button>`;
       colors.innerHTML=['벽','바닥'].map((label,j)=>`<div><b>${label}</b>${(j?floors:walls).map((c,i)=>`<button type="button" class="ma-color" data-color="${j},${i}" style="--sw:${c}" aria-label="${label} 색 ${i+1}" aria-pressed="${(j?m.floor:m.wall)===i}"></button>`).join('')}</div>`).join('');
     }
     function click(e) {
       const b=e.target.closest('button'); if(!b) return;
-      if(b.dataset.toy!==undefined) {chosen=+b.dataset.toy; status.textContent='놓을 자리를 눌러요.'; fx(ctx,'tap'); draw();}
-      else if(b.dataset.remove!==undefined) {chosen=-2; status.textContent='비울 자리를 눌러요.'; draw();}
-      else if(b.dataset.slot!==undefined && chosen!==-1) {
-        const i=+b.dataset.slot, count=m.slots.filter((v,j)=>v===chosen&&j!==i).length;
-        if(chosen>=0 && count >= m.toys[chosen]) {status.textContent='이 인형은 모두 놓았어요. 다른 자리를 비워요.'; return;}
-        m.slots[i]=chosen===-2?-1:chosen; save(); status.textContent=chosen===-2?'자리를 비웠어요.':'인형을 놓았어요!'; fx(ctx,'paper'); draw();
+      if(b.dataset.toy!==undefined) {source=-1; chosen=+b.dataset.toy; status.textContent='놓을 자리를 눌러요.'; fx(ctx,'tap'); draw();}
+      else if(b.dataset.remove!==undefined) {source=-1; chosen=-2; status.textContent='비울 자리를 눌러요.'; draw();}
+      else if(b.dataset.slot!==undefined) {
+        const i=+b.dataset.slot;
+        if(chosen===-1) {
+          if(m.slots[i]===-1) {status.textContent='먼저 인형을 골라요.'; return;}
+          source=i; chosen=m.slots[i]; status.textContent='옮길 자리를 눌러요.'; fx(ctx,'tap'); draw(); return;
+        }
+        if(chosen===-2) {m.slots[i]=-1; status.textContent='자리를 비웠어요.';}
+        else {
+          const used=m.slots.filter(v=>v===chosen).length;
+          const from=source>=0 ? source : used>=m.toys[chosen] ? m.slots.indexOf(chosen) : -1;
+          if(from>=0) m.slots[from]=m.slots[i];
+          m.slots[i]=chosen;
+          status.textContent=from>=0?'인형을 옮겼어요!':'인형을 놓았어요!';
+        }
+        source=-1; chosen=-1; save(); fx(ctx,'paper'); draw();
       }
       else if(b.dataset.color!==undefined) {const [j,i]=b.dataset.color.split(',').map(Number); if(j) m.floor=i; else m.wall=i; save(); fx(ctx,'paper'); draw();}
     }
