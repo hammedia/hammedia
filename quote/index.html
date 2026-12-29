@@ -194,6 +194,19 @@
     const taskButtons = Array.from(taskOptions.querySelectorAll("button"));
     const optionalDetails = document.getElementById("quote-optional");
 
+    const soopbitFilm = /^work-soopbit-(sitcom|brand|product|making)$/.exec(new URLSearchParams(location.search).get("source"))?.[1];
+    if (soopbitFilm) {
+      const names = {sitcom:"대표님, 광고 어떠셨어요?", brand:"한 방울의 시간", product:"숲빛 제품편", making:"메이킹 필름"};
+      document.getElementById("form-title").textContent = "우리 제품 영상 제작 문의";
+      document.getElementById("inquiry-example").textContent = "제품 이름이나 판매 주소 중 하나와 답장받을 연락처만 적어 주세요.";
+      document.querySelector(".quote-form-intro .form-note").textContent = "원하는 장면이나 일정은 선택 항목에 덧붙일 수 있어요.";
+      const back = document.getElementById("inquiry-examples-link");
+      back.href = "/work/soopbit/#" + soopbitFilm;
+      back.textContent = "〈" + names[soopbitFilm] + "〉 다시 보기 →";
+      taskField.labels[0].lastChild.textContent = "제품 이름 또는 판매 주소 (필수)";
+      taskField.placeholder = "예: 수분 세럼 또는 제품 판매 페이지 주소";
+    }
+
     function updateTaskChoice() {
       taskButtons.forEach(button => {
         button.setAttribute("aria-pressed", String(taskField.value === button.dataset.example));
@@ -224,7 +237,7 @@
     document.addEventListener("DOMContentLoaded", () => {
       updateTaskChoice();
       optionalDetails.open = Array.from(optionalDetails.querySelectorAll("input, textarea")).some(field => field.value.trim());
-      taskOptions.hidden = ["field-home", "desk-home", "academy-room-change", "work-room-change"].includes(new URLSearchParams(location.search).get("source"));
+      taskOptions.hidden = !!soopbitFilm || ["field-home", "desk-home", "academy-room-change", "work-room-change"].includes(new URLSearchParams(location.search).get("source"));
     });
 
     const validatedFields = Array.from(form.querySelectorAll("[required], #q2, #q3, #q5"));
@@ -319,7 +332,7 @@
       const contextSource = window.HamStarContext?.source(baseSource) ?? baseSource;
       const isWorkSource = /^video-work-[A-Za-z0-9_-]{11}$/.test(baseSource || "");
       const retainOrigin = (bookExample ? "work-book-making" : null) || caseSource ||
-        (isWorkSource || ["day100-service", "day100-ending", "work-menu-guide", "work-room-change", "field-home","desk-home","field-wait","field-batch","field-last-order","field-badges","field-talks","field-photo","field-storage","field-slideshow","field-slow","field-crop","desk-menu", "desk-pickup", "desk-soldout", "desk-shoot", "desk-subtitle", "desk-interview", "desk-slides", "desk-run", "desk-teams", "desk-intro", "work-stop-class", "class-kit-ice", "class-kit-bingo", "class-kit-order", "class-kit-choice", "class-kit-taboo", "class-kit-pairs", "class-kit-draw", "class-kit-timer", "class-kit-feedback", "class-kit-exit", "class-kit-home", "work-last-save", "work-year-heart", "work-menu-guide-visit", "work-menu-guide-one-more", "work-three-shots", "shop-ai-diagnosis"].includes(baseSource) ? baseSource : null);
+        (isWorkSource || soopbitFilm || ["day100-service", "day100-ending", "work-menu-guide", "work-room-change", "field-home","desk-home","field-wait","field-batch","field-last-order","field-badges","field-talks","field-photo","field-storage","field-slideshow","field-slow","field-crop","desk-menu", "desk-pickup", "desk-soldout", "desk-shoot", "desk-subtitle", "desk-interview", "desk-slides", "desk-run", "desk-teams", "desk-intro", "work-stop-class", "class-kit-ice", "class-kit-bingo", "class-kit-order", "class-kit-choice", "class-kit-taboo", "class-kit-pairs", "class-kit-draw", "class-kit-timer", "class-kit-feedback", "class-kit-exit", "class-kit-home", "work-last-save", "work-year-heart", "work-menu-guide-visit", "work-menu-guide-one-more", "work-three-shots", "shop-ai-diagnosis"].includes(baseSource) ? baseSource : null);
       let inquirySource = retainOrigin && contextSource?.startsWith("star-platform|")
         ? retainOrigin + contextSource.slice("star-platform".length) : (bookExample ? "work-book-making" : contextSource);
       let diagnosisTag = "";
