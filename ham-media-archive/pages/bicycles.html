@@ -1744,6 +1744,7 @@
       <p class="bicycle-record-order">기록 순서로 읽습니다.</p>
 
       <div class="room-article-list" aria-label="자전거별 문장">
+        <a class="room-article-link" href="#bicycles-learning-turns" data-article-target="bicycles-learning-turns" data-homepage-date="2026-12-30" data-sort-order="32"><small>2024.06.02</small><strong>자전거</strong></a>
         <a class="room-article-link" href="#bicycles-tcr-2012" data-article-target="bicycles-tcr-2012" data-homepage-date="2026-12-30" data-sort-order="31"><small>2024.06.04</small><strong>자전거..</strong></a>
 <a class="room-article-link" href="#bicycles-terrace-parking-note" data-article-target="bicycles-terrace-parking-note" data-homepage-date="2026-09-30" data-sort-order="30"><strong>자전거 손님을 기다리던 테라스</strong></a>
         <button class="room-article-link" type="button" data-article-target="bicycle-trust-legs-note" data-homepage-date="2026-06-07" data-sort-order="1" aria-label="다리를 믿는 시간 읽기">
@@ -1755,6 +1756,17 @@
       </div>
 
       <div class="room-article-panels">
+        <article class="room-article-panel star-new-essay" id="bicycles-learning-turns" hidden>
+          <button class="room-article-back" type="button">문장</button>
+          <header><p class="room-card-meta">일상 · 함동민 · 2024년 6월 2일</p><h3>자전거</h3></header>
+          <div class="star-essay-copy">
+            <p>딸이 드디어 두발로 자전거를 탑니다 ㅎㅎ</p>
+            <p>저번주는 직진만 하고 이번엔 회전을 알려 주었죠.</p>
+            <p>다들 헬멧 안쓴다고 투덜거려서 한바탕 싸우고 극적으로 화해하고 다시 자전거 연습.</p>
+            <p>다른 사람들 아이까지 내가 상관할바는 아니지만 내 딸만큼은 헬멧 꼭 쓰고 두발을 타게 하고 싶어요.</p>
+            <p>같이 라이딩 하는 그날까지 ^^</p>
+          </div>
+        </article>
         <article class="room-article-panel star-new-essay" id="bicycles-tcr-2012" hidden>
           <button class="room-article-back" type="button">문장</button>
           <header><p class="room-card-meta">일상 · 함동민 · 2024년 6월 4일</p><h3>자전거..</h3></header>
@@ -2012,5 +2024,29 @@
 <script src="/assets/js/star-inquiry-context.js?v=20261112-source-preserve" defer></script>
 <script src="../assets/js/star-reference.js?v=20261024-home-map"></script>
 <script type="module" src="../assets/js/bicycle-terrace-experience.js?v=20261105-1"></script>
+<script>
+  // Align direct essay links after the gallery above them has laid out.
+  (() => {
+    const essay = document.getElementById(location.hash.slice(1));
+    if (!essay?.matches(".star-new-essay")) return;
+    const pending = new AbortController();
+    for (const event of ["pointerdown", "keydown", "wheel", "touchstart"]) {
+      window.addEventListener(event, () => pending.abort(), { once: true, passive: true, signal: pending.signal });
+    }
+    const align = () => {
+      if (!pending.signal.aborted && location.hash === "#" + essay.id && !essay.hidden) {
+        essay.scrollIntoView({ behavior: "instant", block: "start" });
+      }
+    };
+    window.addEventListener("load", () => {
+      if (pending.signal.aborted) return;
+      const layout = new ResizeObserver(align);
+      layout.observe(document.body);
+      pending.signal.addEventListener("abort", () => layout.disconnect(), { once: true });
+      requestAnimationFrame(align);
+      setTimeout(() => pending.abort(), 2500);
+    }, { once: true });
+  })();
+</script>
 </body>
 </html>
