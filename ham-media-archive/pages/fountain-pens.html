@@ -2474,6 +2474,9 @@
 <p>딸에게 줄 선물은 어제 교보문고에 들어서 구입한 고양이 노트패드 입니다 ㅎㅎ</p>
 <p>고양이와 강아지를 좋아하는 딸을 위해..</p>
 <p>엄청 비싼 노트패드였어요 ㅎㅎ</p>
+<p class="star-essay-date">두두오에 남긴 끝인사</p>
+<p>고양이와 강아지를 좋아하는 딸을 위해</p>
+<p>귀엽지요? 엄청 비쌌어요 ㅠㅠ 6,500원 ㅎㅎ</p>
 </div>
 </article>
 <article class="room-article-panel star-new-essay" id="fountain-sky-blue" hidden>
@@ -3934,5 +3937,22 @@
 <script src="/assets/js/star-inquiry-context.js?v=20261112-source-preserve" defer></script>
 <script src="../assets/js/star-reference.js?v=20261024-home-map"></script>
 <script type="module" src="../assets/js/fountain-writing-experience.js?v=20261105-record-links"></script>
+<script>
+  // Align direct essay links after the writing gallery above them has laid out.
+  (() => {
+    const essay = document.getElementById(location.hash.slice(1));
+    if (!essay?.matches(".star-new-essay") || window.matchMedia("(min-width: 761px)").matches) return;
+    const pending = new AbortController();
+    for (const event of ["pointerdown", "keydown", "wheel", "touchstart"]) {
+      window.addEventListener(event, () => pending.abort(), { once: true, passive: true, signal: pending.signal });
+    }
+    window.addEventListener("load", () => requestAnimationFrame(() => {
+      if (!pending.signal.aborted && location.hash === "#" + essay.id && !essay.hidden) {
+        essay.scrollIntoView({ behavior: "instant", block: "start" });
+      }
+      pending.abort();
+    }), { once: true });
+  })();
+</script>
 </body>
 </html>
