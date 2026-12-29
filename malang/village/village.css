@@ -2,3 +2,14 @@
 .bun-art{position:relative}dialog:not([open]){display:none}.dialog-fallback[open]{display:block;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:20;box-shadow:0 0 0 100vmax #49302177}
 .enter-sticky{position:sticky;bottom:max(10px,env(safe-area-inset-bottom));z-index:3}.choose-panel .tabs{margin:9px 0}.choose-panel .choices{margin:7px 0}.reply-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.reply-choices svg{max-width:75px}@media(max-width:719px){.shell{padding-top:10px}.top{margin-bottom:9px}.choose-panel{margin-top:12px;padding:13px}.choose-panel .choice svg{max-width:67px}.choose-panel .sub{margin:4px 0 7px}.choose-panel .eyebrow{margin:0 0 2px}.choose-panel h1{font-size:25px}.choose-panel .primary{margin-top:7px}.choose-panel .tabs button{padding:6px 10px;font-size:14px}}
 .coin-gold{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:linear-gradient(#ffe59d,#e5a84a);border:2px solid #bc8236;color:#965c23;font-size:12px;line-height:1;vertical-align:-2px}
+
+/* The credit follows the play area so the main action stays in place. */
+.maker-credit{width:fit-content;max-width:100%;margin:15px auto 0;color:#77513b;font-size:13px}
+.maker-credit summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;border:1px solid #e5c39f;border-radius:20px;padding:6px 10px;background:#fff7e5;font-weight:700}
+.maker-credit summary::-webkit-details-marker{display:none}
+.maker-credit summary::after{content:'⌄';font-size:15px;line-height:1;margin-left:2px}
+.maker-credit[open] summary::after{content:'⌃'}
+.maker-credit summary:focus-visible{outline:3px solid #258a79;outline-offset:3px}
+.credit-star{color:#a76b28}
+.maker-credit p{padding:8px 10px 2px;line-height:1.5;font-size:13px}
+.brand small.named-credit{font-size:12px;letter-spacing:-.02em;color:#884b38;line-height:1.25}

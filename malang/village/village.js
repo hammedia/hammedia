@@ -1,5 +1,27 @@
 'use strict';
 const $=s=>document.querySelector(s), app=$('#app'), dlg=$('#dialog'), A=window.VArt;
+const creditTools=window.MalangCredit||{read:async()=>null,suffix:(_credit,route='')=>route?'#'+route:''};
+let credit=null,creditVersion=0,creditReady;
+function showCredit(){
+  $('#brandSubtitle').textContent=credit?'기획 참여 '+credit.name:'MOONLIGHT BAKERY';
+  $('#brandSubtitle').classList.toggle('named-credit',!!credit);
+  $('#creditName').textContent=credit?'어떤 아이디어를 냈을까?':'기획 참여 · 어린이 기획자';
+  $('#bakeryLink').href='/malang/bakery/'+creditTools.suffix(credit,'bakery');
+  $('#marketLink').href='/malang/bakery/'+creditTools.suffix(credit,'market');
+}
+function refreshCredit(){
+  const version=++creditVersion,hash=location.hash;
+  credit=null;showCredit();
+  creditReady=creditTools.read(hash).then(next=>{
+    if(version===creditVersion&&hash===location.hash){credit=next;showCredit()}
+  });
+}
+refreshCredit();
+window.addEventListener('hashchange',refreshCredit);
+for(const id of ['#bakeryLink','#marketLink'])$(id).addEventListener('click',async e=>{
+  if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();const el=e.currentTarget;await creditReady;location.assign(el.href);
+});
 const breads=['구름토끼빵','딸기하트빵','별꿀빵','초코고양이빵'];
 const labels={face:['토끼','곰','고양이'],hat:['제빵사 모자','딸기 베레모','별 고깔'],apron:['산호','민트','보라'],theme:['크림 밤','딸기 밤','민트 밤'],table:['나무','딸기','민트'],sign:['달','하트','별'],tool:['나무 도구','딸기 도구','민트 도구']};
 const keys=Object.keys(labels), prices=[0,3,7,10], defaults=()=>({v:1,face:0,hat:0,apron:0,theme:0,table:0,sign:0,tool:0,coins:0,owned:[0],unlocked:[0],turn:0,next:null,last:null,ready:false,sound:true,buzz:true,music:true});
@@ -67,11 +89,12 @@ function decode(raw){
  if(!/^(?:2[0-2]{7}[0-3][0-2]{3}\d{2}|1[0-2]{7}[0-3]\d{2})$/.test(s)||checksum(s.slice(0,-2))!==s.slice(-2))return null;
  const look={};keys.forEach((k,i)=>look[k]=+s[i+1]);return {...look,id:+s[8],tops:s[0]==='2'?[...s.slice(9,12)].map(Number):[0,1,2],code:s}
 }
-function link(code){return 'https://hammedia.co.kr/malang/village/?v=g'+Number(code).toString(36)}
+function link(code){return 'https://hammedia.co.kr/malang/village/?v=g'+Number(code).toString(36)+creditTools.suffix(credit)}
 function modal(html){dlg.innerHTML=html;if(!dlg.hasAttribute('open')){if(typeof dlg.showModal==='function')dlg.showModal();else{dlg.setAttribute('open','');dlg.classList.add('dialog-fallback')}}}
 function close(){if(typeof dlg.close==='function')dlg.close();else{dlg.removeAttribute('open');dlg.classList.remove('dialog-fallback')}}
 function copyFallback(field){field.focus();field.select();try{return document.execCommand('copy')}catch{return false}}
-function share(id,reply=false,tops=[0,1,2]){
+async function share(id,reply=false,tops=[0,1,2]){
+ await creditReady;
  const url=link(encode(id,tops)),qr=typeof window.giftQR==='function';
  modal('<p class="eyebrow">♡ 친구에게 보내기</p><h2>'+(reply?'답장빵 선물':'빵집 선물')+'</h2>'+art(bunArt(id,tops),'giftart')+'<p>친구가 받은 링크를 톡 누르면 빵과 가게를 볼 수 있어요.</p><textarea id="sharetext" hidden readonly></textarea><button class="primary" id="native">친구에게 보내기</button><button class="secondary" id="copy">링크 복사</button>'+(qr?'<button class="secondary" id="qr">옆 친구에게 QR 보여주기</button><div id="qrbox" hidden></div>':'')+'<button class="minor" id="close">닫기</button><p class="status" id="msg" role="status"></p>');
  const field=$('#sharetext');field.value=url;$('#close').onclick=close;
@@ -82,7 +105,7 @@ function share(id,reply=false,tops=[0,1,2]){
 }
 function restore(){
  modal('<p class="eyebrow">친구의 선물</p><h2>선물이 안 열려?</h2><p class="sub">받은 링크나 메시지를 통째로 붙여넣어 줘. 예전 선물도 열 수 있어요.</p><textarea id="paste" class="field" rows="4" placeholder="받은 링크 또는 메시지"></textarea><button class="primary" id="openGift">선물 열기</button><button class="minor" id="close">닫기</button><p class="status" id="msg" role="status"></p>');
- $('#close').onclick=close;$('#openGift').onclick=()=>{const g=decode($('#paste').value);if(!g){$('#msg').textContent='링크를 찾을 수 없어요. 받은 링크나 메시지를 다시 확인해 주세요.';return}gift=g;close();showGift()}
+ $('#close').onclick=close;$('#openGift').onclick=async()=>{const raw=$('#paste').value,g=decode(raw);if(!g){$('#msg').textContent='링크를 찾을 수 없어요. 받은 링크나 문자를 다시 확인해 주세요.';return}try{const url=raw.match(/https?:\/\/[^\s]+/i);const incomingCredit=url&&await creditTools.read(new URL(url[0]).hash);if(incomingCredit){creditVersion++;credit=incomingCredit;showCredit()}}catch{}gift=g;close();showGift()}
 }
 function showGift(){if(!gift)return home();mode='gift';page('<div class="layout">'+scene(gift)+'<section class="panel result"><p class="eyebrow">친구가 보낸 빵집</p><h1>선물이 도착했어!</h1>'+art(bunArt(gift.id,gift.tops),'giftart')+'<p>친구의 '+breads[gift.id]+'</p><button class="primary" id="reply">답장빵 굽기　→</button><button class="secondary" id="own">내 빵집으로</button><p class="hint">친구의 가게를 구경해도 내 저장은 그대로예요.</p></section></div>');$('#reply').onclick=()=>{modal('<h2>어떤 답장빵을 구울까?</h2><div class="choices reply-choices">'+breads.map((n,i)=>'<button class="choice" data-reply="'+i+'">'+A.bun(i)+n+'</button>').join('')+'</div><button class="minor" id="close">닫기</button>');$('#close').onclick=close;bind('[data-reply]',el=>{const id=+el.dataset.reply;close();bake(id,true)})};$('#own').onclick=()=>{gift=null;clearGiftUrl();state.ready?home():choose()}}
 function clearGiftUrl(){try{if(location.search)history.replaceState(null,'',location.pathname+location.hash)}catch{}}

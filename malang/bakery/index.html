@@ -1694,6 +1694,57 @@ function lanterns(host, api) {
 }
 
 
+/* A URL fragment is a display hint, never a saved player profile. */
+(function(root){
+  'use strict';
+  const allowed='2789041781cc2c8cb21a5172783b2b019d156a1cde3c3c789c988fe3f5d1a175';
+  async function read(hash){
+    const m=String(hash||'').match(/^#(?:(?:bakery|market|workshop|b1-\d+-\d+-\d+-\d+)&)?p=([A-Za-z0-9_-]{12})$/);
+    if(!m||!root.crypto?.subtle)return null;
+    try{
+      const bytes=new TextEncoder().encode(m[1]);
+      const digest=await root.crypto.subtle.digest('SHA-256',bytes);
+      const hex=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+      if(hex!==allowed)return null;
+      const binary=atob(m[1].replace(/-/g,'+').replace(/_/g,'/'));
+      const name=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(binary,c=>c.charCodeAt(0)));
+      return {token:m[1],name};
+    }catch{return null}
+  }
+  function suffix(credit,route=''){
+    return credit ? '#'+(route?route+'&':'')+'p='+credit.token : (route?'#'+route:'');
+  }
+  root.MalangCredit={read,suffix};
+})(window);
+
+// Display credit is carried by a verified URL fragment and never saved in game data.
+let friendCredit=null,creditRequest=0
+async function refreshCredit(){
+ const request=++creditRequest,hash=location.hash
+ const credit=await MalangCredit.read(hash)
+ if(request!==creditRequest||hash!==location.hash)return false
+ friendCredit=credit
+ return true
+}
+function paintCredit(){
+ const label=$('#credits-dialog .credit-feature strong')
+ // The offline keepsake has its own signed credit card.
+ if(label&&!$('#credits-dialog .credit-sign'))label.textContent=friendCredit?'기획 참여 '+friendCredit.name:'어린이 기획자'
+ screen.querySelectorAll('[data-credit-by]').forEach(el=>{
+  el.textContent=friendCredit?'기획 참여 '+friendCredit.name:''
+ })
+}
+async function acceptGiftCredit(raw){
+ const match=raw.match(/https?:\/\/[^\s]+/i)
+ if(!match)return
+ try{
+  const credit=await MalangCredit.read(new URL(match[0]).hash)
+  if(!credit)return
+  ++creditRequest;friendCredit=credit
+  clearRoute();paintCredit()
+ }catch{}
+}
+
 const screen=document.createElement('dialog')
 screen.id='moon'
 screen.setAttribute('aria-labelledby','moon-title')
@@ -1718,7 +1769,8 @@ function show(title,html,back=leave){
  stop()
  screen.className=""
  exit=back
- screen.innerHTML=nightSky()+waterfront()+`<div class="m-head"><button class="m-round" data-back aria-label="${back===leave?'공방으로 돌아가기':'야시장으로 돌아가기'}"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19" stroke="#fff3da" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></button><h2 id="moon-title" tabindex="-1" autofocus>${title}</h2><button class="m-round" data-sound></button></div>`+html
+ screen.innerHTML=nightSky()+waterfront()+`<div class="m-head"><button class="m-round" data-back aria-label="${back===leave?'공방으로 돌아가기':'야시장으로 돌아가기'}"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19" stroke="#fff3da" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></button><div>${friendCredit?'<small class="credit-by" data-credit-by></small>':''}<h2 id="moon-title" tabindex="-1" autofocus>${title}</h2></div><button class="m-round" data-sound></button></div>`+html
+ paintCredit()
  const audio=screen.querySelector('[data-sound]')
  audio.setAttribute('aria-label','소리와 진동 설정')
  audio.innerHTML=icon('gear')
@@ -1839,6 +1891,7 @@ function linkFor(v){
  if(!/^https?:$/.test(location.protocol))return null;
  const u=new URL(location.href);u.search='';u.hash='';
  if(v)u.searchParams.set('bread',encode(v))
+ u.hash=MalangCredit.suffix(friendCredit)
  return u.href
 }
 // Parse fixed codes only. Never follow a pasted URL or render its text.
@@ -1933,8 +1986,8 @@ const nextOrder=()=>{
 let special=null
 function clearRoute(){
  const u=new URL(location.href)
- if(!u.hash&&!u.searchParams.has('bread'))return
- u.hash='';u.searchParams.delete('bread')
+ if(!u.hash&&!u.searchParams.has('bread')&&!friendCredit)return
+ u.hash=MalangCredit.suffix(friendCredit);u.searchParams.delete('bread')
  try{history.replaceState(null,'',u.href)}catch{}
 }
 function face(id,glad=false){
@@ -1945,10 +1998,11 @@ function page(title,html,back,cls='',receive=false){
  screen.className='shop '+cls
  exit=back||marketHome
  screen.innerHTML=`<div class="night-dots"></div><div class="bakery-top">${back?'<button class="orb" data-back aria-label="뒤로">'+icon('back')+'</button>':icon('moon')}
- <div><small>말랑공방</small><h2 id="moon-title" tabindex="-1" autofocus>${title}</h2></div>
+ <div><small ${friendCredit?'class="credit-by" data-credit-by':''}>말랑공방</small><h2 id="moon-title" tabindex="-1" autofocus>${title}</h2></div>
  ${receive?'<button id="enter" class="mail">'+icon('mail')+'선물 열기</button>':''}
  <button class="orb" id="settings" aria-label="소리와 진동 설정">${icon('gear')}</button></div>${html}
  <div class="fine">${!back&&linkFor()?'<button id="invite">친구 초대</button>':''}<button id="credits">만든 사람들</button>${canSave?'':'<span>이 창에서만 놀 수 있어요 · 저장 꺼짐</span>'}</div>`
+ paintCredit()
  if(find('#invite'))select('#invite',()=>invite(shop))
  if(back)select('[data-back]',back)
  select('#credits',()=>$('#credits-dialog').showModal())
@@ -2300,10 +2354,11 @@ function enter(error=''){
  <form><input aria-label="받은 링크 또는 메시지" placeholder="여기에 붙여 넣기" maxlength="2048" autocomplete="off" autocapitalize="off" spellcheck="false">
  <button type="submit" class="gold">선물 열기</button></form>
  <div role="status" id="status">${error}</div><button id="home" class="plain">빵집으로 돌아가기</button>`,shop)
- find('form').onsubmit=e=>{
+ find('form').onsubmit=async e=>{
   e.preventDefault()
   const v=readGift(find('input').value)
   if(!v){find('#status').textContent='받은 메시지 전체를 다시 붙여 넣어 줘!';return}
+  await acceptGiftCredit(find('input').value)
   clearRoute();fx('paper');gift(v)
  }
  select('#home',shop)
@@ -2373,14 +2428,17 @@ $('#help').onclick=()=>{
  openMix.onclick=settings
  modal.append(openMix)
 }
-function route(){
+async function route(){
  const hash=location.hash
- if(hash==='#market')return marketHome()
- if(hash==='#workshop')return leave()
- if(hash==='#bakery')return shop()
+ if(!await refreshCredit())return
+ paintCredit()
+ const destination=friendCredit?hash.split('&')[0].replace(/^#p=.*/,''):hash
+ if(destination==='#market')return marketHome()
+ if(destination==='#workshop')return leave()
+ if(destination==='#bakery')return shop()
  const params=new URLSearchParams(location.search)
- if(hash||params.has('bread')){
-  const v=decode(hash?hash.slice(1):params.get('bread'))
+ if(destination||params.has('bread')){
+  const v=decode(params.get('bread')||destination.slice(1))
   if(v)return gift(v)
   return enter('선물 주소를 다시 확인해 줘.')
  }
