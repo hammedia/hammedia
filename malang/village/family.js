@@ -46,7 +46,7 @@
   const hex12=x=>typeof x==='string'&&/^[0-9a-f]{12}$/.test(x);
   const token=x=>typeof x==='string'&&/^[0-9a-f]{48}$/.test(x);
   function gift(x){
-    return only(x,[...lookKeys,'id','tops','code'])&&look(x)&&bread(x.id)&&tops(x.tops)&&
+    return only(x,[...lookKeys,'id','tops','code','style'])&&opt(x,'style',n=>int(n,0,6))&&look(x)&&bread(x.id)&&tops(x.tops)&&
       typeof x.code==='string'&&/^(?:\d{11}|\d{14}|\d{15})$/.test(x.code);
   }
   function draft(x){
@@ -56,7 +56,11 @@
       opt(x,'gift',v=>v===null||gift(v))&&int(x.time,0,8640000000000000);
   }
   function village(x){
-    return only(x,['v',...lookKeys,'coins','owned','unlocked','turn','next','last','ready','sound','buzz','music','drafts','history'])&&
+    return only(x,['v',...lookKeys,'coins','owned','unlocked','turn','next','last','ready','sound','buzz','music','drafts','history','style','styles','quest','parcel','delivered','difficulty'])&&
+      opt(x,'style',n=>int(n,0,6))&&opt(x,'styles',v=>list(v,6,n=>int(n,1,6)))&&
+      ['quest','delivered'].every(k=>opt(x,k,n=>int(n,0,Number.MAX_SAFE_INTEGER)))&&
+      opt(x,'difficulty',k=>['easy','normal','hard'].includes(k))&&
+      opt(x,'parcel',v=>only(v,['id','tops','path'])&&bread(v.id)&&tops(v.tops)&&list(v.path,12,n=>int(n,0,24)))&&
       x.v===1&&look(x)&&opt(x,'coins',n=>int(n,0,Number.MAX_SAFE_INTEGER))&&
       opt(x,'turn',n=>int(n,0,Number.MAX_SAFE_INTEGER))&&
       ['owned','unlocked'].every(k=>opt(x,k,v=>list(v,12,bread)))&&

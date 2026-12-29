@@ -138,7 +138,7 @@
     offers.delete(t);if(mission?.token===t)mission=null;if(duel?.token===t)duel=null;
     save();page='list';sync();refresh();
   }
-  function urlFor(t){const u=new URL('./',location.href);u.search='?play=5';u.hash='friend='+t;return u.href}
+  function urlFor(t){const u=new URL('./',location.href);u.search='?play=6';u.hash='friend='+t;return u.href}
   function createInvite(){
     if(state.friends.length>=8){message='친구가 가득 찼어. 친구 한 명을 지우면 초대할 수 있어.';refresh();return}
     if(state.pending.length>=3){message='기다리는 초대가 많아. 하나를 취소해 줘.';refresh();return}
@@ -161,7 +161,7 @@
     else{mission={token:t,room:o.room,accepted:true,mine:0,theirs:0};page='mission'}
     packet(t,'accept',{to:f.id,room:o.room});offers.delete(t);message='';refresh();
   }
-  function gameUrl(){if(!duel?.accepted)return '';return './fair.html?play=5&game='+duel.game+'#'+(duel.host?'host=':'r=')+duel.room}
+  function gameUrl(){if(!duel?.accepted)return '';return './fair.html?play=6&game='+duel.game+'#'+(duel.host?'host=':'r=')+duel.room}
   function progress(){if(!mission?.accepted||mission.mine>=3)return;
     const f=friend(mission.token);if(!f)return;mission.mine++;packet(mission.token,'progress',{to:f.id,room:mission.room,n:mission.mine});refresh();
   }

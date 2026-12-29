@@ -122,6 +122,40 @@
     '호박씨':path('M-9 1 Q-3 -9 9 -3 Q5 8 -9 1Z','#91b47a')+path('M-6 1 L6 -2','none'),
     '무지개설탕':path('M-9 -5 l5 -3 4 5 -5 4Z','#ed827e')+path('M-1 -8 l5 -2 4 5 -5 4Z','#8cb8dc')+path('M-4 3 l5 -3 4 5 -5 4Z','#9bc58f')+path('M5 1 l4 -2 3 4 -4 4Z','#e8bb65')
   };
+  const baseMarks = {
+    '솜사탕':'<path d="M-8 2 Q-11 -4 -6 -6 Q-2 -12 3 -7 Q10 -8 10 -2 Q13 4 6 7 Q-2 10 -8 2Z" fill="#fff5e6" stroke="#e1b7aa" stroke-width="1.8"/>',
+    '꿀방울':'<path d="M0 -10 Q12 1 7 7 Q0 13 -7 7 Q-12 1 0 -10Z" fill="#efb844" stroke="#ac692f" stroke-width="1.8"/><path d="M-4 1 Q-5 4 -2 5" fill="none" stroke="#fff2a5" stroke-width="2" stroke-linecap="round"/>',
+    '민트별':'<path d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z" fill="#72c9ad" stroke="#428b75" stroke-width="1.6"/>',
+    '딸기':'<path d="M-8 -4 Q0 -10 8 -4 Q9 2 0 10 Q-9 3 -8 -4Z" fill="#f47b76" stroke="#b94e51" stroke-width="1.7"/><path d="M-6 -5 L0 -9 L6 -5 L0 -3Z" fill="#68ae80"/><path d="M-3 0 l1 2 M3 1 l-1 2" stroke="#ffe2a1" stroke-width="1.5" stroke-linecap="round"/>',
+    '생크림':'<path d="M-9 5 Q-11 1 -6 -2 Q-5 -6 0 -7 L3 -11 Q9 -5 6 -3 Q12 1 9 5 Q4 10 -5 8Z" fill="#fff8ed" stroke="#d9ad99" stroke-width="1.7"/>',
+    '초코칩':'<path d="M0 -9 Q10 0 8 5 Q0 11 -8 5 Q-10 0 0 -9Z" fill="#875039" stroke="#623626" stroke-width="1.8"/>',
+    '별가루':'<path d="M0 -10 L3 -4 L9 -3 L5 2 L6 9 L0 6 L-7 9 L-5 2 L-10 -3 L-3 -4Z" fill="#ffe28a" stroke="#bf8135" stroke-width="1.6"/>'
+  };
+  // Raw dough is pale and unbaked. Each recipe gets its own silhouette.
+  function dough(id,tops=[]) {
+    id=pick(id,recipes.length);
+    const outlines=[
+      'M31 77 Q23 59 32 46 Q42 39 51 57 Q59 52 68 55 Q72 39 82 43 Q91 51 83 66 Q109 70 108 89 Q102 104 65 105 Q26 104 22 90 Q19 83 31 77Z',
+      'M64 105 Q39 97 23 80 Q11 62 24 49 Q38 37 53 47 L64 56 Q77 42 92 46 Q111 49 111 65 Q112 82 94 92Z',
+      'M64 32 Q68 29 72 40 L82 54 L104 57 Q115 60 106 69 L92 82 L96 99 Q97 108 87 102 L64 93 L42 104 Q31 109 33 99 L37 82 L21 69 Q12 61 24 58 L47 54 L58 36Z',
+      'M24 64 L27 41 Q29 35 36 42 L49 52 Q65 45 81 52 L98 40 Q106 35 106 45 L108 65 Q116 80 106 94 Q94 105 64 106 Q31 104 22 91 Q16 79 24 64Z',
+      'M17 76 Q23 51 49 44 Q67 33 86 43 Q109 50 113 74 Q101 70 92 78 Q74 96 64 100 Q48 99 35 81 Q25 75 17 80Z',
+      'M23 78 Q10 68 22 56 Q27 47 41 51 Q45 36 61 39 Q76 30 87 44 Q106 43 110 56 Q120 70 104 83 Q85 98 62 99 Q37 100 23 78Z',
+      'M19 77 Q19 64 35 64 Q46 46 69 46 Q94 48 103 67 Q115 68 117 77 Q115 88 103 89 L95 96 L85 93 L45 96 L34 93 Q19 95 19 77Z',
+      'M19 77 Q25 47 62 40 Q99 45 111 74 Q102 93 67 101 Q32 96 19 77Z',
+      'M64 36 Q80 31 88 47 Q108 47 109 63 Q119 80 101 90 Q91 108 73 101 Q53 113 43 99 Q21 99 21 80 Q10 61 29 51 Q39 33 53 41Z',
+      'M19 74 Q17 48 43 42 Q65 30 90 44 Q111 55 109 76 Q107 99 76 103 Q41 109 24 92Z',
+      'M52 67 L79 67 L85 96 Q70 105 48 97Z M15 71 Q22 39 63 35 Q105 37 114 71 Q94 82 65 80 Q29 82 15 71Z',
+      'M20 71 Q21 48 44 43 L90 43 Q111 47 113 69 Q116 94 94 102 L45 104 Q19 101 20 71Z'
+    ];
+    const {defs}=paints();
+    let s=ellipse(64,106,48,8,'#805d44','stroke="none" opacity=".18"');
+    s+=path(outlines[id],'#edcca4','stroke="#a77f59" stroke-width="2"');
+    s+=path(outlines[id],'#f9e5c3','transform="translate(0 -3)" stroke="#b39069" stroke-width="1.3"');
+    s+=path('M36 65 Q45 55 58 56 M70 48 q6 -1 12 2','none','stroke="#fff1d8" stroke-width="3.5"');
+    for(const [x,y] of [[36,76],[47,89],[62,72],[78,85],[89,64],[95,84],[60,94]])s+=ellipse(x,y,1.6,.8,'#d8b991','stroke="none"');
+    return addToppings(wrap('0 0 128 128',defs,s),id,tops);
+  }
   function newBun(id,p) {
     let s='';
     switch(id) {
@@ -156,14 +190,25 @@
     }
     return s;
   }
-  function finished(id,tops) {
-    const svg=bun(id), recipe=recipes[id]||recipes[0];
-    const positions=[[35,64],[64,57],[93,68]];
-    const marks=(tops||[0,1,2]).map((n,i)=>{
-      const [x,y]=positions[i]||positions[0],mark=extraMarks[recipe.toppings[n]];
-      return mark?group(mark,`translate(${x} ${y}) scale(.75)`):'';
+  function addToppings(svg,id,tops) {
+    const recipe=recipes[id];
+    const positions=[
+      [[35,65],[64,61],[94,70]], [[35,58],[62,72],[92,58]],
+      [[51,56],[75,54],[64,79]], [[34,57],[64,51],[94,58]],
+      [[39,60],[64,49],[87,60]], [[37,61],[62,47],[94,61]],
+      [[41,66],[67,52],[91,66]], [[37,65],[64,49],[89,65]],
+      [[41,58],[65,53],[88,69]], [[35,65],[65,50],[92,67]],
+      [[37,57],[63,43],[90,57]], [[35,61],[64,51],[94,64]]
+    ][id];
+    const marks=(Array.isArray(tops)?tops:[0,1,2]).slice(0,3).map((n,i)=>{
+      const [x,y]=positions[i],mark=baseMarks[recipe.toppings[n]]||extraMarks[recipe.toppings[n]];
+      return mark?group(mark,`translate(${x} ${y}) rotate(${[-10,8,14][i]}) scale(.85)`,'data-topping="'+recipe.toppings[n]+'" stroke="#855740" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"'):'';
     }).join('');
     return svg.replace('</svg>',marks+'</svg>');
+  }
+  function finished(id,tops) {
+    id=pick(id,recipes.length);
+    return addToppings(bun(id),id,tops);
   }
   // Four small bakery illustrations, sharing the same lighting and linework.
   function bun(id) {
@@ -354,5 +399,5 @@
     }
     return wrap('0 0 360 215',defs,s);
   }
-  root.VArt = Object.freeze({chef,bun,shop,recipes,extraMarks,finished});
+  root.VArt = Object.freeze({chef,bun,shop,recipes,extraMarks,baseMarks,dough,finished});
 })(typeof window !== 'undefined' ? window : globalThis);

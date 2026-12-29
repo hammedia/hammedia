@@ -971,6 +971,8 @@ dialog.simple-dialog[open]{display:block;position:fixed;inset:0;z-index:100;max-
 #moon.simple-dialog[open]{height:100vh;max-height:100vh}
 #mix.simple-dialog[open],#credits-dialog.simple-dialog[open]{z-index:101}
 
+.heat.over span{background:#8d3749;color:#fff0d4}
+
 .cell.order-guide{outline:4px solid #fff4a5;outline-offset:2px;box-shadow:inset 0 0 0 4px #6c3b80,0 0 0 7px #694877}
 .guide-tag{position:absolute;z-index:2;left:50%;bottom:1%;transform:translateX(-50%);white-space:nowrap;background:#fff4a5;color:#442446;border:2px solid #684274;border-radius:12px;padding:2px 5px;font-size:clamp(11px,3vw,15px);font-weight:900;pointer-events:none}
 
@@ -2032,6 +2034,12 @@ function shop(){
 const lengths=['짧아','보통','길어']
 const earLabel=(side,v)=>(side==='l'?'왼쪽':'오른쪽')+' 귀 ↻ <span>지금 '+lengths[v[side]]+'</span>'
 function counter(v){
+ // Older saves may contain a failed or mismatched loaf awaiting service.
+ if(v.stage==='serve'&&((Number(v.stars)||1)<=1||(v!==special&&v.kind!==v.order))){
+  v.stage=v.kind!==v.order&&v!==special?'fill':'bake'
+  v.stars=0
+  save()
+ }
  const other=v===special, first=!other&&!market.visits[0]
  const name=friends[v.id][0],ask=breadNames[v.order],phase=v.stage
  const lead=other?v.reply?'답장으로 어떤 빵을 줄까?':'친구가 좋아할 빵을 만들자!':market.met.includes(v.id)?'나 또 왔어! '+ask+' 줘!': ['안녕! 구름토끼빵 한 입만!','딸기하트빵 하나 부탁해!','반짝이는 별꿀빵 하나 부탁해!'][v.id]
@@ -2095,23 +2103,37 @@ function counter(v){
  }
  if(phase==='bake'){
   const heat=find('.heat'),needle=find('.needle'),go=find('[data-action="oven"]')
-  let frame=0,last=0,elapsed=0,t=0,started=false,locked=false
-  const assist=first||reduced||other
+  let frame=0,last=0,elapsed=0,t=0,started=false,zone='early'
+  const duration=4800
+  function status(){
+   t=Math.min(1,elapsed/duration)
+   const next=t<.40?'early':t<=.68?'good':'late'
+   needle.style.left=(t*100)+'%'
+   heat.classList.toggle('ready',next==='good')
+   heat.classList.toggle('over',next==='late')
+   if(next!==zone){
+    zone=next
+    say(zone==='good'?'지금 꺼내면 노릇해!':zone==='late'?'너무 오래 구웠어!':'아직 설익었어. 별에 맞춰 꺼내 줘!')
+   }
+  }
   function tick(now){
    if(!document.hidden&&!$('dialog#mix[open]')&&!$('#credits-dialog[open]')){
-    if(last)elapsed+=Math.min(60,now-last)
-    // Hold the first oven at the star. Later orders pause there for
-    // a full beat, then give a second chance without a time limit.
-    const hold=market.visits[0]===1?1250:820
-    const pos=(elapsed-Math.min(hold,Math.max(0,elapsed-900)))/1800
-    t=assist?Math.min(.5,pos):pos>=1.5?.5:1-Math.abs(pos-1)
-    if(t>=.34&&t<=.66&&!locked){say('지금이야! 꺼내 줘!');locked=true}
-    if((t<.34||t>.66)&&locked){say('별에 닿을 때 꺼내 봐!');locked=false}
-    heat.classList.toggle('ready',locked)
-    needle.style.left=(t*100)+'%'
-    if((assist||pos>=1.5)&&t>=.5)return
+    if(last)elapsed+=Math.min(80,now-last)
+    status()
    }
-   last=now;frame=requestAnimationFrame(tick)
+   last=now
+   if(t<1)frame=requestAnimationFrame(tick)
+  }
+  function failed(reason){
+   v.stars=1
+   if(!other&&v.order!==v.kind)v.stage='fill'
+   save()
+   page('다시 구워 볼까?',`<section class="m-reward ticket-bun"><div class="m-cardrow">★☆☆ · 손님이 빵을 돌려줬어</div>
+    <strong>${reason}</strong><p>${other?'선물로 포장하지 못했어.':'손님이 주문을 취소했어.'} 별과 빵은 늘어나지 않아.</p></section>
+    <button class="gold" data-retry>같은 주문 다시 굽기</button>
+    <button class="plain" data-cancel>빵집으로 돌아가기</button>`,other?giftMenu:shop,'reward')
+   select('[data-retry]',()=>{v.stars=0;counter(v)})
+   select('[data-cancel]',other?giftMenu:shop)
   }
   go.onclick=()=>{
    if(!started){
@@ -2120,7 +2142,11 @@ function counter(v){
     find('.oven').classList.add('lit')
     frame=requestAnimationFrame(tick)
    }else{
-    v.stars=assist||locked?3:2
+    cancelAnimationFrame(frame)
+    if(t<.40)return failed('너무 일찍 꺼내서 설익었어.')
+    if(t>.68)return failed('너무 늦게 꺼내서 빵이 탔어.')
+    if(!other&&v.order!==v.kind)return failed('손님이 부탁한 빵과 달라.')
+    v.stars=t>=.48&&t<=.60?3:2
     touchFx('oven');advance('serve')
    }
   }

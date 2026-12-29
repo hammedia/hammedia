@@ -40,12 +40,12 @@ function setup(ctx,cls){
  return {root,sound,buzz,score,finish,onClick,loop};
 }
 function fruit(ctx){
- const g=setup(ctx,'ms-fruit'); let total=0,order=[],picked=[],stage=0,started=0,notice=''; let last=-1;
+ const g=setup(ctx,'ms-fruit'); let total=0,order=[],picked=[],stage=0,started=0,notice='';
  const rand=()=>Math.min(3,Math.floor(ctx.random()*4));
- function next(){order=Array.from({length:3},rand);picked=[];stage=0;notice='';render();}
+ function next(message=''){order=Array.from({length:3},rand);picked=[];stage=0;notice=message;render();}
  function render(){
  const coated=stage>0;
- g.root.innerHTML='<section class="ms-card"><div class="ms-kicker">✦ 달빛 야시장 · 과일 가게</div><h2>반짝 탕후루</h2><p class="ms-guide">'+(stage===0?'주문 순서대로 과일을 꼬치에 꽂아요.':stage===1?'설탕에 꼬치를 담가 반짝 코팅해요.':'움직이는 빛이 별에 닿을 때 바삭 깨요!')+'</p><div class="ms-order"><small>손님 주문</small><div class="ms-recipe">'+order.map((n,i)=>'<span class="'+(i<picked.length?'is-done':'')+'">'+art(n,coated)+'</span>').join('')+'</div></div><div class="ms-skewer '+(coated?'is-glazed':'')+'"><i></i>'+[0,1,2].map((_,i)=>picked[i]===undefined?'<b class="ms-empty"></b>':'<b>'+art(picked[i],coated)+'</b>').join('')+'</div>'+
+ g.root.innerHTML='<section class="ms-card"><div class="ms-kicker">✦ 달빛 야시장 · 과일 가게</div><h2>반짝 탕후루</h2><p class="ms-guide">'+(stage===0?'주문 순서대로 과일을 꼬치에 꽂아요.':stage===1?'설탕에 꼬치를 담가 반짝 코팅해요.':'빛이 별에 닿을 때 바삭 깨요! 너무 늦으면 설탕이 타요.')+'</p><div class="ms-order"><small>손님 주문</small><div class="ms-recipe">'+order.map((n,i)=>'<span class="'+(i<picked.length?'is-done':'')+'">'+art(n,coated)+'</span>').join('')+'</div></div><div class="ms-skewer '+(coated?'is-glazed':'')+'"><i></i>'+[0,1,2].map((_,i)=>picked[i]===undefined?'<b class="ms-empty"></b>':'<b>'+art(picked[i],coated)+'</b>').join('')+'</div>'+
  (stage===0?'<div class="ms-fruits">'+names.map((n,i)=>'<button data-fruit="'+i+'">'+art(i)+'<span>'+n+'</span></button>').join('')+'</div>':stage===1?'<button class="ms-action" data-dip>설탕 코팅하기 ✦</button>':'<div class="ms-meter"><b>★</b><i></i></div><button class="ms-action" data-crack>바삭 깨기</button>')+
  '<div class="ms-note" aria-live="polite">'+(notice||'완성할 때마다 손님이 바뀌어요')+'</div></section>';
  }
@@ -53,24 +53,27 @@ function fruit(ctx){
  const b=e.target.closest('button');if(!b||!g.root.contains(b))return;
  if(b.hasAttribute('data-fruit')&&stage===0){
  const n=Number(b.dataset.fruit);
- if(n!==order[picked.length]){notice='주문 그림을 다시 봐요!';g.sound('tap');render();return;}
+ if(n!==order[picked.length]){picked=[];notice='순서가 달라요! 주문을 보고 처음부터 다시 꽂아요.';g.sound('tap');g.buzz();render();return;}
  picked.push(n);notice='좋아요! '+picked.length+'/3';g.sound('tap');g.buzz();
  if(picked.length===3){stage=1;notice='꼬치가 완성됐어요';}render();
  }else if(b.hasAttribute('data-dip')&&stage===1){stage=2;started=performance.now();notice='빛을 맞춰요!';g.sound('dough');g.buzz();render();}
  else if(b.hasAttribute('data-crack')&&stage===2){
- const pos=((performance.now()-started)%1800)/1800;
- const bonus=pos>=.56&&pos<=.76; total+=bonus?4:2;g.score(total);g.sound('bite');g.buzz();last=bonus?'별에 딱! +4점':'바삭! +2점';next();notice=last;const n=g.root.querySelector('.ms-note');if(n){n.textContent=last;n.classList.add('ms-pop');}
+ const pos=(performance.now()-started)/2200;
+ if(pos>1||pos<.3){g.sound('tap');g.buzz();next(pos>1?'설탕이 탔어요. +0점 · 새 주문!':'아직 끈적해요. +0점 · 새 주문!');return;}
+ const bonus=pos>=.56&&pos<=.76,gain=bonus?4:2;total+=gain;g.score(total);g.sound('bite');g.buzz();next((bonus?'별에 딱! ':'바삭! ')+'+'+gain+'점');
  }
  });
- next();g.loop(now=>{if(stage===2){const i=g.root.querySelector('.ms-meter i');if(i)i.style.left=(((now-started)%1800)/18)+'%';}});
+ next();g.loop(now=>{if(stage===2){const pos=(now-started)/2200,i=g.root.querySelector('.ms-meter i');if(i)i.style.left=Math.min(100,Math.max(0,pos*100))+'%';if(pos>1.15){g.sound('tap');next('설탕이 탔어요. +0점 · 새 주문!');}}});
  return g.finish;
 }
 function tako(ctx){
  const g=setup(ctx,'ms-tako');let total=0,holes=[],stage=0,notice='',start=0,turned=0;
- function next(){stage=0;turned=0;start=performance.now();holes=Array.from({length:6},(_,i)=>({delay:Math.floor(ctx.random()*650)+i*120,done:false}));render();}
+ function next(){stage=0;turned=0;start=performance.now();holes=Array.from({length:6},(_,i)=>({delay:Math.floor(ctx.random()*400)+i*95,done:false,grade:0,shown:''}));render();}
  function age(h,now){return now-start-h.delay;}
+ function grade(a){return a<650?'raw':a<=2000?'good':a<=2850?'dark':'burnt';}
+ const labels={raw:'굽는 중',good:'굴려요',dark:'진하게',burnt:'탔어요'};
  function render(){
- g.root.innerHTML='<section class="ms-card"><div class="ms-kicker">✦ 달빛 야시장 · 철판 가게</div><h2>동글 타코야키</h2><p class="ms-guide">'+(stage===0?'알이 노릇해지면 눌러 굴려요. 여섯 알을 모두 돌려요.':'잘 구운 알에 소스를 뿌려 손님에게 건네요!')+'</p><div class="ms-pan">'+holes.map((h,i)=>'<button data-hole="'+i+'" aria-label="'+(i+1)+'번 타코야키" '+(h.done?'disabled':'')+'><span>'+ball(h.done, h.done?120:0,stage===2)+'</span><small>'+(h.done?'완성':'굽는 중')+'</small></button>').join('')+'</div>'+
+ g.root.innerHTML='<section class="ms-card"><div class="ms-kicker">✦ 달빛 야시장 · 철판 가게</div><h2>동글 타코야키</h2><p class="ms-guide">'+(stage===0?'노릇할 때 굴려요. 늦으면 타서 판매 점수가 줄어요.':'소스를 뿌리고 손님에게 건네요!')+'</p><div class="ms-pan">'+holes.map((h,i)=>'<button data-hole="'+i+'" aria-label="'+(i+1)+'번 타코야키" class="'+(h.done?'grade-'+h.grade:'')+'" '+(h.done?'disabled':'')+'><span>'+ball(h.done,h.done?120:0,stage===2)+'</span><small>'+(h.done?['','잘 구움','진하게','탔어요'][h.grade]:'굽는 중')+'</small></button>').join('')+'</div>'+
  (stage===1?'<button class="ms-action" data-sauce>소스 뿌리기</button>':stage===2?'<div class="ms-sauce">〰 소스와 가쓰오부시 ✦</div><button class="ms-action" data-sell>손님에게 판매</button>':'<div class="ms-progress">굴리기 '+turned+' / 6</div>')+
  '<div class="ms-note" aria-live="polite">'+(notice||'초록 테두리가 켜지면 돌려요')+'</div></section>';
  }
@@ -78,20 +81,21 @@ function tako(ctx){
  const b=e.target.closest('button');if(!b||!g.root.contains(b))return;
  if(b.hasAttribute('data-hole')&&stage===0){
  const h=holes[Number(b.dataset.hole)];if(!h||h.done)return;
- const a=age(h,performance.now());
- if(a<650){notice='아직 굽는 중이에요!';g.sound('tap');}
- else {h.done=true;h.good=a<=2400;turned++;g.sound('dough');g.buzz();notice=h.good?'노릇하게 굴렸어요!':'조금 더 구워졌어요';if(turned===6){stage=1;notice='모두 굴렸어요!';}}
+ const kind=grade(age(h,performance.now()));
+ if(kind==='raw'){notice='아직 설익었어요! 노릇할 때 다시 눌러요.';g.sound('tap');}
+ else {h.done=true;h.grade=kind==='good'?1:kind==='dark'?2:3;turned++;g.sound('dough');g.buzz();notice=kind==='good'?'노릇하게 굴렸어요!':kind==='dark'?'조금 진해졌어요.':'탔어요! 이 알은 점수가 없어요.';if(turned===6){stage=1;notice='모두 굴렸어요!';}}
  render();
  }else if(b.hasAttribute('data-sauce')&&stage===1){stage=2;g.sound('paper');g.buzz();notice='향긋한 소스가 올라갔어요';render();}
- else if(b.hasAttribute('data-sell')&&stage===2){const gain=2+Math.round(holes.filter(h=>h.good).length/2);total+=gain;g.score(total);g.sound('bite');g.buzz();notice='판매 완료! +'+gain+'점';next();}
+ else if(b.hasAttribute('data-sell')&&stage===2){const good=holes.filter(h=>h.grade===1).length,dark=holes.filter(h=>h.grade===2).length,burnt=holes.filter(h=>h.grade===3).length;
+ const gain=good+dark===0?0:Math.max(0,2+Math.round(good/2)-burnt);total+=gain;g.score(total);g.sound('bite');g.buzz();next();notice='판매 완료! +'+gain+'점 · 탔어요 '+burnt+'개';const n=g.root.querySelector('.ms-note');if(n)n.textContent=notice;}
  });
  next();g.loop(now=>{
  if(stage!==0)return;
  g.root.querySelectorAll('[data-hole]').forEach(b=>{
  const h=holes[Number(b.dataset.hole)];if(h.done)return;
- const a=age(h,now),ready=a>=650,perfect=ready&&a<=2400;
- b.classList.toggle('is-ready',perfect);b.classList.toggle('is-hot',a>2400);
- const label=b.querySelector('small');label.textContent=perfect?'굴려요':a>2400?'진하게':'굽는 중';
+ const kind=grade(age(h,now));if(h.shown===kind)return;h.shown=kind;
+ b.classList.toggle('is-ready',kind==='good');b.classList.toggle('is-hot',kind==='dark');b.classList.toggle('is-burnt',kind==='burnt');
+ b.querySelector('small').textContent=labels[kind];
  });
  });
  return g.finish;

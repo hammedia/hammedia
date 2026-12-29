@@ -7,18 +7,18 @@ const games={
  claw:['인형 뽑기','내 방에 데려갈래','집게가 인형 위에 오면 내려 봐. 뽑은 친구는 내 방에 있어!','#efdbff','#c6acff','#9977d3'],
  bell:['빵! 잡았다','누가 먼저 잡을까?','주문과 같은 빵이 나타날 때만 콕! 친구보다 먼저 잡아 봐.','#d7ffdb','#8bdfc6','#43aca7']
 };
-const codes=Object.keys(games), ms=30000;
+const codes=Object.keys(games), ms=60000, legacyMs=30000, protocol=6;
 const hash=new URLSearchParams(location.hash.slice(1)), ticket=hash.get('r');
 let credit='', current, game, cleanup, timer, link, peer, round, remoteAction;
 const bgm=new Audio('./audio/bgm.mp3'); bgm.loop=true; bgm.volume=.21;
-let sound=true,buzzOn=true;
-try { const s=JSON.parse(localStorage.getItem('ham-malang-village-v2'))||{};sound=s.sound!==false; buzzOn=s.buzz!==false; if(s.music===false)sound=false } catch {}
+let sound=true,buzzOn=true,musicOn=true;
+try { const s=JSON.parse(localStorage.getItem('ham-malang-village-v2'))||{};sound=s.sound!==false; buzzOn=s.buzz!==false; musicOn=s.music!==false } catch {}
 const note=s=>$('#notice').textContent=s;
-function music(){ $('#music').textContent=sound?'♫':'♪×';$('#music').setAttribute('aria-label',sound?'소리 끄기':'소리 켜기'); if(sound&&!document.hidden)bgm.play().catch(()=>{});else bgm.pause() }
+function music(){ $('#music').textContent=sound||musicOn?'♫':'♪×';$('#music').setAttribute('aria-label',sound||musicOn?'소리 끄기':'소리 켜기'); if(musicOn&&!document.hidden)bgm.play().catch(()=>{});else bgm.pause() }
 function fx(kind){if(!sound)return;const a=new Audio('./audio/'+kind+'.mp3');a.volume=.62;a.play().catch(()=>{})}
 function buzz(n){if(buzzOn)try{navigator.vibrate?.(Math.min(100,n))}catch{}}
-$('#music').textContent=sound?'♫':'♪×';
-$('#music').onclick=()=>{sound=!sound;music()};
+$('#music').textContent=sound||musicOn?'♫':'♪×';
+$('#music').onclick=()=>{sound=musicOn=!(sound||musicOn);music()};
 document.addEventListener('pointerdown',music,{once:true});
 document.addEventListener('visibilitychange', music);
 const btn=(id,text,secondary=false)=>'<button class="'+(secondary?'fair-row':'fair-btn')+'" id="'+id+'">'+text+'</button>';
@@ -48,35 +48,35 @@ function recordLabel(k){
 }
 function gallery(){
  disconnect(); round=null;
- view('home','<div class="fair-marquee"><h1>오늘은 뭐 하고 놀까?</h1><p>혼자 연습하거나 친구랑 둘이서 30초!</p></div><div class="fair-grid">'+codes.map(k=>{
- const [title,line,,a,b,c]=games[k];return '<button class="fair-card" id="'+k+'" style="--light:'+a+';--tint:'+b+';--shadow:'+c+'">'+icon(k)+'<b>'+title+'</b><span>'+line+'</span>'+recordLabel(k)+'</button>'}).join('')+'</div><div class="fair-links">'+btn('room','내 인형 방',true)+'<a class="fair-row" href="../bakery/?play=4#market'+(credit?'&'+credit:'')+'">원래 야시장　›</a></div>');
+ view('home','<div class="fair-marquee"><h1>오늘은 뭐 하고 놀까?</h1><p>혼자 연습하거나 친구랑 둘이서 60초!</p></div><div class="fair-grid">'+codes.map(k=>{
+ const [title,line,,a,b,c]=games[k];return '<button class="fair-card" id="'+k+'" style="--light:'+a+';--tint:'+b+';--shadow:'+c+'">'+icon(k)+'<b>'+title+'</b><span>'+line+'</span>'+recordLabel(k)+'</button>'}).join('')+'</div><div class="fair-links">'+btn('room','내 인형 방',true)+'<a class="fair-row" href="../bakery/?play=6#market'+(credit?'&'+credit:'')+'">원래 야시장　›</a></div>');
  codes.forEach(k=>on(k,()=>select(k)));
  on('room',()=>{view('room',btn('back','‹　놀이 골목으로',true)+'<div id="playfield"></div>');on('back',gallery);cleanup=MalangArcade.room(context(1,false))});
 }
 function select(k){
  game=k;const [title,,hint]=games[k];
- view('select','<section class="fair-panel">'+icon(k)+'<h1>'+title+'</h1><p>'+hint+'</p>'+btn('pair','친구랑 둘이 하기')+btn('solo','혼자 30초 놀기',true)+'</section>'+btn('back','다른 놀이 고르기',true));
+ view('select','<section class="fair-panel">'+icon(k)+'<h1>'+title+'</h1><p>'+hint+'</p>'+btn('pair','친구랑 둘이 하기')+btn('solo','혼자 60초 놀기',true)+'</section>'+btn('back','다른 놀이 고르기',true));
  on('pair',()=>connect(true,token()));on('solo',solo);on('back',gallery)
 }
 function token(n=9){return btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(n)))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')}
 function seed(){return crypto.getRandomValues(new Uint32Array(1))[0]}
 const clock=()=>performance.timeOrigin+performance.now();
 function context(s,duel){
- return {root:byId('playfield'),seed:s,duel,ms,fx,buzz,random:()=>((s=Math.imul(1664525,s)+1013904223>>>0)/4294967296),
- remaining:()=>Math.max(0,Math.min(ms,round.start+ms-clock())),
+ return {root:byId('playfield'),seed:s,duel,ms:round?.ms||ms,fx,buzz,random:()=>((s=Math.imul(1664525,s)+1013904223>>>0)/4294967296),
+ remaining:()=>Math.max(0,Math.min(round.ms,round.start+round.ms-clock())),
  score:n=>{if(current!=='play'||!Number.isFinite(n))return;round.mine=Math.max(0,Math.min(99999,Math.round(n)));byId('points').textContent=round.mine;if(duel)tell('points',{n:round.mine})},
  send:data=>{if(duel)tell('touch',{data})},onPeer:fn=>{remoteAction=fn}}
 }
 function solo(){begin(seed(),clock()+2050,false)}
-function begin(s,start,duel){
- round={seed:s,start,duel,mine:0,theirs:0,final:false,queue:[]};
+function begin(s,start,duel,duration=ms){
+ round={seed:s,start,duel,ms:duration,mine:0,theirs:0,final:false,queue:[]};
  view('count','<section class="fair-panel">'+icon(game)+'<h2>'+games[game][0]+'</h2><p>'+games[game][2]+'</p><div id="count" class="fair-huge"></div></section>');
  const count=()=>{const t=Math.ceil((start-clock())/1000);if(t<=0)return play();byId('count').textContent=t};
  timer=setInterval(count,40);count()
 }
 function play(){
- view('play','<div class="fair-bar"><button class="fair-back" id="quit" aria-label="그만하기">×</button><span>나 <b id="points">0</b></span><b class="fair-clock" id="time">30초</b><span>'+(round.duel?'친구 <b id="other">0</b>':'혼자 놀기')+'</span><button class="fair-back" id="mute" aria-label="소리 전환">'+(sound?'♫':'♪×')+'</button></div><div id="playfield"></div>');
- on('mute',()=>{sound=!sound;music();byId('mute').textContent=sound?'♫':'♪×'});
+ view('play','<div class="fair-bar"><button class="fair-back" id="quit" aria-label="그만하기">×</button><span>나 <b id="points">0</b></span><b class="fair-clock" id="time">'+Math.ceil(round.ms/1000)+'초</b><span>'+(round.duel?'친구 <b id="other">0</b>':'혼자 놀기')+'</span><button class="fair-back" id="mute" aria-label="소리 전환">'+(sound||musicOn?'♫':'♪×')+'</button></div><div id="playfield"></div>');
+ on('mute',()=>{sound=musicOn=!(sound||musicOn);music();byId('mute').textContent=sound||musicOn?'♫':'♪×'});
  on('quit',()=>{gallery()});
  const ctx=context(round.seed,round.duel);fx('stamp');buzz(22);
  cleanup=(window.MalangStalls[game]||window.MalangArcade[game])(ctx);
@@ -131,8 +131,9 @@ function ready(){music();link.ready=true;tell('ready');refreshReady();launchIfRe
 function launchIfReady(){
  if(!link.host||!link.ready||!link.otherReady||!['lobby','result'].includes(current))return;
  const s=seed(), start=clock()+3200;
- link.seq++;link.startInfo={s,start};link.ready=false;link.otherReady=false;
- tell('start',{s,start});begin(s,start,true)
+ link.seq++;link.ready=false;link.otherReady=false;
+ const duration=link.modern?ms:legacyMs;link.startInfo={s,start,duration};
+ tell('start',link.startInfo);begin(s,start,true,duration)
 }
 function lobby(){
  view('lobby','<section class="fair-panel">'+icon(game)+'<h1>'+games[game][0]+'</h1><p>'+games[game][2]+'</p><p class="fair-mark">친구랑 만났어!</p>'+btn('ready','준비됐어!')+'</section>'+btn('back','나가기',true));
@@ -154,11 +155,11 @@ function receive(m){
  if(!a||!m||typeof m!=='object'||typeof m.src!=='string'||m.src===a.id||!/^[-_a-zA-Z0-9]{12}$/.test(m.src)||(m.to&&m.to!==a.id))return;
  if(m.t==='knock'&&a.host){
    if(peer&&m.src!==peer){tell('full',{},m.src);return}
-   peer=m.src;a.seen=clock();tell('welcome',{game});return
+   peer=m.src;a.seen=clock();tell('welcome',{game,v:protocol});return
  }
  if(m.t==='full'&&!a.host&&!peer){lost('이미 두 명이 놀고 있어. 다음 판에 초대해 달라고 해 봐.');return}
  if(m.t==='welcome'&&!a.host&&!peer&&codes.includes(m.game)){
-   game=m.game;peer=m.src;a.seen=clock();tell('ping',{at:clock()});return
+   game=m.game;peer=m.src;a.modern=m.v===protocol;a.seen=clock();tell('ping',{at:clock()});return
  }
  if(!peer||peer!==m.src)return;
  a.seen=clock();
@@ -168,13 +169,13 @@ function receive(m){
  if(m.t==='pong'&&!a.host&&current==='connecting'){
    const now=clock(),rtt=now-m.at;
    if(rtt<a.rtt){a.rtt=rtt;a.offset=m.time-(m.at+now)/2}
-   if(++a.samples<3)tell('ping',{at:clock()});else{tell('joined');lobby()}
+   if(++a.samples<3)tell('ping',{at:clock()});else{tell('joined',{v:protocol});lobby()}
    return
  }
- if(m.t==='joined'&&a.host&&current==='invite'){lobby();return}
+ if(m.t==='joined'&&a.host&&current==='invite'){a.modern=m.v===protocol;lobby();return}
  if(m.t==='start'&&!a.host&&m.seq===a.seq+1&&a.ready&&Number.isInteger(m.s)&&Number.isFinite(m.start)){
    const start=m.start-a.offset;if(Math.abs(start-clock())>6000)return lost();
-   a.seq=m.seq;a.ready=false;a.otherReady=false;begin(m.s,start,true);return
+   a.seq=m.seq;a.ready=false;a.otherReady=false;begin(m.s,start,true,a.modern&&m.duration===ms?ms:legacyMs);return
  }
  if(m.t==='sync'){
    if(a.host&&m.seq===a.seq-1&&a.startInfo&&['count','play'].includes(current))tell('start',a.startInfo);
@@ -185,7 +186,7 @@ function receive(m){
  if(m.seq!==a.seq)return;
  if(m.t==='ready'&&['lobby','result','wait'].includes(current)){a.otherReady=true;refreshReady();launchIfReady();return}
  if(!round||!round.duel)return;
- if(m.t==='touch'&&Number.isInteger(m.data?.round)&&Number.isFinite(m.data.elapsed)&&m.data.elapsed>=0&&m.data.elapsed<=ms){
+ if(m.t==='touch'&&Number.isInteger(m.data?.round)&&Number.isFinite(m.data.elapsed)&&m.data.elapsed>=0&&m.data.elapsed<=round.ms){
    if(current==='count'&&round.queue.length<50)round.queue.push(m.data);else remoteAction?.(m.data)
  }
  if((m.t==='points'||m.t==='final')&&Number.isInteger(m.n)&&m.n>=0&&m.n<100000){
@@ -247,11 +248,11 @@ window.addEventListener('pagehide',()=>{disconnect();bgm.pause()});
 window.addEventListener('pageshow',e=>{if(e.persisted)gallery()});
 (async()=>{
  const c=await window.MalangCredit?.read('#p='+(hash.get('p')||''));
- if(c){credit='p='+c.token;byId('creator').textContent='기획 참여 '+c.name;byId('door').href='./?play=5#'+credit}
+ if(c){credit='p='+c.token;byId('creator').textContent='기획 참여 '+c.name;byId('door').href='./?play=6#'+credit}
  const q=new URLSearchParams(location.search),g=q.get('game'),hostRoom=hash.get('host');
  const roomOk=x=>x&&/^[-_A-Za-z0-9]{12}$/.test(x);
  if(roomOk(hostRoom)||roomOk(ticket)){
-   history.replaceState(null,'',location.pathname+'?play=5'+(credit?'#'+credit:''));
+   history.replaceState(null,'',location.pathname+'?play=6'+(credit?'#'+credit:''));
  }
  if(roomOk(ticket))connect(false,ticket);
  else if(roomOk(hostRoom)&&codes.includes(g)){game=g;connect(true,hostRoom)}

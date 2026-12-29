@@ -115,3 +115,16 @@
 }
 .mv-bake .mv-bake-toppings button{min-height:44px}
 .mv-bake .mv-bake-toppings button span{overflow-wrap:anywhere}
+.mv-bake .mv-bake-track {
+  background:linear-gradient(90deg,#c6d8c2 0 var(--low),#81c6a4 var(--low) var(--high),#e69c86 var(--high) 100%);
+}
+.mv-bake .mv-bake-track::before {
+  content:""; position:absolute; top:0; bottom:0; left:var(--best-low); right:calc(100% - var(--best-high)); background:#e8cb71;
+}
+.mv-bake .mv-bake-track b { left:var(--best-mid); }
+.mv-bake .mv-bake-legend { margin:5px 0 0; text-align:center; font-size:12px; color:var(--muted); }
+.mv-bake .mv-bake-failed { background:radial-gradient(ellipse at center,#f8d3b0,#e8ab93); }
+.mv-bake .mv-bake-failed + .mv-bake-stars .lit { color:#aa6752; }
+.mv-bake .mv-bake-burnt svg, .mv-bake .mv-bake-window.is-scorching svg {
+  filter:sepia(.65) brightness(.56) saturate(.85);
+}

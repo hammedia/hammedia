@@ -103,24 +103,27 @@
        <div class="ma-chute">배출구</div><div class="ma-machine-msg" role="status"></div></div>
       <button class="ma-action" type="button">집게 내리기 ↓</button><div class="ma-hint">뽑은 인형은 내 방에 쌓여요.</div>`, 'ma-claw-game');
     const toys = el.querySelector('.ma-toys'), arm = el.querySelector('.ma-claw'), btn = el.querySelector('.ma-action'), msg = el.querySelector('.ma-machine-msg');
-    let round = -1, prizes = [], drop = null, scored = 0, lastX = 0, lastPeer = -1;
-    const duration = 4000;
+    let round = -1, prizes = [], drop = null, scored = 0, lastX = null, shownPhase = -1, lastPeer = -1;
+    const duration = ctx.ms>30000?3000:4000, travel = ctx.ms>30000?1900:2500;
     function setRound(r) {
-      round = r; drop = null; btn.disabled = false; arm.classList.remove('ma-closed');
+      round = r; drop = null; lastX = null; shownPhase = -1; btn.disabled = false; arm.classList.remove('ma-closed');
       const shift = Math.floor(rand() * 27);
       prizes = [0,1,2,3].map((_,i) => ({ x: 48 + i*86, y: i%2 ? 250 : 239, id:(shift+i*7)%27 }));
       toys.innerHTML = prizes.map((p,i) => `<div class="ma-plush" data-i="${i}" style="left:${p.x/3.6}%;top:${p.y/3.9}%">${toy(p.id)}</div>`).join('');
       msg.textContent = '집게의 가운데를 맞춰요';
     }
-    function press() {
+    function press(e) {
+      if(e.type==='pointerdown'&&(e.button!==0||e.isPrimary===false))return;
+      if(e.type==='click'&&e.detail!==0)return;
       const t = now(), r = Math.floor(t/duration), phase = t % duration;
-      if (r !== round || drop || phase > 2500) return;
-      const hit = prizes.findIndex(p => Math.abs(p.x-lastX) <= 29);
-      drop = {phase, x:lastX, hit}; btn.disabled = true;
+      if (r !== round || drop || lastX===null || shownPhase>travel || phase>travel) return;
+      const x=lastX;
+      const hit = prizes.findIndex(p => Math.abs(p.x-x) <= 29);
+      drop = {phase, x, hit}; btn.disabled = true;
       fx(ctx,'tap'); buzz(ctx,20); msg.textContent='집게가 내려가요';
       if (ctx.duel && ctx.send) ctx.send({round:r,elapsed:Math.round(t),hit:hit>=0});
     }
-    btn.addEventListener('click',press);
+    btn.addEventListener('pointerdown',press);btn.addEventListener('click',press);
     if (ctx.duel && ctx.onPeer) ctx.onPeer(o => {
       if (o && Number.isInteger(o.round) && o.round !== lastPeer) {
         lastPeer=o.round; msg.textContent=o.hit?'친구가 인형을 잡았어요!':'친구도 집게를 내렸어요';
@@ -129,8 +132,8 @@
     const stop = life(ctx,el,() => {
       const t=now(), r=Math.floor(t/duration), phase=t%duration;
       if (r !== round) setRound(r);
-      const wave = 180 + 142*Math.sin(Math.min(phase,2500)/2500*Math.PI*2 - Math.PI/2);
-      lastX = wave;
+      const wave = 180 + 142*Math.sin(Math.min(phase,travel)/travel*Math.PI*2 - Math.PI/2);
+      if(!drop){lastX=wave;shownPhase=phase;}
       let x=wave, y=0, closed=false;
       if (drop) {
         const age=phase-drop.phase; x=drop.x;
@@ -151,7 +154,7 @@
         }
       } else {
         const held=arm.querySelector('.ma-held'); if(held) held.remove();
-        btn.disabled=phase>2500;
+        btn.disabled=phase>travel;
       }
       arm.style.left=x/3.6+'%'; arm.style.top=(56+y)/3.9+'%';
       arm.classList.toggle('ma-closed',closed);
@@ -160,7 +163,7 @@
   }
   function bell(ctx) {
     const rand=rng(ctx.seed), now=clock(ctx), rounds=[];
-    for(let r=0;r<10;r++) {
+    for(let r=0;r<Math.ceil((ctx.ms||30000)/3000);r++) {
       const target=Math.floor(rand()*4), slot=Math.floor(rand()*4);
       const order=Array.from({length:4},()=> (target+1+Math.floor(rand()*3))%4); order[slot]=target;
       rounds.push({target,slot,order});
@@ -172,7 +175,7 @@
        <div class="ma-belt"></div></div>
       <div class="ma-bell-msg" role="status">주문한 빵이 보이면 바로 터치!</div>`, 'ma-bell-game');
     const target=el.querySelector('.ma-target'), name=el.querySelector('.ma-order strong'), bread=el.querySelector('.ma-bread'), artBox=bread.querySelector('span'), msg=el.querySelector('.ma-bell-msg');
-    const dur=3000, beat=750, local={}, peer={}; let lastRound=-1,lastBeat=-1,score=0;
+    const dur=3000, beat=750, local={}, peer={}, failed={}; let lastRound=-1,lastBeat=-1,score=0;
     function tally() {
       let n=0;
       for (const k of Object.keys(local)) if (local[k]!==undefined && (!ctx.duel || peer[k]===undefined || local[k]<=peer[k])) n++;
@@ -190,16 +193,16 @@
         bread.setAttribute('aria-label',breads[rounds[r].order[b]]+' 잡기');
         bread.classList.remove('ma-pop'); void bread.offsetWidth; bread.classList.add('ma-pop');
       }
-      bread.disabled=local[r]!==undefined;
+      bread.disabled=local[r]!==undefined||failed[r]===true;
     }
     function hit(e) {
       if(e.type==='pointerdown' && (e.button!==0 || e.isPrimary===false)) return;
       if(e.type==='click' && e.detail!==0) return;
       const t=now(), r=Math.floor(t/dur), b=Math.floor((t%dur)/beat), row=rounds[r];
-      if(!row || local[r]!==undefined) return;
+      if(!row || local[r]!==undefined || failed[r]) return;
       display(t);
       if(row.order[b]!==row.target) {
-        msg.textContent='앗, 주문한 빵을 기다려요!'; fx(ctx,'paper'); buzz(ctx,15); return;
+        if(ctx.ms>30000){failed[r]=true;bread.disabled=true;msg.textContent='다른 빵이에요! 다음 손님을 기다려요.';}else msg.textContent='앗, 주문한 빵을 기다려요!'; fx(ctx,'paper'); buzz(ctx,15); return;
       }
       local[r]=Math.round(t); bread.disabled=true;
       if(ctx.duel && ctx.send) ctx.send({round:r,elapsed:local[r]});

@@ -41,3 +41,8 @@
 .ms-game .ms-note.ms-pop{animation:ms-pop .55s ease-out}
 @keyframes ms-pop{0%{transform:scale(.85);color:#a4402c}35%{transform:scale(1.12);color:#a4402c}100%{transform:scale(1);color:#79533f}}
 @media(prefers-reduced-motion:reduce){.ms-game .ms-note.ms-pop{animation:none}}
+
+.ms-game .ms-pan button.is-burnt,.ms-game .ms-pan button.grade-3{border-color:#9a5140;color:#ffc6a8}
+.ms-game .ms-pan button.is-burnt span,.ms-game .ms-pan button.grade-3 span{filter:brightness(.49) saturate(.78)}
+.ms-game .ms-pan button.is-hot span,.ms-game .ms-pan button.grade-2 span{filter:brightness(.78)}
+.ms-game .ms-pan button.is-ready span{filter:brightness(1.08)}
