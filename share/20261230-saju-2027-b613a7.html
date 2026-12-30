@@ -256,6 +256,9 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2)}
 .bar .snd{min-width:58px;min-height:44px;border:1.5px solid var(--line);background:transparent;border-radius:12px;font-size:12px;font-weight:700;padding:0 6px}
 .board{position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:46px 46px;gap:4px;margin:2px 0 6px}
 .cell{position:relative;border:1.5px solid var(--line);border-radius:8px 10px 7px 11px / 10px 7px 11px 8px;background:var(--card);overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:1px 9px;font-size:10.5px;line-height:1.45;color:var(--ink2);margin:0 0 4px}
+.legend b{flex-basis:100%;color:var(--ink);font-size:11.5px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:0}
 .cell .n{position:absolute;left:5px;top:1px;font-family:var(--serif);font-weight:800;font-size:14px}
 .cell .n small{font-size:10px;font-weight:700;margin-left:1px}
 .cell .h{position:absolute;right:4px;top:4px;font-size:9px;color:var(--ink2);font-family:var(--serif)}
@@ -336,7 +339,7 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2)}
 .face.front .vd .seal.no{background:var(--ink2)}
 .face.front .vd b{color:var(--ink)}
 .face.front .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-.face.front .hd .seal{font-size:15px}
+.face.front .hd .seal{font-size:13px}
 .face.front .hd .mm{font-size:12px;color:var(--ink2);font-weight:700}
 .face.front h2{font-size:23px;line-height:1.25;margin:0 0 6px;word-break:keep-all;overflow-wrap:anywhere}
 .face.front p.bd{margin:0;font-size:16px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
@@ -465,6 +468,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
     <button type="button" class="snd" id="snd" aria-pressed="true">소리 켬</button>
   </div>
   <div class="board" id="board"></div>
+  <p class="legend"><b>칸의 낱말은 그달의 둘 사이</b><span>좋은 달: 달달·찰떡·대박</span><span>조심할 달: 삐짐·다툼</span><span>한 사람의 달: 지갑·일복·입맛·충전·내 멋</span></p>
   <div class="stage" id="stage">
     <div class="bg" id="stage-bg" aria-hidden="true"></div>
     <div class="road"></div>
@@ -1585,9 +1589,10 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
         : one(P, true) + '<em>얘기</em>';
     return '<span class="wl' + (small ? ' sm' : '') + '">' + h + '</span>';
   }
+  function sealText(mo) { return (mo.mood === 'O' ? '한 사람의 달 · ' : '둘 사이 · ') + mo.word; }
   function frontHTML(mo, ok) {
     var who = mo.p === 0 ? R.A.name : R.B.name;
-    return '<div class="hd">' + whoHTML(mo) + '<span class="seal" style="background:' + TONE[mo.mood] + '">' + mo.word + '</span></div>' +
+    return '<div class="hd">' + whoHTML(mo) + '<span class="seal" style="background:' + TONE[mo.mood] + '">' + sealText(mo) + '</span></div>' +
       (ok === undefined ? '' : '<p class="vd"><span class="seal' + (ok ? '' : ' no') + '">' + (ok ? '맞힘' : '땡') + '</span>질문의 답은 <b>' + esc(who) + '</b></p>') +
       '<h2>' + esc(mo.t) + '</h2><p class="bd">' + esc(mo.b) + '</p><p class="bs">근거: ' + esc(mo.basis) + '</p>';
   }
@@ -1651,7 +1656,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
       : '<button type="button" class="btn" id="share">결과 보내기</button><button type="button" class="btn ghost" id="again">다른 사람이랑 또 하기</button>';
     var list = '';
     R.months.forEach(function (mo) {
-      list += '<div class="mi"><div class="h"><b>' + mo.M + '월</b><span class="seal" style="background:' + TONE[mo.mood] + '">' + mo.word + '</span>' + whoHTML(mo, true) + '</div><div class="h"><span class="t">' + esc(mo.t) + '</span></div><p>' + esc(mo.b) + '</p><p class="bs">근거: ' + esc(mo.basis) + '</p></div>';
+      list += '<div class="mi"><div class="h"><b>' + mo.M + '월</b><span class="seal" style="background:' + TONE[mo.mood] + '">' + sealText(mo) + '</span>' + whoHTML(mo, true) + '</div><div class="h"><span class="t">' + esc(mo.t) + '</span></div><p>' + esc(mo.b) + '</p><p class="bs">근거: ' + esc(mo.basis) + '</p></div>';
     });
     $('all-list').innerHTML = list;
     $('how-final').innerHTML = HOW_HTML;
