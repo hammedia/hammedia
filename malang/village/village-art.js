@@ -32,7 +32,7 @@
   function sparkles(x,y,s=1) {
     return group(star(0,0,5,'#fff5cd')+star(10,-7,2.6,'#fff5cd')+circle(8,6,1.2,'#fff5cd'),`translate(${x} ${y}) scale(${s})`,'stroke="none"');
   }
-  function chef(face,hat,apron) {
+  function chef(face,hat,apron,happy=false) {
     face=pick(face,3); hat=pick(hat,3); apron=pick(apron,3);
     const {defs,p}=paints(), fur=p(['milk','fur','cat'][face]), ap=p(['rose','mint','lilac'][apron]);
     let s=ellipse(81,149,47,7,'#85564a','stroke="none" opacity=".22"');
@@ -72,11 +72,17 @@
     if(face===2) s+=path('M69 47 l3 10 4 -10 M79 46 l2 10 4 -9 M90 47 l-1 8 5 -7','none','stroke="#ad704c" stroke-width="2.2"');
     if(face===0) s+=path('M75 50 q3 4 5 0 q3 4 6 0','none','stroke="#d6a078" stroke-width="1.3"');
     s+=ellipse(55,87,9,5,'#e78d87','stroke="none" opacity=".72"')+ellipse(105,87,9,5,'#e78d87','stroke="none" opacity=".72"');
+    if(happy){
+      s+=path('M55 78 q7 -12 14 0 M90 78 q7 -12 14 0','none','stroke-width="3"');
+      s+=path('M70 88 Q80 91 90 88 Q88 102 80 102 Q72 102 70 88Z','#873941');
+      s+=ellipse(80,98,5,2.8,'#ffaba3','stroke="none"');
+    }else{
     s+=ellipse(62,76,3.5,5.5,ink,'stroke="none"')+ellipse(97,76,3.5,5.5,ink,'stroke="none"');
     s+=circle(61,74,1.15,'#fff6dc','stroke="none"')+circle(96,74,1.15,'#fff6dc','stroke="none"');
     s+=path('M57 66 q5 -3 9 -1 M93 65 q5 -2 9 1','none','stroke-width="1.3"');
     s+=path('M76 84 Q80 81 84 84 Q83 87 80 88 Q77 87 76 84Z','#b56a64','stroke-width="1"');
     s+=path('M80 88 q-1 5 -6 3 M80 88 q2 5 7 3','none','stroke-width="1.35"');
+    }
     if(face===2) s+=path('M43 83 l10 2 M42 89 l10 -1 M108 85 l10 -2 M108 89 l10 1','none','stroke-width="1"');
     s+=path('M48 80 q0 -9 5 -13 M107 64 q5 4 7 11','none','stroke="#fff1d4" stroke-width="2" opacity=".65"');
     // Hat silhouettes remain distinct at small sizes.
@@ -110,7 +116,8 @@
     ['복숭아꽃빵','복숭아',12,['복숭아꽃','딸기','솜사탕']],
     ['블루베리소용돌이빵','블루베리',14,['블루베리알','민트별','생크림']],
     ['단호박버섯빵','단호박',16,['호박씨','꿀방울','초코칩']],
-    ['무지개롤빵','무지개슈가',18,['무지개설탕','별가루','딸기']]
+    ['무지개롤빵','무지개슈가',18,['무지개설탕','별가루','딸기']],
+    ['별꼬리빵','별똥별',null,['별가루','솜사탕','민트별']]
   ].map(([name,ingredient,price,toppings])=>({name,ingredient,price,toppings}));
   const extraMarks = {
     '버터조각':path('M-9 -3 L3 -9 L10 -5 L10 4 L-2 10 L-9 5Z','#ffdc78')+path('M-9 -3 L-2 2 L10 -5 M-2 2 V10','none'),
@@ -146,7 +153,8 @@
       'M64 36 Q80 31 88 47 Q108 47 109 63 Q119 80 101 90 Q91 108 73 101 Q53 113 43 99 Q21 99 21 80 Q10 61 29 51 Q39 33 53 41Z',
       'M19 74 Q17 48 43 42 Q65 30 90 44 Q111 55 109 76 Q107 99 76 103 Q41 109 24 92Z',
       'M52 67 L79 67 L85 96 Q70 105 48 97Z M15 71 Q22 39 63 35 Q105 37 114 71 Q94 82 65 80 Q29 82 15 71Z',
-      'M20 71 Q21 48 44 43 L90 43 Q111 47 113 69 Q116 94 94 102 L45 104 Q19 101 20 71Z'
+      'M20 71 Q21 48 44 43 L90 43 Q111 47 113 69 Q116 94 94 102 L45 104 Q19 101 20 71Z',
+      'M53 42 Q75 40 108 17 Q119 13 110 31 L97 50 L113 46 Q124 45 113 59 L92 79 L96 96 Q99 111 83 104 L61 96 L41 106 Q28 112 32 94 L35 79 L15 63 Q5 52 22 50 L41 48 L49 27 Q55 13 62 26 L69 37Z'
     ];
     const {defs}=paints();
     let s=ellipse(64,106,48,8,'#805d44','stroke="none" opacity=".18"');
@@ -184,6 +192,12 @@
         s+=path('M52 64 L79 64 L85 94 Q70 103 48 94Z',p('milk'));
         s+=path('M15 68 Q22 34 63 30 Q105 32 114 68 Q94 79 65 77 Q29 79 15 68Z',p('gold'));
         for(const [x,y] of [[38,59],[59,43],[82,52],[97,65]])s+=ellipse(x,y,5,3,'#ffda8b','stroke="none"');break;
+      case 12:
+        s+=path('M53 42 Q75 40 108 17 Q119 13 110 31 L97 50 L113 46 Q124 45 113 59 L92 79 L96 96 Q99 111 83 104 L61 96 L41 106 Q28 112 32 94 L35 79 L15 63 Q5 52 22 50 L41 48 L49 27 Q55 13 62 26 L69 37Z',p('gold'));
+        s+=path('M73 43 Q93 35 105 23 L87 44 M94 60 L111 52 L95 68','#fff0bc','stroke="none"');
+        s+=path('M23 62 L41 77 L38 96 L59 87 L84 96 L80 76 L95 61 L72 59 L56 30 L45 58Z','#ffe38b','stroke="none"');
+        for(const x of [48,70])s+=ellipse(x,72,2,3,ink)+ellipse(x,78,5,2,'#f49978','stroke="none"');
+        s+=path('M55 76 q4 6 8 0');break;
       case 11:
         s+=path('M20 68 Q21 43 44 37 L90 37 Q111 41 113 66 Q116 91 94 99 L45 101 Q19 98 20 68Z',p('gold'));
         for(const [x,c] of [[30,'#e994a0'],[45,'#e9af67'],[60,'#e5d16e'],[75,'#83bc9c'],[90,'#9992cb']])s+=path('M'+x+' 44 q15 20 1 50 l8 0 q15 -26 0 -50Z',c,'stroke="none"');break;
@@ -198,7 +212,7 @@
       [[39,60],[64,49],[87,60]], [[37,61],[62,47],[94,61]],
       [[41,66],[67,52],[91,66]], [[37,65],[64,49],[89,65]],
       [[41,58],[65,53],[88,69]], [[35,65],[65,50],[92,67]],
-      [[37,57],[63,43],[90,57]], [[35,61],[64,51],[94,64]]
+      [[37,57],[63,43],[90,57]], [[35,61],[64,51],[94,64]], [[36,58],[57,45],[83,57]]
     ][id];
     const marks=(Array.isArray(tops)?tops:[0,1,2]).slice(0,3).map((n,i)=>{
       const [x,y]=positions[i],mark=baseMarks[recipe.toppings[n]]||extraMarks[recipe.toppings[n]];
@@ -298,7 +312,7 @@
   function shop(theme,table,sign,tool) {
     theme=pick(theme,3); table=pick(table,3); sign=pick(sign,3); tool=pick(tool,3);
     const {defs,p}=paints();
-    const roof=p(['rose','mint','lilac'][theme]), wall=p(['milk','mint','milk'][theme]);
+    const roof=p(['gold','rose','mint'][theme]), wall=p(['milk','milk','mint'][theme]);
     let s='';
     // The distant light, clouds and hills.
     s+=path('M0 0 H360 V215 H0Z',p('sky'),'stroke="none"');
@@ -340,7 +354,7 @@
     s+=path('M238 20 q-5 -4 0 -8 q4 -4 0 -8','none','stroke="#fff0d5" stroke-width="2.4" opacity=".8"');
     // Door, round pane and doorstep.
     s+=path('M101 161 L101 115 Q102 101 115 100 Q130 101 132 115 L132 162Z',p('wood'));
-    s+=path('M105 160 L105 116 Q105 105 116 105 Q127 106 128 116 L128 160Z',p(['rose','mint','lilac'][theme]));
+    s+=path('M105 160 L105 116 Q105 105 116 105 Q127 106 128 116 L128 160Z',p(['gold','rose','mint'][theme]));
     s+=circle(116,119,7,p('glass'))+path('M110 119 h12 M116 113 v12','none','stroke-width="1"');
     s+=circle(124,140,2,p('gold'),'stroke-width=".9"')+path('M110 133 v20 M114 134 v18','none','stroke="#fff0c9" stroke-width=".85" opacity=".7"');
     s+=path('M98 161 Q116 164 135 161 L137 166 Q116 170 97 167Z',p('gold'));
@@ -356,7 +370,7 @@
     s+=path('M96 91 Q177 87 257 91 L261 105 Q178 111 92 105Z',p('milk'));
     for(let i=0;i<12;i++) {
       const x=94+i*13.8;
-      const col=i%2===0?p(['rose','mint','lilac'][theme]):p('milk');
+      const col=i%2===0?p(['gold','rose','mint'][theme]):p('milk');
       s+=path(`M${x+3} 91 L${x+16.8} 90.8 L${x+13.8} 105 Q${x+7} 112 ${x} 105Z`,col,'stroke-width=".9"');
     }
     s+=path('M92 105 Q177 110 261 105','none','stroke-width="1.3"');
@@ -399,5 +413,30 @@
     }
     return wrap('0 0 360 215',defs,s);
   }
-  root.VArt = Object.freeze({chef,bun,shop,recipes,extraMarks,baseMarks,dough,finished});
+  function visitor(id,happy=false) {
+    if(id<3)return chef(id,id,id,happy);
+    const {defs,p}=paints(), coat=p(['lilac','gold','mint'][id-3]);
+    let s=ellipse(64,116,43,7,'#624135','opacity=".18" stroke="none"');
+    s+=ellipse(64,89,34,28,coat)+ellipse(64,96,21,19,cream);
+    if(id===4)s+=path('M23 59 L19 12 Q18 6 29 13 L55 34 M75 33 L104 10 Q112 7 109 22 L104 62',coat);
+    if(id===3)s+=path('M27 49 L18 22 L57 33 M71 33 L110 22 L101 52',coat);
+    s+=ellipse(64,57,45,35,coat);
+    if(id===3){
+      for(const x of [46,82])s+=circle(x,54,18,cream);
+      s+=path('M57 66 L64 74 L71 66Z','#ffac3d');
+    }else{
+      s+=path(id===4?'M22 62 Q46 56 64 72 Q87 54 106 62 Q97 90 64 92 Q31 90 22 62Z':'M38 76 Q42 53 64 64 Q87 53 90 76 Q64 99 38 76Z',cream,'stroke="none"');
+      s+=ellipse(64,69,5,3,ink)+path('M55 74 q4 6 9 0 q5 6 9 0');
+      if(id===5)s+=path('M34 69 L10 64 M35 75 L13 80 M94 69 L118 64 M93 75 L115 80');
+    }
+    for(const x of [46,82]){
+      s+=happy?path('M'+(x-6)+' 56 q6 -10 12 0'):ellipse(x,54,4,6,ink)+circle(x-1,52,1.7,'white','stroke="none"');
+      s+=ellipse(x,65,6,3,'#fa9385','stroke="none"');
+      s+=ellipse(x,102,10,8,coat);
+    }
+    s+=star(64,99,10,'#ffcc50');
+    if(id===5)s+=path('M39 25 Q55 3 83 20 L92 29 Q64 21 39 31Z','#ee8375')+circle(66,12,5,cream);
+    return wrap('0 0 128 128',defs,s);
+  }
+  root.VArt = Object.freeze({visitor,chef,bun,shop,recipes,extraMarks,baseMarks,dough,finished});
 })(typeof window !== 'undefined' ? window : globalThis);

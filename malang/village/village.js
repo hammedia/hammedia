@@ -108,7 +108,7 @@ function saveWarning(){
 }
 let conflictShown=false;
 function saveConflict(){
- if(conflictShown)return;conflictShown=true;persistent=false;stop();
+ if(conflictShown)return;conflictShown=true;app.inert=true;dlg.oncancel=e=>e.preventDefault();persistent=false;stop();
  modal('<h2>다른 창의 기록이 바뀌었어요</h2><p>새 기록을 지키려고 여기서 잠깐 멈췄어요. 새로 열면 저장된 기록으로 돌아가요.</p><button class="primary" id="reloadSave">저장된 기록 다시 열기</button>');
  $('#reloadSave').onclick=()=>location.reload();
 }
@@ -186,7 +186,7 @@ function boutique(i=state.style||1){
    if(state.coins<price)return;
    state.coins-=price;state.styles=[...(state.styles||[]),i];
   }
-  state.style=i;if(i)advance(2);save();fx('stamp');home();window.scrollTo(0,0);
+  state.style=i;invite(i%3);if(i)advance(2);save();fx('stamp');home();window.scrollTo(0,0);
  };
 }
 const roads=['....H.##...S.#....#.B#...','.#..H.#.#....#..##S.B....','..#.H#.#...S..#.#.#.B....'];
@@ -198,31 +198,40 @@ function delivery(){
  const tile=i=>map[flip?i+4-2*(i%5):i];
  const start=flip?24:20, trail=Array.isArray(box.path)?box.path:[], here=trail.at(-1)??start;
  const star=trail.some(i=>tile(i)==='S'),limit=12;
- const near=i=>Math.abs(i%5-here%5)+Math.abs(Math.floor(i/5)-Math.floor(here/5))===1;
+ const near=i=>Math.max(Math.abs(i%5-here%5),Math.abs(Math.floor(i/5)-Math.floor(here/5)))===1;
  page('<section class="panel route"><button class="minor" id="home">← 나중에 배달</button><h2>'+['꽃길','달빛 숲','호숫가'][n%3]+' 배달 · '+(n+1)+'</h2><p>'+breads[box.id]+' → 🏠　<b>남은 칸 '+(limit-trail.length)+'</b></p><div class="map">'+
  Array.from({length:25},(_,i)=>{
   const t=tile(i),ok=near(i)&&t!=='#'&&trail.length<limit;
   const icon=i===here?'🚲':t==='#'?'🌲':t==='H'?'🏠':t==='S'&&!star?'⭐':trail.includes(i)||i===start?'·':ok?'✧':'';
   return '<button aria-label="'+(Math.floor(i/5)+1)+'행 '+(i%5+1)+'열 '+icon+'" data-cell="'+i+'" '+(ok?'':'disabled')+'>'+icon+'</button>';
- }).join('')+'</div><p role="status">'+(trail.length===limit?'길을 다시 골라 봐! 코인은 그대로야.':'빛나는 옆 칸을 눌러 집까지 가요.<br>배달 +3코인 · '+(star?'⭐ 챙겼어!':'⭐ 들르면')+' +2코인')+'</p><button class="secondary" id="reset">출발지로 돌아가기</button></section>');
+ }).join('')+'</div><p role="status">'+(trail.length===limit?'길을 다시 골라 봐! 코인은 그대로야.':'노란 칸으로 집까지! 대각선도 돼.<br>배달 +3코인 · '+(star?'⭐ 챙겼어!':'⭐ 들르면')+' +2코인')+'</p>'+ (star?requestCard(4,comet,'★ 발견! 배달은 나중에 해도 돼.','starBake'):'<p class="memo">⭐ 밟으면 별꼬리빵이 열려!</p>')+'<button class="secondary" id="reset">출발지로 돌아가기</button></section>');
+ if(star){
+  if(!state.unlocked.includes(comet)){state.unlocked.push(comet);save()}
+  $('#starBake').onclick=()=>bake(comet,false,null,4);
+ }
  $('#home').onclick=home;$('#reset').onclick=()=>{box.path=[];save();delivery()};
  bind('[data-cell]:enabled',el=>{
   if(!el.isConnected||state.parcel!==box)return;
   const i=+el.dataset.cell;
-  if(tile(i)!=='H'){box.path=[...trail,i];save();fx('tap');delivery();return}
+  if(tile(i)!=='H'){box.path=[...trail,i];
+    const found=!star&&tile(i)==='S';
+    if(found&&!state.unlocked.includes(comet))state.unlocked.push(comet);
+    save();fx(found?'stamp':'tap');delivery();return}
   const tip=star?5:3;delete state.parcel;state.delivered=n+1;state.coins+=tip;advance(1);save();fx('stamp');
-  page('<section class="panel result"><p class="eyebrow">배달 '+(n+1)+'회 · '+(star?'별도 찾았어!':'도착!')+'</p><h2>따끈할 때 왔네, 고마워!</h2>'+art(bunArt(box.id,box.tops),'giftart')+'<p>배달 보상 +'+tip+'코인</p><button class="primary" id="shop">장식 고르기</button><button id="home" class="secondary">빵집으로</button></section>');
+  page('<section class="panel result"><p class="eyebrow">배달 '+(n+1)+'회 · '+(star?'별도 찾았어!':'도착!')+'</p><h2>따끈할 때 왔네, 고마워!</h2>'+art(bunArt(box.id,box.tops),'giftart')+'<p>배달 보상 +'+tip+'코인</p>'+(star?requestCard(4,comet,'주운 별로 내 빵도 만들어 줄래?','starBake'):'')+'<button class="primary" id="paint">무료로 꾸며 손님 부르기</button><button class="secondary" id="shop">장식 고르기</button><button id="home" class="secondary">빵집으로</button></section>');
+  if(star)$('#starBake').onclick=()=>bake(comet,false,null,4);
+  $('#paint').onclick=decorate;
   $('#shop').onclick=()=>boutique();$('#home').onclick=home;
  });
 }
-function scene(look=state,guest=false,style=look.style){return '<section class="hero"><div class="scene">'+art(A.shop(look.theme,look.table,look.sign,look.tool),'shopart')+trim(style)+art(A.chef(look.face,look.hat,look.apron),'chef')+(guest?art(A.chef((state.turn+1)%3,1,1),'guest'):'')+'<span class="glow">✦ · ✧</span></div><div class="hero-caption"><span>☾ '+(look===state?'나의':'친구의')+' 달빛 빵집</span><span class="pill">'+(guest?'손님 도착':'별빛 마을')+'</span></div></section>'}
+function scene(look=state,guest=false,style=look.style){return '<section class="hero"><div class="scene">'+art(A.shop(look.theme,look.table,look.sign,look.tool),'shopart')+trim(style)+art(A.chef(look.face,look.hat,look.apron),'chef')+(guest?art(A.visitor(firstGuest()),'guest')+bunting():'')+'<span class="glow">✦ · ✧</span></div><div class="hero-caption"><span>☾ '+(look===state?'나의':'친구의')+' 달빛 빵집</span><span class="pill">'+(guest?'손님 도착':'별빛 마을')+'</span></div></section>'}
 function coin(){const el=$('#coins');if(!el)return;el.innerHTML='<span class="coin-gold" aria-hidden="true">✦</span> '+state.coins;el.setAttribute('aria-label','내 코인 '+state.coins+'개') }
 function bind(sel,fn){document.querySelectorAll(sel).forEach(el=>el.onclick=()=>fn(el))}
-function page(html){coin();app.innerHTML=html}
-function choice(k){return '<div class="choices">'+labels[k].map((n,i)=>'<button class="choice" data-k="'+k+'" data-i="'+i+'" aria-pressed="'+(state[k]===i)+'">'+(k==='face'||k==='hat'||k==='apron'?A.chef(k==='face'?i:state.face,k==='hat'?i:state.hat,k==='apron'?i:state.apron):'<span class="swatch" style="background:'+['#eaa27d','#94c9b0','#bd9cce'][i]+'"></span>')+n+'</button>').join('')+'</div>'}
+function page(html){document.body.classList.toggle('atBench',['bake','reward','gift','delivery'].includes(mode));window.scrollTo(0,0);coin();app.innerHTML=html}
+function choice(k){return '<div class="choices">'+labels[k].map((n,i)=>'<button class="choice" data-k="'+k+'" data-i="'+i+'" aria-pressed="'+(state[k]===i)+'">'+(k==='face'||k==='hat'||k==='apron'?A.chef(k==='face'?i:state.face,k==='hat'?i:state.hat,k==='apron'?i:state.apron):'<span class="swatch" style="background:'+['#efba67','#fa8a97','#64c7aa'][i]+'"></span>')+n+'</button>').join('')+'</div>'}
 let mode='choose', cleanup=null, selected=0, decorKey='theme', gift=null;
 function stop(){if(cleanup){cleanup();cleanup=null}}
-function choices(){bind('[data-k]',el=>{state[el.dataset.k]=+el.dataset.i;save();fx('tap');if(mode==='choose')choose();else decorate()})}
+function choices(){bind('[data-k]',el=>{state[el.dataset.k]=+el.dataset.i;if(mode==='decor')invite(+el.dataset.i);save();fx('tap');if(mode==='choose')choose();else{decorate();$('#visit')?.scrollIntoView({block:'nearest'})}})}
 let chooseKey='face';
 function choose(){stop();mode='choose';page('<div class="layout">'+scene()+'<section class="panel choose-panel"><p class="eyebrow">첫 번째 만남 · 제빵사</p><h1>어떤 제빵사가 될까?</h1><p class="sub">마음에 드는 친구를 골라 줘.</p><div class="tabs">'+['face','hat','apron'].map((k,i)=>'<button data-choose-tab="'+k+'" aria-pressed="'+(chooseKey===k)+'">'+['제빵사','모자','앞치마'][i]+'</button>').join('')+'</div><div id="chooseOptions">'+choice(chooseKey)+'</div><button class="primary enter-sticky" id="enter">빵집 문 열기　→</button></section></div>');bindChoose();$('#enter').onclick=()=>{state.ready=true;save();fx('stamp');window.scrollTo(0,0);home()}}
 function bindChoose(){bind('[data-choose-tab]',el=>{chooseKey=el.dataset.chooseTab;document.querySelectorAll('[data-choose-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===el)));$('#chooseOptions').innerHTML=choice(chooseKey);bindChoose()});bind('[data-k]',el=>{state[el.dataset.k]=+el.dataset.i;save();fx('tap');const y=window.scrollY;const old=$('.hero');old.outerHTML=scene();$('#chooseOptions').innerHTML=choice(chooseKey);bindChoose();const target=document.querySelector('[data-k="'+el.dataset.k+'"][data-i="'+el.dataset.i+'"]');target?.focus({preventScroll:true});window.scrollTo(0,y)})}
@@ -233,27 +242,88 @@ function validDraft(d){return d&&Number.isInteger(d.id)&&d.id>=0&&d.id<breads.le
 function recentDraft(reply){return Object.entries(drafts()).filter(([,d])=>validDraft(d)&&!!d.reply===reply).sort((a,b)=>(Number(b[1].time)||0)-(Number(a[1].time)||0))[0]}
 function clearDraft(key){const all={...drafts()};delete all[key];if(Object.keys(all).length)state.drafts=all;else delete state.drafts}
 const phaseNames=['반죽','토핑','오븐','완성'];
-function orderId(){return Number.isInteger(state.next)&&state.unlocked.includes(state.next)?state.next:(state.unlocked[state.turn%state.unlocked.length]??0)}
-function home(){stop();window.scrollTo(0,0);mode='home';const pending=recentDraft(false),replyPending=recentDraft(true);selected=pending?pending[1].id:orderId();const id=selected;page('<div class="layout">'+scene(state,true)+'<section class="panel"><p class="eyebrow">'+(pending?'저장한 주문':state.turn?'오늘의 주문':'오늘의 첫 주문')+' · '+(state.turn+1)+'</p><h2>'+(pending?'하던 빵이 기다려!':'손님이 왔어!')+'</h2><div class="order">'+art(A.bun(id),'bun')+'<div><strong>'+breads[id]+'</strong><small>'+(pending?(pending[1].phase===3&&pending[1].score===1?'재도전':phaseNames[pending[1].phase])+'부터 이어가요':'맛있게 구워 주세요!')+'</small></div></div><button class="primary" id="bake">'+(pending?'하던 빵 이어 굽기':'반죽하러 가기')+'　→</button>'+(replyPending?'<button class="secondary" id="resumeReply">답장빵 이어 굽기　→</button>':'')+nav()+(persistent?'':'<p class="hint">이 브라우저에 저장할 수 없어요. 창을 닫으면 진행이 사라질 수 있어요.</p>')+'</section></div>');$('#bake').onclick=()=>bake(id,false);if(replyPending)$('#resumeReply').onclick=()=>{gift=replyPending[1].gift;bake(replyPending[1].id,true,replyPending[0])};navbind()}
-function bake(id,reply,resumeKey){
+function orderId(){if(invited())return visitorBread[invited()-3];return Number.isInteger(state.next)&&state.unlocked.includes(state.next)?state.next:(state.unlocked[state.turn%state.unlocked.length]??0)}
+// One favourite per guest. A fulfilled request hangs the actual loaf in the street.
+const locals=['보송','꿀곰','토리','부엉밤','여우별','물범콩'];
+const visitorBread=[4,1,6], comet=12;
+const invited=()=>[3,4,5].includes(state.visitor)?state.visitor:null;
+function invite(i){
+ state.visitor=3+i;
+ fx('stamp');
+}
+function requestCard(g,id,why,button){
+ return '<button class="wish" id="'+button+'">'+A.visitor(g)+'<span>'+why+'<strong>'+locals[g]+'의 '+breads[id]+' 굽기 ›</strong></span>'+A.bun(id)+'</button>';
+}
+function callGuest(){
+ const g=invited();
+ if(!g)return '';
+ return requestCard(g,visitorBread[g-3],['달이 뜨기 전에 한 입만!','내 꼬리도 하트야!','바다 친구 닮은 빵 있니?'][g-3]+' 재료 가져왔어.','visit');
+}
+function bindGuest(){
+ if($('#visit'))$('#visit').onclick=()=>bake(visitorBread[invited()-3],false,null,invited());
+}
+const firstGuest=()=>invited()??(Number.isInteger(state.served)?(state.served+2)%3:[2,1,0][state.turn%3]);
+const street=()=>Array.isArray(state.street)?state.street.filter(x=>x&&Number.isInteger(x.id)&&recipes[x.id]&&validTops(x.tops)===x.tops).slice(-5):[];
+function chicks(){
+ const stage=count(state.lit)%5;
+ if(!state.lit||stage===1)return '';
+ const chick='<svg viewBox="0 0 48 50" aria-hidden="true"><g stroke="#86462e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 41v5h-4m15-5v5h-4M23 11l-5-7m5 7 3-8" fill="none"/><path d="M8 25C3 4 42 3 40 25Q48 44 24 44Q1 44 8 25Z" fill="#ffdc69"/><path d="M10 29Q1 34 7 36L14 34m24-5q10 3 5 7l-9-2" fill="#ffbf48"/><circle cx="17" cy="21" r="1.6"/><circle cx="31" cy="21" r="1.6"/><path d="M20 26l4-3 5 3-5 3Z" fill="#fc8460"/></g></svg>';
+ return '<div class="chicks" aria-label="빵등을 따라온 병아리">'+chick.repeat(stage===0?3:stage===4?2:1)+'</div>';
+}
+function bunting(){
+ const row=street();
+ return row.length?'<div class="garland" aria-label="단골들이 걸어 준 빵등">'+row.map(x=>bunArt(x.id,x.tops)).join('')+'</div>'+chicks():'';
+}
+function memory(){
+ const last=state.last;
+ if(!last||!Number.isInteger(last.id)||!recipes[last.id]||validTops(last.tops)!==last.tops)return '';
+ const t=recipes[last.id].toppings[last.tops[2]];
+ const host=locals[state.served]||'단골';
+ const stories=['빵등 행렬이 골목을 한 바퀴 돌았어!','첫 빵등을 보고 옆집 곰이 깼어.','불빛 따라 길 잃은 병아리가 왔어.','병아리가 빵등을 엄마라고 불러!','병아리 엄마도 줄을 섰어.'];
+ return host+' “끝에 '+t+' 올린 빵 기억나!” '+(state.lit?stories[count(state.lit)%5]:'나도 한 입만!');
+}
+function home(){
+ stop();window.scrollTo(0,0);mode='home';
+ const pending=recentDraft(false),replyPending=recentDraft(true);
+ selected=pending?pending[1].id:orderId();
+ const id=selected, guests=[firstGuest(),(firstGuest()+2)%3];
+ const queue=guests.map((g,i)=>'<button class="guestPick" '+(i?'id="second"':'id="bake"')+'>'+A.visitor(g)+'<span>'+locals[g]+'<b>'+recipes[id].toppings[g%3]+' 꼭!</b></span></button>').join('');
+ page('<div class="layout">'+scene(state,true)+'<section class="panel counter"><p class="eyebrow">'+breads[id]+' · '+(state.turn+1)+'번째 주문</p>'+(memory()?'<p class="memo">'+memory()+'</p>':'')+
+ (pending?'<h2>하던 빵이 기다려!</h2><button class="primary" id="bake">하던 빵 이어 굽기　→</button>':
+ '<h2>'+(invited()?locals[invited()]+' 등장! 재료도 가져왔어.':'누구 빵부터 구울까?')+'</h2><div class="lineup">'+queue+'</div>')+
+
+ (replyPending?'<button class="secondary" id="resumeReply">답장빵 이어 굽기　→</button>':'')+nav()+(persistent?'':'<p class="hint">이 브라우저에 저장할 수 없어요. 창을 닫으면 진행이 사라질 수 있어요.</p>')+'</section></div>');
+ $('#bake').onclick=()=>bake(id,false,pending?.[0]);
+ if($('#second'))$('#second').onclick=()=>bake(id,false,null,guests[1]);
+ if(replyPending)$('#resumeReply').onclick=()=>{gift=replyPending[1].gift;bake(replyPending[1].id,true,replyPending[0])};
+ navbind();
+}
+function bake(id,reply,resumeKey,guest=firstGuest()){
  stop();mode='bake';const key=resumeKey||(reply?'r'+(gift?.code||'gift')+'-'+id:'b'+id), old=drafts()[key], snapshot=validDraft(old)?old:{};
+ if([0,1,2,3,4,5].includes(snapshot.guest))guest=snapshot.guest;
  const giftCopy=reply&&gift?{...gift}:null;let finished=false;
- page('<section class="panel"><button class="minor back" id="back">← '+(reply?'선물로 돌아가기':'빵집으로')+'</button><p class="eyebrow">'+(reply?'친구에게 답장빵':'주문 만들기')+'</p><h2>'+breads[id]+'</h2><p class="mv-keep">같은 브라우저로 돌아오면 이어서 구울 수 있어.</p><div class="bake-area" id="bakeRoot"></div></section>');
+ page('<section class="panel"><button class="minor back" id="back">← '+(reply?'선물로 돌아가기':'빵집으로')+'</button><div class="bake-area" id="bakeRoot"></div></section>');
  $('#back').onclick=()=>{stop();reply&&gift?showGift():home()};
  if(typeof window.startBake!=='function'){$('#bakeRoot').innerHTML='<p>빵 만들기를 불러오지 못했어요.</p>';return}
- cleanup=window.startBake($('#bakeRoot'),id,fx,(stars,tops)=>{
+ cleanup=window.startBake($('#bakeRoot'),id,fx,(stars,tops,manual)=>{
    if(finished||![2,3].includes(stars))return;finished=true;cleanup=null;tops=validTops(tops);
    clearDraft(key);
    const bonus=!reply&&step()===3&&stars===3;
    if(!reply){
-     const n=Math.max(1,Math.min(3,Number(stars)||1));state.turn++;state.next=null;state.coins+=2+n;state.last={id,tops};
+     state.manual=!!manual;
+     const n=Math.max(1,Math.min(3,Number(stars)||1));state.turn++;state.next=null;state.coins+=2+n;state.last={id,tops};state.served=guest;
+     if(invited()&&id===visitorBread[invited()-3])delete state.visitor;
+     if(tops.includes(guest%3)){
+       state.street=[...street(),{id,tops}].slice(-5);
+       state.lit=count(state.lit)+1;
+     }
      if(!state.parcel)state.parcel={id,tops,path:[]};
      if(step()===0)advance(0);else if(n===3)advance(3);
      const best=Math.max(Number(state.history?.best)||0,n);state.history={...(state.history||{}),best,recent:{id,tops,stars:n}};
    }
-   save();reward(id,stars,reply,tops,bonus)
- },reply,{snapshot,difficulty:state.difficulty,onProgress:p=>{
-   if(finished)return;state.drafts={...drafts(),[key]:{...p,id,reply:!!reply,...(reply?{gift:giftCopy}:{}),time:Date.now()}};save();
+   save();reward(id,stars,reply,tops,bonus,guest)
+ },reply,{snapshot,fold:!reply&&state.turn>0,manual:state.manual,memory:reply?'':id===comet?'별똥별이 또 날아가기 전에 꼬리를 꾹!':guest>=3?['달 모양으로 돌돌 말아 줘!','하트 반쪽은 꼬리에 숨겨 갈래.','거북이 등에 별을 올려 줘!'][guest-3]:'',order:reply?null:{guest:guest%3,name:locals[guest]},difficulty:state.difficulty,onProgress:p=>{
+   if(finished)return;state.drafts={...drafts(),[key]:{...p,id,guest,reply:!!reply,...(reply?{gift:giftCopy}:{}),time:Date.now()}};save();
  }});
 }
 function readLocal(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
@@ -275,18 +345,63 @@ function collection(){
  $('#home').onclick=home;$('#collectSup').onclick=()=>supplies();
  for(const [id,isRoom] of [['#collectRoom',true],['#collectPlay',false]])$(id).onclick=async e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();await creditReady;location.assign(fairHref(isRoom))};
 }
-function affordable(){return recipes.findIndex((r,i)=>!state.unlocked.includes(i)&&state.coins>=r.price)===-1?undefined:recipes.findIndex((r,i)=>!state.unlocked.includes(i)&&state.coins>=r.price)}
-function reward(id,stars,reply,tops,bonus){mode='reward';selected=id;const n=Math.max(1,Math.min(3,Number(stars)||1)),offer=reply?undefined:affordable();page('<section class="panel result"><p class="eyebrow">갓 구운 빵</p><h2>'+(reply?'답장빵 완성!':'손님이 활짝 웃었어!')+'</h2>'+art(bunArt(id,tops),'giftart')+'<div class="stars" aria-label="별 '+n+'개">'+'★'.repeat(n)+'☆'.repeat(3-n)+'</div><p>'+breads[id]+(reply?'을 친구에게 보낼 수 있어요.':' 서빙 완료 · 🪙 +'+(2+n))+(bonus?'<br>✦ 퀘스트 한 장 완성! +5코인':'')+'</p><button class="primary" id="again">'+(reply?'답장 링크 만들기':'다음 손님 만나기')+'</button>'+(offer!==undefined?'<button class="secondary" id="offer">'+ingredients[offer]+' 사러 가기 · '+prices[offer]+'코인</button>':'')+(!reply?'<button class="secondary" id="ride">🚲 '+breads[state.parcel.id]+' 배달하기</button>':'')+'<button class="secondary" id="send">♡ 이 빵 선물하기</button></section>');if(!reply)$('#ride').onclick=()=>delivery();$('#again').onclick=()=>reply?share(id,true,tops):home();$('#send').onclick=()=>share(id,reply,tops);if($('#offer'))$('#offer').onclick=()=>supplies(offer)}
-function decorate(){mode='decor';page('<div class="layout">'+scene()+'<section class="panel"><p class="eyebrow">나만의 공간</p><h2>가게 꾸미기</h2><button class="secondary" id="boutique">✦ 등불과 깃발 상점 · 5코인부터</button><div class="tabs">'+['theme','table','sign','tool','face','hat','apron'].map((k,i)=>'<button data-tab="'+k+'" aria-pressed="'+(k===decorKey)+'">'+['빵집','테이블','간판','도구','제빵사','모자','앞치마'][i]+'</button>').join('')+'</div>'+choice(decorKey)+'<button class="primary" id="done">꾸미기 완료</button><button class="secondary" id="gift">친구에게 가게 선물</button></section></div>');bind('[data-tab]',el=>{decorKey=el.dataset.tab;decorate()});choices();$('#boutique').onclick=()=>boutique();$('#done').onclick=home;$('#gift').onclick=()=>giftLast()}
+function affordable(){return recipes.findIndex((r,i)=>r.price!==null&&!state.unlocked.includes(i)&&state.coins>=r.price)===-1?undefined:recipes.findIndex((r,i)=>r.price!==null&&!state.unlocked.includes(i)&&state.coins>=r.price)}
+function taste(id,tops,g,stars){
+ const hit=tops.includes(g%3), many=tops.filter(t=>t===g%3).length, ts=recipes[id].toppings;
+ const third=ts[tops[2]];
+ const next=['다음 행렬도 같이 가자!','저쪽에서 삐약 소리 들려?','병아리가 빵등을 빤히 보네…','어라, 큰 발소리도 들려!','다섯 개면 행렬이 출발해!'][count(state.lit)%5];
+ const line=!hit?ts[g%3]+' 어디 갔지? '+third+' 뒤에 숨었나?':
+ g>=3?['달인 줄 알고 한 입 베물었더니 아침이야!','꼬리가 저절로 살랑살랑해!','거북아, 우리 바다로… 어? 벌써 먹었네.'][g-3]:
+ many===3?ts[g%3]+' 세 개! 내 배도 세 개였으면…':
+ many===2?ts[g%3]+' 쌍둥이다! 동생은 내일 먹… 어? 없네.':
+ new Set(tops).size===3?'한 입에 세 맛! 혀가 셋으로 갈라질 뻔했어.':
+ third+' 빵가루가 코에… 에취!';
+ return '<div class="taster '+(hit?'yum':'oops')+'">'+A.visitor(g,hit)+'<div>'+bunArt(id,tops)+'</div></div><b>'+locals[g]+'　“'+line+'”</b><p class="memo">'+(hit?'빵등이 켜졌어! '+(stars===3?next:'다음엔 별 한가운데를 노려 봐.'):'빵은 살게! 다음엔 '+ts[g%3]+' 넣어 줘.')+'</p>';
+}
+function reward(id,stars,reply,tops,bonus,guest){
+ mode='reward';selected=id;
+ const n=Math.max(1,Math.min(3,Number(stars)||1)),offer=reply?undefined:affordable();
+ // Bring a one-order sample when the next regular loaf would repeat.
+ // A returning player can still choose any owned recipe at the shelf.
+ const next=orderId(),recent=street().slice(-2);
+ let loaf=next,g=firstGuest(),note='';
+ if(!reply&&!invited()&&(next===id||next===0||recent.some(x=>x.id===next))){
+  if(state.turn===1&&id===0){
+   loaf=1;note='딸기 가져왔어! ';
+  }else{
+   const visitors=[3,5,4];
+   const choices=visitors.filter(v=>visitorBread[v-3]!==id&&!recent.some(x=>x.id===visitorBread[v-3]));
+   g=choices.length?choices[(state.turn+1)%choices.length]:visitors.find(v=>visitorBread[v-3]!==id);
+   loaf=visitorBread[g-3];
+   note=['달을 한 입 베어 볼래! ','꼬리처럼 하트로! ','바다 친구를 찾았어! '][g-3];
+  }
+ }
+ const route=state.parcel?.path.length?'이어서 가기':state.unlocked.includes(comet)?'⭐ 들르면 +2코인':'⭐ 별꼬리빵 찾기';
+ const more=reply?'<button class="primary" id="again">답장 링크 만들기</button>':
+  requestCard(g,loaf,note+recipes[loaf].toppings[g%3]+' 꼭 넣어 줘.','again')+
+  '<button class="secondary" id="ride">🚲 '+breads[state.parcel.id]+' 배달 · '+route+'</button>'+
+  '<button class="secondary" id="paint">가게 꾸며 새 손님 부르기 · 무료</button>'+
+  (offer!==undefined?'<button class="secondary" id="offer">'+ingredients[offer]+' 계속 쓰기 · '+prices[offer]+'코인</button>':'');
+ page('<section class="panel result"><h2>'+(reply?'답장빵 완성!':tops.includes(guest%3)?'냠! 한 입 더!':'잠깐, 내 토핑은?')+'</h2>'+
+  (reply?art(bunArt(id,tops),'giftart'):taste(id,tops,guest,n))+
+  '<div class="stars" aria-label="별 '+n+'개">'+'★'.repeat(n)+'☆'.repeat(3-n)+'</div><p>'+breads[id]+(reply?'을 친구에게 보낼 수 있어요.':' 서빙 완료 · 🪙 +'+(2+n))+(bonus?'<br>✦ 퀘스트 한 장 완성! +5코인':'')+'</p>'+
+  more+'<button class="secondary" id="send">♡ 친구가 한 칸 바꾸게 보내기</button><button class="minor" id="toTown">빵집으로</button></section>');
+ $('#toTown').onclick=()=>{gift=null;clearGiftUrl();state.ready?home():choose()};
+ if(!reply){$('#paint').onclick=decorate;$('#ride').onclick=delivery}
+ $('#again').onclick=()=>reply?share(id,true,tops):bake(loaf,false,null,g);
+ $('#send').onclick=()=>share(id,reply,tops);
+ if($('#offer'))$('#offer').onclick=()=>supplies(offer);
+}
+function decorate(){mode='decor';page('<div class="layout">'+scene()+'<section class="panel"><p class="eyebrow">나만의 공간</p><h2>가게 꾸미기</h2><p class="memo">색을 고르면 손님이 와! · 무료</p><button class="secondary" id="boutique">✦ 등불과 깃발 상점 · 5코인부터</button><div class="tabs">'+['theme','table','sign','tool','face','hat','apron'].map((k,i)=>'<button data-tab="'+k+'" aria-pressed="'+(k===decorKey)+'">'+['빵집','테이블','간판','도구','제빵사','모자','앞치마'][i]+'</button>').join('')+'</div>'+choice(decorKey)+callGuest()+'<button class="primary" id="done">꾸미기 완료</button><button class="secondary" id="gift">친구에게 가게 선물</button></section></div>');bind('[data-tab]',el=>{decorKey=el.dataset.tab;decorate()});choices();bindGuest();$('#boutique').onclick=()=>boutique();$('#done').onclick=home;$('#gift').onclick=()=>giftLast()}
 function supplies(pick=affordable()??0){
   mode='supplies';
   if(!Number.isInteger(pick)||!recipes[pick])pick=0;
-  const owned=state.unlocked.includes(pick), canBuy=state.coins>=prices[pick];
+  const owned=state.unlocked.includes(pick), canBuy=prices[pick]!==null&&state.coins>=prices[pick];
   page('<section class="panel supply-panel"><p class="eyebrow">재료 상점 · '+state.unlocked.length+' / '+recipes.length+' 모았어요</p><h2>새 빵 재료를 골라요</h2><p class="sub">재료를 골라 빵을 살펴봐요. 빵을 팔아 모은 코인으로 새 재료를 살 수 있어요.</p><div id="supplyPreview" class="supply-preview"><div class="order">'+art(A.bun(pick),'bun')+'<div><strong>'+breads[pick]+'</strong><small>'+ingredients[pick]+'으로 만드는 빵</small></div></div>' +
-    (owned?'<button class="primary" data-make="'+pick+'">이 빵 바로 굽기　→</button>':'<button class="primary" data-buy="'+pick+'" '+(canBuy?'':'disabled')+'>'+(canBuy?ingredients[pick]+' 사기 · '+prices[pick]+'코인':'코인이 더 필요해요 · '+prices[pick]+'코인')+'</button>')+
-    '</div><div class="supply-grid">'+recipes.map((r,i)=>'<button class="supply-card" data-pick="'+i+'" aria-pressed="'+(pick===i)+'">'+A.bun(i)+'<strong>'+r.ingredient+'</strong><small>'+r.name+'</small><span>'+(state.unlocked.includes(i)?'✓ 사용 가능':r.price+'코인')+'</span></button>').join('')+'</div><button class="secondary" id="home">빵집으로</button></section>');
+    (owned?'<button class="primary" data-make="'+pick+'">이 빵 바로 굽기　→</button>':'<button class="primary" data-buy="'+pick+'" '+(canBuy?'':'disabled')+'>'+(canBuy?ingredients[pick]+' 사기 · '+prices[pick]+'코인' :pick===comet?'배달길에서 ⭐을 주워 봐!':'코인이 더 필요해요 · '+prices[pick]+'코인')+'</button>')+
+    '</div><div class="supply-grid">'+recipes.map((r,i)=>'<button class="supply-card" data-pick="'+i+'" aria-pressed="'+(pick===i)+'">'+A.bun(i)+'<strong>'+r.ingredient+'</strong><small>'+r.name+'</small><span>'+(state.unlocked.includes(i)?'✓ 사용 가능':i===comet?'⭐ 배달길':r.price+'코인')+'</span></button>').join('')+'</div><button class="secondary" id="home">빵집으로</button></section>');
   bind('[data-pick]',el=>{supplies(+el.dataset.pick);$('#supplyPreview').scrollIntoView({block:'nearest',behavior:'auto'});document.querySelector('[data-pick="'+el.dataset.pick+'"]')?.focus({preventScroll:true})});
-  bind('[data-buy]',el=>{const i=+el.dataset.buy;if(!state.unlocked.includes(i)&&state.coins>=prices[i]){state.coins-=prices[i];state.unlocked.push(i);state.next=i;unlockCollectionGift();save();fx('stamp');supplyOrder(i)}});
+  bind('[data-buy]',el=>{const i=+el.dataset.buy;if(prices[i]!==null&&!state.unlocked.includes(i)&&state.coins>=prices[i]){state.coins-=prices[i];state.unlocked.push(i);state.next=i;unlockCollectionGift();save();fx('stamp');supplyOrder(i)}});
   bind('[data-make]',el=>bake(+el.dataset.make,false));$('#home').onclick=home;
 }
 function supplyOrder(i){page('<section class="panel result"><p class="eyebrow">재료를 샀어요!</p><h2>새 주문이 왔어!</h2>'+art(A.bun(i),'giftart')+'<p>손님이 '+breads[i]+'을 기다리고 있어요.</p><button class="primary" id="make">바로 반죽하러 가기　→</button><button class="secondary" id="home">빵집으로</button></section>');$('#make').onclick=()=>bake(i,false);$('#home').onclick=home}
@@ -303,21 +418,24 @@ function encode(id,tops){const s=(id<4?'2':'3')+keys.map(k=>state[k]).join('')+(
 function safeStyle(raw){return String(raw).match(/[?&]d=([1-6])(?:&|#|\s|$)/)?.[1]||0}
 function decode(raw){
  let s=String(raw).trim();const url=s.match(/https?:\/\/[^\s]+/i);
- if(url&&!/^https?:\/\/(?:www\.)?hammedia\.co\.kr\/malang\/village\/(?:\?|$)/i.test(url[0]))return null;
+ if(url&&!url[0].startsWith(location.origin+'/malang/village/?')&&!/^https?:\/\/(?:www\.)?hammedia\.co\.kr\/malang\/village\/(?:\?|$)/i.test(url[0]))return null;
  const match=s.match(/[?&]v=([a-z0-9]+)(?:\b|$)/i)||s.match(/(?:마을 코드|선물 코드)\s*[:：]?\s*(\d{15}|\d{14}|\d{11})/);
  if(match)s=match[1];
  if(/^g[0-9a-z]{6,12}$/i.test(s)){const n=parseInt(s.slice(1),36);if(!Number.isSafeInteger(n))return null;s=String(n)}
  if(!/^(?:3[0-2]{7}\d{2}[0-2]{3}\d{2}|2[0-2]{7}[0-3][0-2]{3}\d{2}|1[0-2]{7}[0-3]\d{2})$/.test(s)||checksum(s.slice(0,-2))!==s.slice(-2))return null;
  const id=s[0]==='3'?Number(s.slice(8,10)):+s[8];if(id>=breads.length)return null;
- const look={};keys.forEach((k,i)=>look[k]=+s[i+1]);const style=Number(safeStyle(raw));return {...look,...(style?{style}:{}),id,tops:s[0]==='3'?[...s.slice(10,13)].map(Number):s[0]==='2'?[...s.slice(9,12)].map(Number):[0,1,2],code:s}
+ const before=String(raw).match(/[?&]bite=([012]{3})(?:&|#|\s|$)/)?.[1];
+ const look={};keys.forEach((k,i)=>look[k]=+s[i+1]);const style=Number(safeStyle(raw));return {...look,before,...(style?{style}:{}),id,tops:s[0]==='3'?[...s.slice(10,13)].map(Number):s[0]==='2'?[...s.slice(9,12)].map(Number):[0,1,2],code:s}
 }
-function link(code){return 'https://hammedia.co.kr/malang/village/?v=g'+Number(code).toString(36)+(state.style?'&d='+state.style:'')+(credit?'&play=6':'')+creditTools.suffix(credit)}
+function link(code,before){
+ const base=['localhost','127.0.0.1'].includes(location.hostname)?location.origin:'https://hammedia.co.kr';
+ return base+'/malang/village/?v=g'+Number(code).toString(36)+(before?'&bite='+before.join(''):'')+(state.style?'&d='+state.style:'')+(credit?'&play=6':'')+creditTools.suffix(credit)}
 function modal(html){dlg.innerHTML=html;if(!dlg.hasAttribute('open')){if(typeof dlg.showModal==='function')dlg.showModal();else{dlg.setAttribute('open','');dlg.classList.add('dialog-fallback')}}}
 function close(){if(typeof dlg.close==='function')dlg.close();else{dlg.removeAttribute('open');dlg.classList.remove('dialog-fallback')}}
 function copyFallback(field){field.focus();field.select();try{return document.execCommand('copy')}catch{return false}}
-async function share(id,reply=false,tops=[0,1,2]){
+async function share(id,reply=false,tops=[0,1,2],before=null){
  await creditReady;
- const url=link(encode(id,tops)),qr=typeof window.giftQR==='function';
+ const url=link(encode(id,tops),before),qr=typeof window.giftQR==='function';
  modal('<p class="eyebrow">♡ 친구에게 보내기</p><h2>'+(reply?'답장빵 선물':'빵집 선물')+'</h2>'+art(bunArt(id,tops),'giftart')+'<p>친구가 받은 링크를 톡 누르면 빵과 가게를 볼 수 있어요.</p><textarea id="sharetext" hidden readonly></textarea><button class="primary" id="native">친구에게 보내기</button><button class="secondary" id="copy">링크 복사</button>'+(qr?'<button class="secondary" id="qr">옆 친구에게 QR 보여주기</button><div id="qrbox" hidden></div>':'')+'<button class="minor" id="close">닫기</button><p class="status" id="msg" role="status"></p>');
  const field=$('#sharetext');field.value=url;$('#close').onclick=close;
  const manual=()=>{field.hidden=false;field.className='field';field.rows=2;field.focus();field.select();$('#msg').textContent='링크를 길게 눌러 복사해 주세요.'};
@@ -329,7 +447,36 @@ function restore(){
  modal('<p class="eyebrow">친구의 선물</p><h2>선물이 안 열려?</h2><p class="sub">받은 링크나 메시지를 통째로 붙여넣어 줘. 예전 선물도 열 수 있어요.</p><textarea id="paste" class="field" rows="4" placeholder="받은 링크 또는 메시지"></textarea><button class="primary" id="openGift">선물 열기</button><button class="minor" id="close">닫기</button><p class="status" id="msg" role="status"></p>');
  $('#close').onclick=close;$('#openGift').onclick=async()=>{const raw=$('#paste').value,g=decode(raw);if(!g){$('#msg').textContent='링크를 찾을 수 없어요. 받은 링크나 문자를 다시 확인해 주세요.';return}try{const url=raw.match(/https?:\/\/[^\s]+/i);const incomingCredit=url&&await creditTools.read(new URL(url[0]).hash);if(incomingCredit){creditVersion++;credit=incomingCredit;showCredit()}}catch{}gift=g;close();showGift()}
 }
-function showGift(){if(!gift)return home();mode='gift';page('<div class="layout">'+scene(gift)+'<section class="panel result"><p class="eyebrow">친구가 보낸 빵집</p><h1>선물이 도착했어!</h1>'+art(bunArt(gift.id,gift.tops),'giftart')+'<p>친구의 '+breads[gift.id]+'</p><button class="primary" id="reply">답장빵 굽기　→</button><button class="secondary" id="own">내 빵집으로</button><p class="hint">친구의 가게를 구경해도 내 저장은 그대로예요.</p></section></div>');$('#reply').onclick=()=>{modal('<h2>어떤 답장빵을 구울까?</h2><div class="choices reply-choices">'+breads.map((n,i)=>'<button class="choice" data-reply="'+i+'">'+A.bun(i)+n+'</button>').join('')+'</div><button class="minor" id="close">닫기</button>');$('#close').onclick=close;bind('[data-reply]',el=>{const id=+el.dataset.reply;close();bake(id,true)})};$('#own').onclick=()=>{gift=null;clearGiftUrl();state.ready?home():choose()}}
+function twins(id,a,b){
+ const k=a.findIndex((t,i)=>t!==b[i]),ts=recipes[id].toppings;
+ const jokes=['한 입만 먹었는데 왼쪽 귀가 바뀌었어!','정수리에 안테나가 돋았어. 여보세요?','오른쪽 귀에서 자꾸 달달한 소리가 나!'];
+ return '<div class="twins"><div>'+bunArt(id,a)+'처음 빵</div><div>'+bunArt(id,b)+'한입 빵</div></div><p class="memo"><b>'+ts[a[k]]+' → '+ts[b[k]]+'</b><br>'+jokes[k]+'</p>';
+}
+function showGift(){
+ if(!gift)return home();
+ mode='gift';
+ const {id,tops,before}=gift,a=before&&[...before].map(Number);
+ const pair=a&&a.filter((t,i)=>t!==tops[i]).length===1;
+ page('<div class="layout"><div class="giftScene">'+scene(gift)+'</div><section class="panel result"><p class="eyebrow">친구의 '+breads[id]+'</p><h1>'+(pair?'한입만 답장이 왔어!':'한 입만 먹어 볼까?')+'</h1>'+
+ (pair?twins(id,a,tops):art(bunArt(id,tops),'giftart'))+
+ '<button class="primary" id="bite">한 칸 바꿔 답장하기</button><button class="secondary" id="reply">답장빵 굽기　→</button><button class="secondary" id="own">내 빵집으로</button></section></div>');
+ $('#bite').onclick=()=>{
+   const ts=recipes[id].toppings;
+   const chooseSlot=k=>{
+     modal('<h2>어느 한 입을 바꿀까?</h2>'+art(bunArt(id,tops),'giftart')+'<div class="slots">'+tops.map((t,i)=>'<button class="swap" data-slot="'+i+'" aria-pressed="'+(k===i)+'">'+['왼쪽','가운데','오른쪽'][i]+'<br>'+ts[t]+'</button>').join('')+'</div><p>대신 쏙 넣을 맛은?</p><div class="twins">'+ts.map((t,i)=>i===tops[k]?'':'<button class="secondary" data-flip="'+i+'">'+t+'</button>').join('')+'</div><button class="minor" id="close">닫기</button>');
+     $('#close').onclick=close;
+     bind('[data-slot]',el=>chooseSlot(+el.dataset.slot));
+     bind('[data-flip]',el=>{
+       const b=tops.slice();b[k]=+el.dataset.flip;fx('bite');
+       modal('<h2>쌍둥이인 줄 알았지?</h2>'+twins(id,tops,b)+'<button class="primary" id="pair">두 빵 답장 링크 만들기</button><button class="secondary" id="redo">다른 한 입</button><button class="minor" id="close">닫기</button>');
+       $('#pair').onclick=()=>share(id,true,b,tops);
+       $('#redo').onclick=()=>chooseSlot(k);
+       $('#close').onclick=close;
+     });
+   };
+   chooseSlot(0);
+ };
+ $('#reply').onclick=()=>{modal('<h2>어떤 답장빵을 구울까?</h2><div class="choices reply-choices">'+breads.map((n,i)=>'<button class="choice" data-reply="'+i+'">'+A.bun(i)+n+'</button>').join('')+'</div><button class="minor" id="close">닫기</button>');$('#close').onclick=close;bind('[data-reply]',el=>{const id=+el.dataset.reply;close();bake(id,true)})};$('#own').onclick=()=>{gift=null;clearGiftUrl();state.ready?home():choose()}}
 function clearGiftUrl(){try{if(location.search)history.replaceState(null,'',location.pathname+(credit?'?play=6':'')+location.hash)}catch{}}
 function settings(){modal('<h2>소리와 진동</h2><label class="setting">오븐 난이도<select id="difficulty">'+levels.map((k,i)=>'<option value="'+k+'" '+((state.difficulty||'normal')===k?'selected':'')+'>'+['쉬움','보통','어려움'][i]+'</option>').join('')+'</select></label><p class="hint">다음에 굽기를 열 때부터 적용돼요. 어려울수록 빠르고 성공 칸이 좁아요.</p><label class="setting">배경 음악<input id="musicOn" type="checkbox" '+(state.music?'checked':'')+'></label><label class="setting">효과음<input id="soundOn" type="checkbox" '+(state.sound?'checked':'')+'></label><label class="setting">진동<input id="buzzOn" type="checkbox" '+(state.buzz?'checked':'')+'></label><p class="hint">진동은 지원하는 기기에서만 작동해요.</p><button class="primary" id="close">완료</button>');$('#difficulty').onchange=e=>{state.difficulty=e.target.value;save()};$('#musicOn').onchange=e=>{state.music=e.target.checked;save();syncMusic()};$('#soundOn').onchange=e=>{state.sound=e.target.checked;if(!state.sound)for(const a of Object.values(sounds))a.pause();save()};$('#buzzOn').onchange=e=>{state.buzz=e.target.checked;save()};$('#close').onclick=close}
 if($('#settings'))$('#settings').onclick=settings;if($('#restore'))$('#restore').onclick=restore;

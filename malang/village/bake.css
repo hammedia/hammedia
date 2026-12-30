@@ -128,3 +128,84 @@
 .mv-bake .mv-bake-burnt svg, .mv-bake .mv-bake-window.is-scorching svg {
   filter:sepia(.65) brightness(.56) saturate(.85);
 }
+
+/* The counter and the tasting table */
+.lineup,.twins{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.guestPick,.swap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:7px 2px;border:2px solid #dc9057;border-radius:18px;background:#ffe6bf;color:#683521;box-shadow:0 3px #cc8452;font-size:14px}
+.guestPick:nth-child(2){background:#d9f1dc;border-color:#76b997;box-shadow:0 3px #609b82}
+.guestPick svg{width:54px}
+.guestPick b{display:block}
+.memo{background:#fff0d7;padding:10px;border-radius:14px;font-size:14px;line-height:1.45;word-break:keep-all}
+.garland{position:absolute;top:2%;right:5%;display:flex;justify-content:end;width:90%;border-top:2px solid #ffdd84;pointer-events:none}
+.garland>.bun-art{width:13%;border-radius:50%;background:#fff3af;box-shadow:0 0 14px 4px #ffdf79}
+.taster{width:150px;position:relative;margin:0 auto 25px}
+.taster>div{position:absolute;width:64%;top:44%;left:17%;transform:translateY(18%) scale(.78) rotate(-12deg)}
+.taster.yum>div{animation:nibble 1.45s ease-out}
+.taster.yum>svg{animation:chuckle .24s .72s 3}
+@keyframes nibble{0%{transform:translateY(40%)}40%,70%{transform:translateY(-24%) scale(1.08)}}
+@keyframes chuckle{50%{transform:translateY(-9px) rotate(6deg)}}
+.atBench #newFair,.atBench .mv-port,.atBench .mv-bake-top{display:none}
+.atBench .panel{margin:0 auto;padding:10px;max-width:490px}
+.atBench .back{margin:0;padding:3px}
+.atBench .mv-bake-card{padding:10px}
+.atBench .mv-bake-steps{margin:0}
+.atBench .mv-bake-card h2{font-size:19px;margin:8px 0 3px}
+.atBench .mv-bake-hint{min-height:0;margin:4px 0 10px;word-break:keep-all}
+.mv-bake .mv-bake-toppings .wanted{border-color:#d25742;background:#ffe1cd}
+.wanted span:before{content:'♥ ';color:#b83f30}
+.mv-bake .mv-bake-track em{position:absolute;top:-4px;transform:translateX(-50%);font:bold 20px system-ui;color:#7a3350}
+.mv-bake .mv-bake-actions [data-undo]{background:#fff2d6;color:#703b27;min-height:36px;font-size:14px;padding:4px}
+@media(max-height:680px){.atBench .mv-bake-steps{display:none}.atBench .top{margin:0}.atBench .mv-bake-board{height:124px}.atBench .mv-bake-actions{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){.taster.yum>*{animation:none!important}}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.slots [aria-pressed=true]{background:#a74639;color:white}
+.twins>div{min-width:0;text-align:center;font-weight:800}
+.twins .bun-art{width:100%}
+@media(max-width:760px){
+ .giftScene{order:2}
+ .choose-panel #enter{position:static}
+ .shell:has(.choose-panel){display:flex;flex-direction:column}
+ .shell:has(.choose-panel) #app{order:-1;margin-bottom:14px}
+ .shell:has(.choose-panel) .top{order:-2}
+ body:has(.choose-panel) .hero-caption{display:none}
+ .choose-panel .sub{display:none}
+}
+.counter .memo{margin:5px 0 8px;font-size:13px}
+.taster+b{display:block;word-break:keep-all;line-height:1.4}
+.atBench .result .memo{margin:7px auto}
+.atBench .result .stars{margin:3px auto}
+@media(max-width:719px){
+ .shell:has(.counter) #app .hero-caption{display:none}
+ .shell:has(.counter) .scene{aspect-ratio:360/208}
+ .shell:has(.counter) .layout{gap:10px}
+}
+
+.chicks{position:absolute;left:37%;width:27%;bottom:3%;display:flex;align-items:end;justify-content:center}
+.chicks svg{width:34%;flex:none;filter:drop-shadow(0 2px 1px #723d2f55)}
+.chicks svg:nth-child(2){width:51%}
+.mv-bake [data-auto]{display:block;margin:6px auto 0;min-height:42px}
+
+/* A visitor and the requested loaf form one touch target. */
+button.wish{display:flex;width:100%;align-items:center;justify-content:center;gap:3px;margin:9px 0;padding:5px;background:linear-gradient(125deg,#fff9dd,#ffe6bb);color:#743d24;border:2px solid #df9c46;border-radius:22px;box-shadow:0 4px #c78549;font-size:13px;line-height:1.45}
+.wish svg{width:21%;max-width:78px;height:auto;flex:none}
+.wish strong{display:block;font-size:16px;word-break:keep-all}
+.wish:active{transform:translateY(3px);box-shadow:none}
+.mv-bake [data-slow]{display:block;margin:6px auto 0;min-height:44px}
+.mv-bake button.ripe{background:#24785c;color:#fff;box-shadow:0 4px #165040}
+@media(prefers-reduced-motion:no-preference){
+ .wish svg:first-child{animation:visitorIn .55s ease-out}
+ .wish svg:last-child{animation:visitorIn .55s .12s ease-out backwards}
+ @keyframes visitorIn{0%{transform:translateY(8px) scale(.7)}60%{transform:translateY(-4px) rotate(-6deg)}}
+}
+.flourStar{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;border:2px solid #ac631e;border-radius:50%;background:#fff7cb;color:#cb651d;font-size:29px;line-height:41px;box-shadow:0 3px #b77732;pointer-events:none}
+.mv-bake button[data-slow]{background:#d5f0db;color:#315537;padding:8px 14px;border:1px solid #88b99b;border-radius:14px}
+.route .map{max-width:clamp(242px,44dvh,370px);margin:auto}
+@media(max-height:730px){
+ body:has(.route) .top{margin:0}
+ .atBench .route{padding:6px}
+ .route h2,.route p{margin:3px 0;font-size:14px}
+ .route .minor{padding:3px;min-height:30px;margin:0}
+ .route .wish{margin:5px 0;padding:2px}
+ .route .wish svg{width:18%}
+ .route .wish strong{font-size:14px}
+}

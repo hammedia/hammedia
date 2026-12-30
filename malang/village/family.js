@@ -41,29 +41,35 @@
   const list=(x,max,test)=>Array.isArray(x)&&x.length<=max&&x.every(test);
   const lookKeys=['face','hat','apron','theme','table','sign','tool'];
   const look=x=>lookKeys.every(k=>opt(x,k,n=>int(n,0,2)));
-  const bread=n=>int(n,0,11), tops=x=>Array.isArray(x)&&x.length===3&&x.every(n=>int(n,0,2));
+  const bread=n=>int(n,0,12), tops=x=>Array.isArray(x)&&x.length===3&&x.every(n=>int(n,0,2));
   const loaf=x=>only(x,['id','tops'])&&bread(x.id)&&tops(x.tops);
   const hex12=x=>typeof x==='string'&&/^[0-9a-f]{12}$/.test(x);
   const token=x=>typeof x==='string'&&/^[0-9a-f]{48}$/.test(x);
   function gift(x){
-    return only(x,[...lookKeys,'id','tops','code','style'])&&opt(x,'style',n=>int(n,0,6))&&look(x)&&bread(x.id)&&tops(x.tops)&&
+    return only(x,[...lookKeys,'id','tops','code','style','before'])&&opt(x,'style',n=>int(n,0,6))&&opt(x,'before',v=>/^[012]{3}$/.test(v)&&typeof v==='string')&&look(x)&&bread(x.id)&&tops(x.tops)&&
       typeof x.code==='string'&&/^(?:\d{11}|\d{14}|\d{15})$/.test(x.code);
   }
   function draft(x){
-    return only(x,['phase','knead','tops','score','id','reply','gift','time'])&&
+    return only(x,['phase','knead','tops','score','id','reply','gift','time','guest','manual','heat','failure','previous'])&&
+      opt(x,'guest',n=>int(n,0,5))&&opt(x,'manual',b=>typeof b==='boolean')&&
+      opt(x,'heat',n=>int(n,0,5))&&opt(x,'failure',s=>['','빵이 탔어요','설익었어요'].includes(s))&&
+      opt(x,'previous',n=>int(n,0,100))&&
       int(x.phase,0,3)&&typeof x.knead==='number'&&Number.isFinite(x.knead)&&x.knead>=0&&x.knead<=100&&
       list(x.tops,3,n=>int(n,0,2))&&int(x.score,1,3)&&bread(x.id)&&typeof x.reply==='boolean'&&
       opt(x,'gift',v=>v===null||gift(v))&&int(x.time,0,8640000000000000);
   }
   function village(x){
-    return only(x,['v',...lookKeys,'coins','owned','unlocked','turn','next','last','ready','sound','buzz','music','drafts','history','style','styles','quest','parcel','delivered','difficulty'])&&
+    return only(x,['v',...lookKeys,'coins','owned','unlocked','turn','next','last','ready','sound','buzz','music','drafts','history','style','styles','quest','parcel','delivered','difficulty','manual','served','lit','street','visitor'])&&
+      opt(x,'manual',b=>typeof b==='boolean')&&opt(x,'served',n=>int(n,0,5))&&
+      opt(x,'lit',n=>int(n,0,Number.MAX_SAFE_INTEGER))&&opt(x,'street',v=>list(v,5,loaf))&&
+      opt(x,'visitor',n=>int(n,3,5))&&
       opt(x,'style',n=>int(n,0,6))&&opt(x,'styles',v=>list(v,6,n=>int(n,1,6)))&&
       ['quest','delivered'].every(k=>opt(x,k,n=>int(n,0,Number.MAX_SAFE_INTEGER)))&&
       opt(x,'difficulty',k=>['easy','normal','hard'].includes(k))&&
       opt(x,'parcel',v=>only(v,['id','tops','path'])&&bread(v.id)&&tops(v.tops)&&list(v.path,12,n=>int(n,0,24)))&&
       x.v===1&&look(x)&&opt(x,'coins',n=>int(n,0,Number.MAX_SAFE_INTEGER))&&
       opt(x,'turn',n=>int(n,0,Number.MAX_SAFE_INTEGER))&&
-      ['owned','unlocked'].every(k=>opt(x,k,v=>list(v,12,bread)))&&
+      ['owned','unlocked'].every(k=>opt(x,k,v=>list(v,13,bread)))&&
       opt(x,'next',v=>v===null||bread(v))&&opt(x,'last',v=>v===null||loaf(v))&&
       ['ready','sound','buzz','music'].every(k=>opt(x,k,v=>typeof v==='boolean'))&&
       opt(x,'history',v=>only(v,['best','recent'])&&opt(v,'best',n=>int(n,1,3))&&
