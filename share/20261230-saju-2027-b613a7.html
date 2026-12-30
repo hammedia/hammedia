@@ -733,9 +733,17 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
     return false;
   }
   var JOSA = { '은': ['은', '는'], '이': ['이', '가'], '을': ['을', '를'], '와': ['과', '와'], '야': ['아', '야'] };
-  function josa(word, k) { return word + JOSA[k][batchim(word) ? 0 : 1]; }
+  // 이름 자리에 「나·너·저」를 넣는 사람이 많다: 나가→내가, 나의→내, 나 편→내 편
+  var PRON = { '나': ['내가', '내'], '너': ['네가', '네'], '저': ['제가', '제'] };
+  function josa(word, k) { if (k === '이' && PRON[word]) return PRON[word][0]; return word + JOSA[k][batchim(word) ? 0 : 1]; }
+  var NAME_RE = /\{([poABXY])([은이을와야])?\}(의(?= )| (?=[가-힣]))?/g;
+  function nameIn(n, k, tail) {
+    if (k) return josa(n, k) + (tail || '');
+    if (tail && PRON[n]) return PRON[n][1] + (tail === '의' ? '' : tail);
+    return n + (tail || '');
+  }
   function fill(text, p, o, M) {
-    return text.replace(/\{([po])([은이을와야])?\}/g, function (_, w, k) { var n = w === 'p' ? p : o; return k ? josa(n, k) : n; })
+    return text.replace(NAME_RE, function (_, w, k, tail) { return nameIn(w === 'p' ? p : o, k, tail); })
       .replace(/\{m\}/g, M + '월').replace(/\{pm\}/g, M === 1 ? '작년 12월' : (M - 1) + '월').replace(/\{nm\}/g, M === 12 ? '내년 1월' : (M + 1) + '월');
   }
 
@@ -754,14 +762,14 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
   T('C', '식', '{m}에 옛날 일을 먼저 꺼내는 사람은?', '{p이} 3년 전 일을 소환함', '{p}의 기억은 날짜까지 정확함. {o은} 반박하지 말고 간식부터 내밀 것.');
   T('C', '재', '{m}에 돈 얘기를 먼저 꺼내는 사람은?', '{m}, 둘이 영수증 때문에 싸울 수 있음', '{p이} 내역을 봐 버림. {o은} 택배를 숨기지 말고 {pm}에 미리 자수할 것.', { w: 'duo', alt: { F: { t: '{m}, 둘이 정산 때문에 싸울 수 있음', b: '{p이} 지난번 정산을 100원 단위까지 기억함. {o은} {pm} 안에 보내 둘 것.' }, W: { t: '{m}, 둘이 점심값 정산으로 서먹해짐', b: '{p이} 지난번 걸 100원 단위까지 기억함. {o은} {pm} 안에 보내 둘 것.' } } });
   T('C', '재', "{m}에 '그걸 왜 샀어'를 먼저 말하는 사람은?", "{p}의 '그걸 왜 샀어' 주의보", "{p}의 눈에 {o}의 새 물건이 걸림. {o은} '세일이었어'를 준비할 것. {p}에게는 안 통함.");
-  T('C', '재', '{m}에 계산대 앞에서 먼저 굳는 사람은?', '둘이 계산대 앞에서 3초 정적', '{p은} 지난번에 자기가 냈다고 확신함. {o은} 기록을 {pm}부터 남겨 둘 것.', { w: 'duo' });
+  T('C', '재', '{m}에 계산대 앞에서 먼저 굳는 사람은?', '둘이 계산대 앞에서 3초 정적', '{p은} 지난번에 본인이 냈다고 확신함. {o은} 기록을 {pm}부터 남겨 둘 것.', { w: 'duo' });
   T('C', '관', '{m}에 바쁘다고 먼저 예민해지는 사람은?', '{p}, 일에 치여 가시 돋음', '{o이} 뭘 해도 {p}에게 한 소리 들을 수 있음. {o은} 이 달엔 말 걸기 전에 먹을 것부터 내밀 것.');
   T('C', '관', '{m}에 약속에 먼저 늦는 사람은?', "{p}의 '거의 다 왔어'는 출발 전임", '{o}의 인내심이 20분에서 끊김. {o은} {m} 약속 시간을 {p}에게만 30분 일찍 알려 줄 것.');
   T('C', '관', '{m}에 잔소리를 먼저 시작하는 사람은?', '{p}의 잔소리 풍년, 수확은 없음', '{p이} 시작하고 {o이} 받아침. 둘은 한 달에 한 번만 하기로 {pm}에 합의해 둘 것.');
-  T('C', '관', '{m}에 방문을 세게 닫는 사람은?', '{p}의 문 닫는 소리가 커지는 달', '{p}의 문임. 바람 탓 아님. {o은} 30분 뒤에 과일 들고 노크할 것.', { only: 'M' });
+  T('C', '관', '{m}에 방문을 세게 닫는 사람은?', '{p}의 문 닫는 소리가 커지는 달', '{p}의 문임. 바람 탓 아님. {o은} 30분 뒤에 과일 들고 노크할 것.', { only: 'M', elder: -1 });
   T('C', '관', '{m}에 회의에서 먼저 한숨 쉬는 사람은?', '{p}의 한숨에 회의실 공기가 차가워짐', "{p}의 '그건 좀…'이 시작임. {o은} 반박을 메신저 말고 커피 들고 가서 할 것.", { only: 'W' });
   T('C', '비', '{m}에 끝까지 안 지는 사람은?', "둘 다 '내 말이 맞아' 모드", '{p이} 검색해서 증거까지 가져옴. 둘은 진 사람이 아이스크림 사는 걸로 끝낼 것.', { w: 'duo' });
-  T('C', '비', '{m}에 길 찾다가 먼저 우기는 사람은?', "{p}, 지도 안 보고 '이쪽이야'", '{p}의 길은 반대쪽이었음. {o은} 자기가 맞았다고 세 번 말하지 말 것. 두 번까지만.');
+  T('C', '비', '{m}에 길 찾다가 먼저 우기는 사람은?', "{p}, 지도 안 보고 '이쪽이야'", '{p}의 길은 반대쪽이었음. {o은} 본인이 맞았다고 세 번 말하지 말 것. 두 번까지만.');
   T('C', '비', '{m}에 다른 약속을 먼저 잡아 버리는 사람은?', '{p}의 달력에 {o이} 없음', '{p}에게 다른 약속이 먼저 잡혀 있었음. {o은} {pm}에 날짜부터 찜해 둘 것.');
   T('C', '비', '{m}에 단톡에서 먼저 조용해지는 사람은?', '{p}, 단톡에서 말이 없어짐', "{p}, 삐진 거 맞음. {o은} 갠톡으로 '뭐 먹을래'부터 보낼 것.", { only: 'F' });
 
@@ -780,16 +788,16 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
   T('R', '관', "{m}에 '나중에 할게'를 제일 많이 말하는 사람은?", "{p}의 '나중에'가 쌓임", '{o이} {m} 말쯤 한꺼번에 청구함. {p이} 하나만 미리 해 두면 {o이} 나머지는 봐줌.');
   T('R', '관', '{m}에 약속 시간을 헷갈리는 사람은?', '{p}, 7시를 7시 반으로 기억함', '{o은} 30분 서 있음. {p은} {m} 약속을 전날 한 번 더 확인할 것.');
   T('R', '관', '{m}에 기념일을 깜빡하는 사람은?', '{p}, 날짜 하나를 놓침', '큰 날은 아님. 그래도 {o은} 앎. {p은} 알림을 {pm}에 미리 걸어 둘 것.', { only: 'L' });
-  T('R', '관', "{m}에 '밥 먹어'를 세 번 부르는 사람은?", "{p}의 '밥 먹어' 3회 경보", '{p이} 부름. 세 번째는 음이 다름. {o은} 두 번째에 나올 것.', { only: 'M', w: 'po' });
+  T('R', '관', "{m}에 '밥 먹어'를 세 번 부르는 사람은?", "{p}의 '밥 먹어' 3회 경보", '{p이} 부름. 세 번째는 음이 다름. {o은} 두 번째에 나올 것.', { only: 'M', w: 'po', elder: 1 });
   T('R', '비', '{m}에 리모컨을 안 놓는 사람은?', '{p이} 고르고 {o이} 참는 달', '볼 것, 먹을 것, 갈 곳이 전부 {p} 취향. {p은} {nm}에 {o}에게 선택권을 넘길 것.', { w: 'po' });
   T('R', '비', '{m}에 게임에서 지고 한 판 더 하자는 사람은?', "{p}, '한 판만 더'를 다섯 번 함", '{p}의 승부욕이 켜짐. {o은} 적당한 때 한 번 져 주면 일찍 잘 수 있음.');
-  T('R', '비', '{m}에 자기 편 안 들어 줬다고 서운한 사람은?', "{p}: '넌 누구 편이야'", '{o이} 중립을 지킨 게 화근. {o은} 이 달엔 일단 {p} 편부터 들고 시작할 것.', { w: 'po' });
+  T('R', '비', '{m}에 편 안 들어 줬다고 서운한 사람은?', "{p}: '넌 누구 편이야'", '{o이} 중립을 지킨 게 화근. {o은} 이 달엔 일단 {p} 편부터 들고 시작할 것.', { w: 'po' });
 
   // 달달·화해 (지지 육합, 천간 합)
   T('S', '인', '{m}에 먼저 사과하는 사람은?', '{m}, 둘이 화해하기 좋은 달', "{p이} 먼저 '미안' 함. 둘은 묵은 걸 이 달에 다 털 것. 유효기간 한 달.", { w: 'duo' });
   T('S', '인', '{m}에 상대를 더 챙기는 사람은?', '{p}, 갑자기 다정해짐', '{p}에게 이유는 없음. {o은} 의심하지 말고 그냥 받을 것. {p}, 뭐 잘못한 거 아님.');
   T('S', '인', "{m}에 '밥은 먹었어?'를 제일 많이 묻는 사람은?", '{p}의 안부가 하루 세 번 옴', '{o은} 귀찮은데 싫지는 않음. 세 번 중 한 번은 {o이} 먼저 물어볼 것.');
-  T('S', '인', '{m}에 반찬을 싸 주는 사람은?', '{p이} 뭘 자꾸 싸 줌', '{p}에게 거절은 안 통함. {o은} 빈 통을 돌려줄 때 뭐라도 담을 것.', { only: 'M' });
+  T('S', '인', '{m}에 반찬을 싸 주는 사람은?', '{p이} 뭘 자꾸 싸 줌', '{p}에게 거절은 안 통함. {o은} 빈 통을 돌려줄 때 뭐라도 담을 것.', { only: 'M', elder: 1 });
   T('S', '식', '{m}에 맛집을 찾아오는 사람은?', '{m}, 둘이 먹을 복 터짐', '{p이} 찾은 집이 전부 성공함. {o은} 따라가서 맛있게 먹기만 하면 됨.', { w: 'duo' });
   T('S', '식', '{m}에 칭찬을 먼저 하는 사람은?', '{p}의 입에서 칭찬이 나옴', '{p}에게는 드문 일임. {o은} 녹음해 둘 것. 다음에 둘이 싸울 때 증거로 씀.');
   T('S', '식', '{m}에 밤새 수다를 여는 사람은?', '{p이} 말문 열고 새벽 2시', '{p}의 안 하던 얘기까지 나옴. 다음 날 피곤한데 둘 다 기분은 좋음.', { alt: { W: { t: '{p이} 말문 열고 점심이 두 시간', b: '{p}의 안 하던 얘기까지 나옴. 오후가 피곤한데 둘 다 기분은 좋음.' } } });
@@ -833,7 +841,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
   T('O', '인', '{m}에 잠이 늘어나는 사람은?', '{p}, 주말에 14시간 잠', '{o은} {p을} 깨우지 말 것. 깨우면 둘의 {m} 운세가 바뀜.', { alt: { W: { t: '{p}, 월요일에 영혼이 없음', b: '{p은} 주말 내내 잤다고 함. {o은} 오전엔 말 걸지 말 것. {p은} 오후에 살아남.' } } });
   T('O', '인', '{m}에 갑자기 뭘 배우기 시작하는 사람은?', '{p이} 새 취미에 빠짐', '{p은} 장비부터 삼. {o은} 3주만 지켜볼 것. {p}의 장비는 중고 장터에 올라옴.');
   T('O', '인', '{m}에 생각이 많아지는 사람은?', '{p이} 창밖을 오래 봄', '{p}에게 별일은 아님. 저녁 메뉴 고민일 확률 70%. {o은} 일단 물어볼 것.');
-  T('O', '식', '{m}에 입맛이 도는 사람은?', "{p}의 '한 입만'이 반 그릇", '{o은} 자기 걸 지킬 것. 아니면 {o이} 처음부터 2인분 시킬 것.', { w: 'po' });
+  T('O', '식', '{m}에 입맛이 도는 사람은?', "{p}의 '한 입만'이 반 그릇", '{o은} 본인 몫을 지킬 것. 아니면 {o이} 처음부터 2인분 시킬 것.', { w: 'po' });
   T('O', '식', '{m}에 말이 많아지는 사람은?', '{p}, TMI 대방출', "{p} 주변 사람 이름을 {o이} 다 외우게 됨. {o}의 리액션은 '헐'과 '그래서?'면 충분.");
   T('O', '식', '{m}에 야식을 먼저 시키는 사람은?', '밤 11시, {p}의 배달 앱이 열림', '{o은} 안 먹는다고 해 놓고 젓가락 들고 옴. {p은} 처음부터 2인분 시킬 것.', { alt: { W: { q: '{m}에 간식 서랍을 채우는 사람은?', t: '오후 4시, {p}의 서랍이 열림', b: '{o은} 안 먹는다고 해 놓고 손부터 내밈. {p은} 처음부터 두 개 살 것.' } } });
   T('O', '식', '{m}에 요리를 해 보겠다는 사람은?', '{p이} 앞치마를 두름', '{p}의 요리는 5할 타율. {o은} 일단 맛있다고 하고 배달 앱은 켜 둘 것.', { not: 'W' });
@@ -895,7 +903,10 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
     if (A.name === B.name) B.name = (B.name.slice(0, 7)) + '2';
     var P = [A, B], seed = A.key + '|' + B.key + '|' + rel, used = {}, months = [];
 
-    function ok(t) { return (!t.only || t.only === rel) && (!t.not || t.not !== rel); }
+    // 가족이고 나이 차가 15년 이상이면 부모·자녀로 보고, 역할이 정해진 장면(elder 1: 주인공이 윗사람, -1: 아랫사람)은 맞는 쪽에만 쓴다
+    var curPi = 0;
+    function roleOk(t) { if (!t.elder) return true; var gap = P[1 - curPi].y - P[curPi].y; if (Math.abs(gap) < 15) return true; return t.elder > 0 ? gap > 0 : gap < 0; }
+    function ok(t) { return (!t.only || t.only === rel) && (!t.not || t.not !== rel) && roleOk(t); }
     function pick(mood, theme, star, h) {
       var order = [theme], rest = THEMES.filter(function (x) { return x !== theme; }), i;
       for (i = 0; i < rest.length; i++) order.push(rest[(i + h) % rest.length]);
@@ -929,6 +940,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
         mood = tp.m; why = tp.why; stemRel = !!tp.stem; star = !!tp.star; plain = !!tp.plain;
       }
       var p = P[pi], o = P[1 - pi], theme = r[pi].ten;
+      curPi = pi;
       var tpl = pick(mood, theme, star, h);
       used[tpl.id] = 1;
       var a = (tpl.alt && tpl.alt[rel]) || {};
@@ -961,7 +973,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
     else if (d === 0) { kind = 'same'; lb = '둘 다 ' + S.EL[S.STEM_EL[A.ds]]; }
     else { kind = (d === 1 || d === 4) ? 'gen' : 'ctl'; if (d === 3 || d === 4) { X = B; Y = A; } lb = josa(STEM_NAME[X.ds], '이') + ' ' + josa(STEM_NAME[Y.ds], '을') + ' ' + EL_VERB[kind]; }
     var lh = fnv(seed + '|line');
-    var line = LINES[kind][lh % 3].replace(/\{([ABXY])([은이을와])?\}/g, function (_, w, k) { var n = ({ A: A, B: B, X: X, Y: Y })[w].name; return k ? josa(n, k) : n; });
+    var line = LINES[kind][lh % 3].replace(NAME_RE, function (_, w, k, tail) { return nameIn(({ A: A, B: B, X: X, Y: Y })[w].name, k, tail); });
     var lineBasis = A.name + ' ' + STEM_NAME[A.ds] + ' × ' + B.name + ' ' + STEM_NAME[B.ds] + ' = ' + lb;
     var br = bChung(A.db, B.db) ? bPairName(A.db, B.db) + '충' : bHap(A.db, B.db) ? bPairName(A.db, B.db) + '합' : bTriad(A.db, B.db) ? triadName(A.db, B.db, -1) + ' 반합' : bHyeong(A.db, B.db) ? bPairName(A.db, B.db) + '형' : A.db === B.db ? '같은 글자' : '';
     if (br) lineBasis += ' · 일지 ' + br;
