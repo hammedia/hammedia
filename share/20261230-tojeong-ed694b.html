@@ -1591,7 +1591,7 @@ var HMCARD = (function () {
 
   // ---------- 결과
   function ml(arr) { return arr.length ? arr.map(function (x) { return x + '월'; }).join('·') : '없음'; }
-  function hashFor(r) { return TJ.makeHash(state.name, state.b, r); }
+  function hashFor(r) { if (r) return ''; /* 보내는 주소와 주소창에 이름·생일을 담지 않는다 */ return TJ.makeHash(state.name, state.b, r); }
   function renderResult() {
     var C = state.C, R = state.R, h = '', hs = hashFor(false);
     var best = R.best1, worst = R.worst1;
