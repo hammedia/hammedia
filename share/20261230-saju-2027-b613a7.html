@@ -393,6 +393,7 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2)}
 .more{margin-top:14px;display:grid;gap:10px}
 .more .mh{font-family:var(--serif);font-weight:800;font-size:19px;border-top:2px solid var(--ink);padding-top:10px;line-height:1.3}
 .pfrow{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;margin-top:8px}
+.pft{display:flex;align-items:center;justify-content:center;min-height:44px;margin:6px 0 4px;font-size:14px;text-decoration:none}
 .pfwho{display:flex;align-items:center;gap:6px;font-weight:800;min-width:0}
 .pfwho .ch,.pfwho svg{width:30px;height:30px;flex:0 0 auto}
 .pfwho b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1926,7 +1927,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
     try { $('all').open = false; } catch (e) {}
   }
   // 예보 아래 덧칸: 궁금한 것 · 사용 설명서 · 부딪히는 이유 · 귀인 달과 삼재 · 좋은 날 (전부 R.x, 엔진 계산)
-  var PF_LINKS = { face: './20261230-face-3438e9.html', palm: './20261230-palm-41c7b2.html' }; // 공개할 때 주소를 바꿔 치기
+  var PF_LINKS = { face: './20261230-face-3438e9.html', palm: './20261230-palm-41c7b2.html', tj: './20261230-tojeong-ed694b.html' }; // 공개할 때 주소를 바꿔 치기
   function moreHTML() {
     var x = R.x, h = '', P = [R.A, R.B];
     function row(k, t) { return '<div class="k">' + k + '</div><p>' + esc(t) + '</p>'; }
@@ -1949,11 +1950,12 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
     x.days.forEach(function (d, i) { h += '<div class="dy"><div class="no">' + (i + 1) + '</div><div class="bd"><div class="dt">' + esc(d.label) + '<span class="use">' + esc(d.use) + '</span></div><div class="wy">' + esc(d.why) + '</div></div></div>'; });
     h += '<div class="bs">2027년 365일의 일진 가운데 두 사람과 합이 되고 충은 없는 날. 서로 한 달 이상 떨어진 셋.</div></section>';
     // 사진 한 장으로 더 보기: 이름과 생일을 주소 해시에 담아 관상·손금으로 넘긴다(서버로는 가지 않음)
-    h += '<section class="xc pf"><h2>사진 한 장으로 더 보기</h2><p class="hint">얼굴이나 손바닥 사진 한 장을 재서 사주와 맞대어 줌. 사진은 폰 안에서만 잼.</p>';
+    h += '<section class="xc pf"><h2>한 사람씩 더 보기</h2><p class="hint">관상·손금은 사진 한 장을 폰 안에서만 재서 사주와 맞대어 줌. 토정비결은 생일로 괘를 뽑음.</p>';
     P.forEach(function (X) {
       var u8 = unescape(encodeURIComponent(X.name)), hx = '', q; for (q = 0; q < u8.length; q++) hx += ('0' + u8.charCodeAt(q).toString(16)).slice(-2);
       var hs = '#n=' + hx + '&b=' + ('000' + X.y).slice(-4) + ('0' + X.m).slice(-2) + ('0' + X.d).slice(-2);
       h += '<div class="pfrow"><span class="pfwho">' + charSVG(X.ds) + '<b>' + esc(X.name) + '</b></span><a class="btn ghost" href="' + PF_LINKS.face + hs + '">관상 보기</a><a class="btn ghost" href="' + PF_LINKS.palm + hs + '">손금 보기</a></div>';
+      h += '<a class="btn ghost pft" href="' + PF_LINKS.tj + hs + '">' + esc(X.name) + ' · 혼자 뽑는 2027 토정비결</a>';
     });
     h += '</section>';
     return h;
