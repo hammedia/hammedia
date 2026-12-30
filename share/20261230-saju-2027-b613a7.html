@@ -390,6 +390,40 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2)}
 .sharebox.on{display:block}
 .sharebox textarea{width:100%;min-height:150px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);padding:10px;font-size:14px;line-height:1.5;-webkit-user-select:text;user-select:text}
 .toast{min-height:22px;text-align:center;font-weight:700;font-size:14px;margin-top:6px}
+.more{margin-top:14px;display:grid;gap:10px}
+.more .mh{font-family:var(--serif);font-weight:800;font-size:19px;border-top:2px solid var(--ink);padding-top:10px;line-height:1.3}
+.more .mh small{display:block;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--ink2);margin-top:2px}
+.xc{background:var(--card);border:2px solid var(--ink);border-radius:14px 17px 13px 18px / 17px 13px 18px 14px;padding:10px 12px 11px;min-width:0}
+.xc h2{font-size:18px;margin:0;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+.xc .sub{font-size:12px;color:var(--ink2);line-height:1.4}
+.xc .k{font-size:12px;font-weight:800;color:var(--ink2);margin-top:9px}
+.xc p{margin:2px 0 0;font-size:14.5px;font-weight:600;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.xc p b.q{font-family:var(--serif);font-weight:800;color:var(--seal)}
+.xc .bs{font-size:11px;font-weight:400;color:var(--ink2);margin-top:7px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.xc .mhd{display:flex;align-items:center;gap:9px;min-width:0}
+.xc .mhd svg{width:54px;height:54px;flex:0 0 54px}
+.xc .mhd>div{min-width:0}
+.xc.man.b{background:color-mix(in srgb,var(--su) 7%,var(--card))}
+.xc.man.a{background:color-mix(in srgb,var(--to) 9%,var(--card))}
+.xc .nb{margin-top:8px}
+.xc .nb .hd{font-family:var(--serif);font-weight:800;font-size:16px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.xc .sj{border-top:1px dashed var(--line);margin-top:10px;padding-top:2px}
+.xc .dy{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.xc .dy:last-of-type{border-bottom:0;padding-bottom:0}
+.xc .dy .no{flex:0 0 26px;height:26px;border-radius:50%;background:var(--ink);color:var(--card);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.xc .dy .bd{min-width:0;flex:1}
+.xc .dy .dt{font-family:var(--serif);font-weight:800;font-size:17px;line-height:1.3;word-break:keep-all}
+.xc .dy .use{display:inline-block;font-size:11.5px;font-weight:800;border:1.5px solid var(--ink);border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:2px;white-space:nowrap;font-family:var(--sans)}
+.xc .dy .wy{font-size:12.5px;color:var(--ink2);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{min-height:44px;padding:0 13px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-weight:800;font-size:15px;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.ans{margin-top:8px}
+.ans .hint{font-size:13px;font-weight:400;color:var(--ink2)}
+.ans .ac{border-top:1px dashed var(--line);padding-top:6px}
+.ans .ac p{margin-top:5px}
+.ans .ac p.do{font-weight:800;border-left:4px solid var(--seal);padding-left:8px;margin-top:8px}
+.nw{white-space:nowrap}
 details.all{margin-top:12px;border-top:2px solid var(--ink);padding-top:4px}
 details.all summary{min-height:48px;display:flex;align-items:center;font-family:var(--serif);font-weight:800;font-size:17px;cursor:pointer}
 .mi{padding:8px 0;border-bottom:1px dashed var(--line)}
@@ -495,6 +529,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
     <p class="tiny" style="margin:0 0 4px">아래 글을 길게 눌러 복사해서 보내면 됨.</p>
     <textarea id="sharetext" readonly aria-label="보낼 글"></textarea>
   </div>
+  <div class="more" id="more"></div>
   <details class="all" id="all"><summary>열두 달 카드 전부 보기</summary><div id="all-list"></div></details>
   <div id="how-final"></div>
 </section>
@@ -901,6 +936,224 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
     return { name: nm, y: inp.y, m: inp.m, d: inp.d, h: (inp.h === undefined || inp.h === null) ? -1 : inp.h, p: p, ds: p.day.s, db: p.day.b, key: S.name(p.year) + S.name(p.month) + S.name(p.day) };
   }
 
+  // ---------- 예보 장 덧칸 (사용 설명서 · 부딪히는 이유 · 귀인 달 · 삼재 · 좋은 날 · 궁금한 것). 전부 위 계산에서 나오고 같은 입력이면 같은 결과
+  function fillBy(text, names) { return text.replace(NAME_RE, function (_, w, k, tail) { return nameIn(names[w], k, tail); }); }
+  function poss(n) { return PRON[n] ? PRON[n][1] : n + '의'; }
+  // 일간별 사용 설명서: [잘 먹히는 것, 화났을 때 푸는 법, 하면 안 되는 말, 그 까닭과 바꿔 쓸 말]. {p} 설명서 주인, {o} 읽는 사람
+  var MANUAL = [
+    ["결정을 맡기는 것. {o은} '네가 정해'라고 하고 진짜로 따를 것. {p}의 어깨가 3cm 올라감.", '{p은} 밀수록 더 버팀. {o은} 설득을 접고 하루 뒤에 처음 꺼내는 얘기처럼 다시 꺼낼 것.', '그냥 네가 좀 굽혀', "{p}에게는 뿌리째 뽑으라는 말임. {o은} '네 방식대로 한번 해 봐'로 바꿀 것."],
+    ['같이 가 주는 것. {o은} 해결해 주려 말고 옆자리에 앉기만 할 것. {p은} 그걸 오래 기억함.', "{p은} 괜찮다고 해 놓고 속으로 감아 둠. {o은} '진짜 괜찮아?'를 한 번 더 물을 것. 두 번째에 나옴.", '넌 왜 이랬다저랬다 해', "{p은} 바뀐 게 아니라 길을 찾는 중임. {o은} '어느 쪽이 더 끌려?'라고 물을 것."],
+    ["큰 리액션. {o은} {p}의 얘기에 '헐 진짜?'를 아끼지 말 것. {p은} 박수 소리로 충전됨.", '{p}의 화는 크게 타고 빨리 꺼짐. {o은} 타는 동안 맞불 놓지 말고 10분만 기다릴 것.', '목소리 좀 낮춰', "{p}에게는 해더러 지라는 말임. {o은} '알겠어, 듣고 있어'부터 할 것."],
+    ['사소한 걸 기억해 주는 것. {o은} {p이} 흘리듯 한 말을 한 달 뒤에 꺼낼 것. 효과가 큼.', '{p은} 화나면 조용해짐. 그게 더 무서움. {o은} 사람 많은 데 말고 둘만 있을 때 물어볼 것.', '뭘 그런 걸로 그래', "{p}에게 그런 건 작은 게 아님. {o은} '그게 걸렸구나'로 시작할 것."],
+    ['믿고 기다려 주는 것. {o은} 재촉하지 말 것. {p은} 느려도 한다고 한 건 함.', '{p은} 화나면 말이 없어지고 꿈쩍도 안 함. {o은} 먹을 걸 옆에 놓고 한 시간 뒤에 다시 올 것.', '그래서 결론이 뭐야, 빨리', "{p은} 재촉받으면 더 굳음. {o은} '내일까지 알려 줘'로 기한만 줄 것."],
+    ["'고마워'를 소리 내서 말하는 것. {p은} 받아 주는 게 일상이라 아무도 인사를 안 함. {o은} 할 것.", "{p은} 쌓았다가 한 번에 뒤집어짐. {o은} 오늘 일만 사과하지 말고 '그동안 미안'까지 할 것.", '너는 원래 괜찮잖아', "{p}, 안 괜찮음. 말을 안 했을 뿐임. {o은} '이번엔 내가 할게'로 바꿀 것."],
+    ['결론부터 말하는 것. {o은} 돌려 말하지 말 것. {p은} 직구를 던지는 만큼 직구를 좋아함.', "{p은} 이유를 알면 풀림. {o은} 기분 말고 사실부터 말할 것. '미안, 내가 이걸 놓쳤어' 한 줄이면 됨.", '말을 꼭 그렇게 해야 돼?', "{p은} 내용이 맞는지부터 따지게 됨. {o은} '그 말은 좀 아팠어'라고 할 것."],
+    ["구체적인 칭찬. {o은} '잘했네' 말고 뭐가 좋았는지 짚을 것. {p은} 대충 한 칭찬을 바로 알아봄.", "{p은} 말투 하나에 걸려 있음. {o은} 내용 해명은 나중에 하고 '말이 심했어'부터 할 것.", '너 너무 예민해', "{p}에게는 틀린 말이 아니라서 더 아픔. {o은} '내가 무뎠네'로 바꿀 것."],
+    ["내버려 두는 것. {o은} 어디 가는지 묻지 말고 다녀오면 '어땠어'만 물을 것. {p은} 그때 다 말함.", '{p은} 왜 화났는지 본인도 정리가 안 됨. {o은} 캐묻지 말고 걷자고 할 것. 걷다 보면 나옴.', '그래서 네 속이 뭔데', "{p은} 다그치면 더 깊이 들어감. {o은} '정리되면 말해 줘'라고 할 것."],
+    ["먼저 알아채 주는 것. {o은} {p이} 말하기 전에 '오늘 무슨 일 있었어?'를 물을 것. 맞히면 큼.", '{p은} 티를 안 내고 조용히 멀어짐. {o은} 답장이 줄면 바로 물어볼 것. 미루면 더 젖음.', '말을 해야 알지', "{p은} 이미 세 번 눈치를 줬음. {o은} '내가 늦게 알았네'라고 할 것."]
+  ];
+  // 두 일간이 왜 부딪히나: [왜, 그래서]. 극·생은 {X}가 누르는(낳는) 쪽 오행 순서, 합·충은 앞 천간 순서({X} 갑을병정무 쪽)
+  var WHY = {
+    ctl: [
+      ['{X은} 뻗고 싶고 {Y은} 자리를 지키고 싶음. {X이} 새 일을 들고 올 때마다 {Y}의 평화가 파헤쳐짐.', "{X은} 통보 말고 예고를 할 것. {Y은} '안 돼' 전에 '언제부터?'를 물을 것."],
+      ['{X은} 뜨겁게 밀어붙이고 {Y은} 단단하게 버팀. {X}의 재촉이 {Y}에게는 녹이려 드는 불임.', "{X은} 답을 그 자리에서 받으려 말 것. {Y은} '생각해 볼게'에 날짜를 붙일 것."],
+      ["{Y은} 흐르고 싶은데 {X이} 둑을 쌓음. {X}의 '어디야, 언제 와'가 {Y}에게는 검문임.", '{X은} 질문을 하루 한 번으로 줄일 것. {Y은} 묻기 전에 먼저 한 줄 보낼 것.'],
+      ['{X}의 말은 가지치기임. 맞는 말인데 {Y은} 잘린 데가 아픔.', '{X은} 자르기 전에 좋은 점 하나부터 말할 것. {Y은} 말투는 버리고 내용만 건질 것.'],
+      ['{Y이} 신나서 타오르면 {X이} 현실을 끼얹음. {X은} 걱정이고 {Y은} 김이 빠짐.', "{X은} '근데'를 3분만 참을 것. {Y은} 다 말한 뒤에 '걱정되는 거 있어?'를 먼저 물을 것."]
+    ],
+    gen: [
+      ['{X이} 땔감을 대고 {Y이} 탐. {Y은} 빛나는데 {X은} 어느 날 본인이 줄어든 걸 알게 됨. 싸움은 그날 남.', "{Y은} 받은 걸 소리 내서 셀 것. {X은} 다 타기 전에 '나 좀 쉴게'를 말할 것."],
+      ['{X}의 열기로 {Y이} 단단해짐. {X은} 다 해 주고 싶고 {Y은} 가끔 식고 싶음.', "{X은} 챙기기 전에 '필요해?'를 물을 것. {Y은} 싫을 때 잠수 말고 '오늘은 괜찮아'라고 할 것."],
+      ['{X이} 품어서 {Y이} 반짝임. 그런데 {Y은} 혼자 빛난 줄 앎. {X}의 서운함은 거기서 나옴.', "{Y은} 한 달에 한 번 '덕분에'를 말할 것. {X은} 말 안 하고 알아주길 기다리지 말 것."],
+      ['{X은} 원칙을 주고 {Y은} 그걸 타고 흘러감. {X} 눈에는 {Y이} 듣고도 딴 데로 새는 것 같음.', '{X은} 조언을 하루 하나로 줄일 것. {Y은} 들은 것 가운데 하나는 눈에 보이게 해 보일 것.'],
+      ['{X이} 물을 주고 {Y이} 자람. 물이 넘치면 뿌리가 무름. {X}의 걱정이 {Y}에게는 잔소리로 도착함.', "{X은} 물 주기 전에 흙이 말랐는지 볼 것. {Y은} '알아서 할게' 대신 뭘 할 건지 말해 줄 것."]
+    ],
+    same: [
+      ['둘 다 위로 뻗는 나무라 같은 햇빛을 두고 다툼. 양보하면 지는 줄 아는 것도 똑같음.', '둘은 구역을 나눌 것. 한 사람은 장소, 한 사람은 메뉴. 남의 구역엔 훈수 금지.'],
+      ['둘 다 불이라 붙으면 금방 커짐. 말릴 사람이 없어서 사소한 게 큰불이 됨.', '둘은 목소리가 커지면 10분 쉬는 신호를 정해 둘 것. 신호는 먼저 알아챈 사람이.'],
+      ['둘 다 흙이라 먼저 움직이는 사람이 없음. 싸우는 게 아니라 서로 기다리다 굳음.', "둘은 가위바위보로 먼저 말할 사람을 정할 것. 진 사람이 '미안'부터."],
+      ['둘 다 쇠라 부딪히면 소리가 큼. 맞는 말끼리 싸워서 아무도 안 물러남.', '둘은 누가 맞는지 말고 뭘 할지만 정할 것. 판정은 내일로 미룰 것.'],
+      ['둘 다 물이라 속을 안 보임. 서로 알겠거니 하다가 오해가 고임.', "둘은 추측하지 말고 물어볼 것. '혹시 그때 서운했어?' 한 줄이면 됨."]
+    ],
+    hap: [
+      ['{X}의 나무가 {Y}의 텃밭에 뿌리내린 합. 너무 잘 맞아서 한쪽이 참는 걸 서로 모름. 싸움은 참던 쪽에서 한 번에 터짐.', '둘은 사이 좋을 때 불만을 하나씩 말해 둘 것. 쌓이기 전에.'],
+      ['{X}의 덩굴이 {Y}의 바위를 감은 합. 다투는 건 누가 더 맞춰 주고 있는지 셈이 다를 때임.', "둘은 '이번엔 내가 맞췄어'를 소리 내서 말할 것. 셈이 맞아야 오래감."],
+      ['{X}의 해가 {Y}의 보석을 비추는 합. 가까울수록 눈이 부심. 다툼은 관심이 간섭으로 넘어갈 때 남.', '둘은 각자 시간을 달력에 먼저 적을 것. 떨어져 있다 만나면 더 반짝임.'],
+      ['{X}의 촛불이 {Y}의 바다에 비치는 합. 둘만의 세계가 생김. 싸움은 바깥 사람 얘기에서 시작됨.', '둘은 다른 사람 일로 서로를 재판하지 말 것. 편부터 들고 따지는 건 나중에.'],
+      ['{X}의 산에 {Y}의 비가 스미는 합. 한쪽은 안 움직이고 한쪽은 맞춰 줌. 다투는 건 맞춰 주던 쪽이 지쳤을 때임.', '둘 가운데 덜 움직인 쪽이 이번엔 먼저 갈 것. 누군지는 둘 다 앎.']
+    ],
+    chung: [
+      ['{X}의 나무와 {Y}의 도끼가 마주 본 충. 둘 다 안 휘고 안 돌려 말함. 싸움의 절반은 내용이 아니라 말투임.', '둘은 문자로 싸우지 말 것. 얼굴 보고 하면 절반은 안 싸움.'],
+      ['{X}의 덩굴과 {Y}의 가위가 만난 충. {Y}의 한마디가 정확해서 {X은} 오래 기억함.', '{Y은} 맞는 말일수록 반만 할 것. {X은} 사흘 묵히지 말고 그날 말할 것.'],
+      ["{X}의 해와 {Y}의 바다가 마주 본 충. {X은} 다 드러내고 {Y은} 다 감춤. 서로 '왜 저래'가 기본값임.", '{X은} 대답을 재촉하지 말 것. {Y은} 하루 안에는 한 줄이라도 답할 것.'],
+      ['{X}의 촛불과 {Y}의 빗방울이 만난 충. 둘 다 조용히 서운해함. 큰 소리는 안 나는데 냉전이 긺.', '둘은 사흘을 넘기지 말 것. 먼저 말 거는 쪽이 지는 게 아님.']
+    ]
+  };
+  var BWHY = {
+    chung: '일지는 {bn}. 생활 박자가 반대라 자는 시간, 치우는 때에서 한 번 더 부딪힘. 둘은 맞출 박자를 하나만 고를 것.',
+    hap: '일지는 {bn}. 다퉈도 붙어 있으면 풀리는 사이임. 둘은 싸운 날일수록 밥은 같이 먹을 것.',
+    banhap: '일지는 {bn}. 같은 편에 서면 손발이 맞음. 둘은 싸울 일을 같이 할 일로 바꿀 것.',
+    hyeong: '일지는 {bn}. 가까울수록 선을 넘기 쉬움. 둘은 같은 놀림을 세 번까지만 할 것.',
+    same: '일지는 {bn}. 생활 습관이 닮아서 편한데 단점도 두 배로 보임. 둘은 거울 보듯 지적하지 말 것.',
+    none: '일지끼리는 걸리는 게 없음. 생활에서는 덜 부딪히니 말만 조심하면 됨.'
+  };
+  // 천을귀인: 일간 → 귀인 지지 둘. 甲戊庚 丑未 · 乙己 子申 · 丙丁 亥酉 · 壬癸 巳卯 · 辛 寅午
+  var NOBLE = [[1, 7], [0, 8], [11, 9], [11, 9], [1, 7], [0, 8], [1, 7], [2, 6], [5, 3], [5, 3]];
+  var NOBLE_LINE = ['그 달에 밥 사 주는 사람이 귀인임. 따라갈 것.', '그 달에 뜬금없이 연락 오는 사람이 귀인임. 읽씹 금지.', '그 달 모임은 귀찮아도 얼굴을 비출 것. 귀인은 집으로 안 옴.', '그 달에 쓴소리하는 사람이 귀인일 수 있음. 한 번은 들을 것.'];
+  var NOBLE_REL = {
+    L: '그 달엔 {o}의 지인 모임에 따라가 볼 것. 귀인은 건너 건너 옴.',
+    F: '그 달엔 {o이} 부르는 자리에 일단 가 볼 것. 귀인은 건너 건너 옴.',
+    M: '그 달엔 집안 어른이나 친척 연락을 반갑게 받을 것. 귀인이 그쪽 줄에 있음.',
+    W: '그 달엔 옆 팀 사람과 점심을 먹어 볼 것. 귀인이 회사 안에 있음.'
+  };
+  var TTI = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var DAY_USE = { s: '어려운 얘기 꺼내기', h: '여행 예약', n: '큰 결정', t: '같이 일 벌이기' };
+  var DAYS = null;
+  function days2027() {
+    if (DAYS) return DAYS;
+    DAYS = [];
+    for (var m = 1; m <= 12; m++) for (var d = 1, n = S.daysIn(2027, m); d <= n; d++) {
+      var p = S.pillars({ y: 2027, m: m, d: d }).day;
+      DAYS.push({ m: m, d: d, s: p.s, b: p.b, wd: (S.jdn(2027, m, d) + 1) % 7 }); // 율리우스 적일 + 1 을 7로 나눈 나머지: 0 일요일
+    }
+    return DAYS;
+  }
+  // 궁금한 것: 열두 달 카드의 주제(theme)와 결(mood)에서 찾는다. th 없음 = 둘 사이(결 전체)
+  var TOPICS = [
+    { k: 'money', label: '돈', th: '재', gp: '돈이 도는 달', bp: '돈이 예민한 달', g: '돈 얘기는 {L}에 꺼낼 것', b: '{L}엔 둘 다 지갑 닫을 것', solo: '{L}엔 {N} 지갑에 일이 생김. 둘의 돈 얘기는 그 달 눈치 보고 꺼낼 것.',
+      both: '그래서 큰 지출과 정산은 {G}로 몰 것. {B}엔 영수증을 그날 맞출 것.', go: '그래서 큰 지출은 {G}에 몰아서 할 것. 조심할 돈 달은 따로 안 보임.', bo: '그래서 {B}만 조용히 넘기면 본전. 큰 지출은 다른 달로 미룰 것.', none: '올해 둘에게 돈 사건은 조용함. 그게 복임.' },
+    { k: 'work', label: '일', th: '관', gp: '일이 풀리는 달', bp: '일이 버거운 달', g: '부탁과 큰 일은 {L}에 벌일 것', b: '{L}엔 서로 일에 훈수 두지 말 것', solo: '{L}엔 {N} 일이 몰림. 부탁은 그 달을 피해서 할 것.',
+      both: '그래서 미뤄 둔 큰 일은 {G}에 잡을 것. {B}엔 바쁜 쪽에게 먹을 것부터 내밀 것.', go: '그래서 미뤄 둔 큰 일은 {G}에 잡을 것. 일로 부딪힐 달은 따로 안 보임.', bo: '그래서 {B}엔 일 얘기를 짧게 할 것. 바쁜 쪽에게는 먹을 것부터.', none: '올해 둘 사이에 일 때문에 생기는 사건은 조용함. 각자 알아서 잘하는 해.' },
+    { k: 'us', label: '둘 사이', th: '', g: '둘이 붙어 다니기 좋은 달은 {L}', b: '{L}엔 한 박자 쉬고 말할 것',
+      both: '그래서 어려운 얘기는 {G}에 꺼낼 것. {B}에 꺼내면 본론 전에 싸움.', go: '그래서 어려운 얘기는 {G}에 꺼낼 것. 크게 부딪힐 달은 따로 안 보임.', bo: '그래서 {B}엔 큰 얘기를 미룰 것. 그 달만 넘기면 나머지는 각자의 달.', none: '올해 둘 사이는 큰 파도 없음. 각자의 달이 번갈아 옴. 조용한 게 제일 어려운 복임.' },
+    { k: 'play', label: '놀기·먹기', th: '식', gp: '먹을 복이 붙는 달', bp: '말이 먼저 튀는 달', g: '놀러 가기와 맛집은 {L}에', b: '{L}엔 농담을 반만 할 것', solo: '{L}엔 {N} 입맛과 말문이 터짐. 맛있는 건 그 달에 같이 먹을 것.',
+      both: '그래서 여행과 모임은 {G}로 잡을 것. {B}엔 메뉴 후보를 세 개 들고 갈 것.', go: '그래서 여행과 모임은 {G}로 잡을 것. 말로 다칠 달은 따로 안 보임.', bo: '그래서 {B}엔 메뉴 후보를 세 개 들고 갈 것. 농담은 검수 후 출고.', none: '올해 놀고 먹는 사건은 달력에 따로 안 뜸. 아무 달에나 놀아도 된다는 뜻임.' },
+    { k: 'rest', label: '쉼·공부', th: '인', gp: '챙김 받고 충전되는 달', bp: '서운함이 차는 달', g: '쉬기와 새로 배우기는 {L}에', b: '{L}엔 서운한 걸 미리 말해 둘 것', solo: '{L}엔 {N} 충전 모드. 깨우지 말고 같이 쉴 것.',
+      both: '그래서 휴가와 새로 배울 것은 {G}에 시작할 것. {B}엔 혼자 있는 시간을 서로 줄 것.', go: '그래서 휴가와 새로 배울 것은 {G}에 시작할 것. 서운함이 쌓일 달은 따로 안 보임.', bo: '그래서 {B}엔 혼자 있는 시간을 서로 줄 것. 쉬는 건 죄가 아님.', none: '올해 쉼과 공부 쪽 사건은 조용함. 쉬고 싶을 때 쉬면 됨.' }
+  ];
+  var SOLO_DO = '싸울 일도 대박도 아닌 달임. 큰 결정은 둘의 가장 좋은 달 {best}월에 얹을 것.';
+  function mlist(a) { return a.map(function (x) { return x.M + '월'; }).join('·'); }
+
+  function extras(A, B, rel, months, seed, bestM) {
+    var P = [A, B], x = {};
+    // 1) 사용 설명서 두 장
+    x.manual = P.map(function (X, i) {
+      var t = MANUAL[X.ds], n = { p: X.name, o: P[1 - i].name };
+      return { title: X.name + ' 사용 설명서', sub: S.name(X.p.day) + '일 · ' + STEM_NAME[X.ds] + ' · ' + CHAR[X.ds].nick, good: fillBy(t[0], n), calm: fillBy(t[1], n), quote: t[2], never: fillBy(t[3], n) };
+    });
+    // 2) 부딪히는 이유: 일간끼리(합 > 충 > 같은 오행 > 생·극) + 일지끼리
+    var ea = S.STEM_EL[A.ds], eb = S.STEM_EL[B.ds], d = (eb - ea + 5) % 5, lo = A.ds <= B.ds ? A : B, hi = lo === A ? B : A, X = A, Y = B, pr, lb, kind;
+    if (sHap(A.ds, B.ds)) { kind = 'hap'; X = lo; Y = hi; pr = WHY.hap[lo.ds]; lb = sPairName(A.ds, B.ds) + '합'; }
+    else if (sChung(A.ds, B.ds)) { kind = 'chung'; X = lo; Y = hi; pr = WHY.chung[lo.ds]; lb = sPairName(A.ds, B.ds) + '충'; }
+    else if (d === 0) { kind = 'same'; pr = WHY.same[ea]; lb = '둘 다 ' + S.EL[ea]; }
+    else {
+      kind = (d === 1 || d === 4) ? 'gen' : 'ctl'; if (d === 3 || d === 4) { X = B; Y = A; }
+      pr = WHY[kind][S.STEM_EL[X.ds]]; lb = S.EL[S.STEM_EL[X.ds]] + (kind === 'gen' ? '생' : '극') + S.EL[S.STEM_EL[Y.ds]];
+    }
+    var bk = bChung(A.db, B.db) ? 'chung' : bHap(A.db, B.db) ? 'hap' : bTriad(A.db, B.db) ? 'banhap' : bHyeong(A.db, B.db) ? 'hyeong' : A.db === B.db ? 'same' : 'none';
+    var bn = bk === 'chung' ? bPairName(A.db, B.db) + '충' : bk === 'hap' ? bPairName(A.db, B.db) + '합' : bk === 'banhap' ? triadName(A.db, B.db, -1) + ' 반합' : bk === 'hyeong' ? bPairName(A.db, B.db) + '형' : bk === 'same' ? '같은 글자(' + BRANCH_NAME[A.db] + ')' : '걸리는 것 없음';
+    var nxy = { A: A.name, B: B.name, X: X.name, Y: Y.name };
+    x.clash = {
+      kind: kind, bkind: bk, why: fillBy(pr[0], nxy), how: fillBy(pr[1], nxy), life: BWHY[bk].replace('{bn}', bn),
+      basis: A.name + ' ' + STEM_NAME[A.ds] + ' × ' + B.name + ' ' + STEM_NAME[B.ds] + ' = ' + lb + ' · 일지 ' + BRANCH_NAME[A.db] + ' × ' + BRANCH_NAME[B.db] + ' = ' + bn
+    };
+    // 3) 귀인이 오는 달: 2027년 그 달 월지가 내 일간의 천을귀인 지지인 달
+    var nh = fnv(seed + '|noble'), pool = NOBLE_LINE.concat([NOBLE_REL[rel]]);
+    var ia = nh % pool.length, ib = (ia + 1 + (nh >>> 5) % (pool.length - 1)) % pool.length;
+    x.noble = P.map(function (Q, i) {
+      var O = P[1 - i], nb = NOBLE[Q.ds], ms = months.filter(function (mo) { return nb.indexOf(mo.pillar.b) >= 0; }).map(function (mo) { return mo.M; });
+      var n = { p: Q.name, o: O.name };
+      return {
+        branches: nb.slice(), months: ms, head: Q.name + '에게 귀인이 오는 달: ' + ms.map(function (M) { return M + '월'; }).join(', '),
+        line: fillBy(pool[i ? ib : ia], n),
+        near: nb.indexOf(O.db) >= 0 ? fillBy('{o}의 일지 ' + josa(BRANCH_NAME[O.db], '이') + ' {p}의 귀인 글자임. {p}의 귀인은 이미 옆에 있음.', n) : '',
+        basis: STEM_NAME[Q.ds] + '의 천을귀인 = ' + S.BRANCHES[nb[0]] + '·' + S.BRANCHES[nb[1]]
+      };
+    });
+    var bothM = x.noble[0].months.filter(function (M) { return x.noble[1].months.indexOf(M) >= 0; });
+    x.nobleBoth = bothM.length ? bothM.map(function (M) { return M + '월'; }).join('·') + '은 둘 다 귀인 달. 둘이 같이 움직이면 두 배로 만남.' : '';
+    // 4) 삼재: 2025~2027(사·오·미년)은 해·묘·미 띠. 2027은 마지막 해. 띠는 입춘 기준 연주
+    var sj = P.filter(function (Q) { return Q.p.year.b % 4 === 3; });
+    x.samjae = {
+      who: sj.map(function (Q) { return Q === A ? 0 : 1; }),
+      line: sj.length === 2 ? fillBy('{A}, {B} 둘 다 삼재 마지막 해. 2028년에 같이 졸업함. 졸업 여행을 미리 잡아 둘 것.', { A: A.name, B: B.name })
+        : sj.length === 1 ? fillBy('{p은} 삼재 마지막 해. 2028년에 졸업함. {o은} 올해까지만 봐줄 것.', { p: sj[0].name, o: (sj[0] === A ? B : A).name })
+          : '둘 다 삼재 아님. 핑계 댈 게 하나 줄었음.',
+      basis: P.map(function (Q) { return Q.name + ' ' + S.name(Q.p.year) + '년생 ' + TTI[Q.p.year.b] + '띠'; }).join(' · ') + ' · 올해 삼재는 돼지·토끼·양띠'
+    };
+    // 5) 둘이 일 벌이기 좋은 날 셋: 2027년 매일의 일진. 충이면 빼고, 합·귀인이면 더함
+    var nob = [NOBLE[A.ds], NOBLE[B.ds]], cand = [];
+    days2027().forEach(function (D, idx) {
+      if (bChung(D.b, A.db) || bChung(D.b, B.db) || sChung(D.s, A.ds) || sChung(D.s, B.ds)) return;
+      var hits = [], got = [0, 0], sc = 0;
+      P.forEach(function (Q, i) {
+        var me = poss(Q.name);
+        if (sHap(D.s, Q.ds)) { hits.push({ w: 3, k: 's', t: me + ' 일간과 ' + sPairName(D.s, Q.ds) + '합' }); got[i] = 1; }
+        if (bHap(D.b, Q.db)) { hits.push({ w: 2.5, k: 'h', t: me + ' 일지와 ' + bPairName(D.b, Q.db) + '합' }); got[i] = 1; }
+        if (bTriad(D.b, Q.db)) { hits.push({ w: 1.5, k: 't', t: me + ' 일지와 ' + triadName(D.b, Q.db, -1) + ' 반합' }); got[i] = 1; }
+        if (nob[i].indexOf(D.b) >= 0) { hits.push({ w: 2, k: 'n', t: me + ' 귀인 글자 ' + S.BRANCHES[D.b] }); got[i] = 1; }
+      });
+      if (!hits.length) return;
+      hits.forEach(function (h) { sc += h.w; });
+      if (got[0] && got[1]) sc += 1.5; // 둘 다에게 걸리는 날
+      hits.sort(function (p, q) { return q.w - p.w; });
+      cand.push({ idx: idx, D: D, hits: hits, score: sc, wk: D.wd === 0 || D.wd === 6 ? 1 : 0, h: fnv(seed + '|day|' + idx) });
+    });
+    cand.sort(function (p, q) { return q.score - p.score || q.wk - p.wk || p.h - q.h || p.idx - q.idx; });
+    var picks = [];
+    [[30, 1], [30, 0], [14, 0], [1, 0]].forEach(function (rule) { // 한 달 이상 떨어지고 일진이 서로 다른 날부터. 모자랄 때만 느슨하게
+      for (var i = 0; i < cand.length && picks.length < 3; i++) {
+        var c = cand[i];
+        if (picks.every(function (p) { return Math.abs(p.idx - c.idx) >= rule[0] && (!rule[1] || p.D.s !== c.D.s || p.D.b !== c.D.b); })) picks.push(c);
+      }
+    });
+    var usedUse = {};
+    picks.forEach(function (c) {
+      var k = c.hits[0].k, i;
+      for (i = 0; i < c.hits.length; i++) if (!usedUse[c.hits[i].k]) { k = c.hits[i].k; break; }
+      usedUse[k] = 1; c.use = DAY_USE[k];
+    });
+    picks.sort(function (p, q) { return p.idx - q.idx; });
+    x.days = picks.map(function (c) {
+      var D = c.D, why = c.hits.slice(0, 3).map(function (h) { return h.t; }).join(' · ');
+      var label = D.m + '월 ' + D.d + '일(' + WD[D.wd] + ') ' + S.STEMS[D.s] + S.BRANCHES[D.b] + '일';
+      return { m: D.m, d: D.d, wd: D.wd, s: D.s, b: D.b, score: c.score, use: c.use, label: label, why: why, text: label + ' — ' + why };
+    });
+    // 6) 궁금한 것 다섯: 좋은 달 · 조심할 달 · 그래서 할 것
+    x.topics = TOPICS.map(function (t) {
+      var G = [], Bd = [], So = [], lines = [];
+      months.forEach(function (mo) {
+        if (t.th && mo.theme !== t.th) return;
+        if ('STJ'.indexOf(mo.mood) >= 0) G.push(mo); else if ('CR'.indexOf(mo.mood) >= 0) Bd.push(mo); else if (t.th) So.push(mo);
+      });
+      var all = G.concat(Bd, So).sort(function (p, q) { return p.M - q.M; });
+      G = G.sort(function (p, q) { return q.score - p.score || p.M - q.M; }).slice(0, 3).sort(function (p, q) { return p.M - q.M; });
+      Bd = Bd.sort(function (p, q) { return p.score - q.score || p.M - q.M; }).slice(0, 3).sort(function (p, q) { return p.M - q.M; });
+      function paren(arr, ph) {
+        if (!t.th) return arr.map(function (mo) { return mo.M + '월 ' + mo.word; }).join(', ');
+        var one = arr.every(function (mo) { return mo.p === arr[0].p; });
+        return (one ? P[arr[0].p].name : arr.map(function (mo) { return mo.M + '월 ' + P[mo.p].name; }).join(', ')) + '에게 ' + ph;
+      }
+      if (G.length) lines.push(t.g.replace('{L}', mlist(G)) + '(' + paren(G, t.gp) + ').');
+      else if (So.length) {
+        var one = So.every(function (mo) { return mo.p === So[0].p; });
+        lines.push(t.solo.replace('{L}', mlist(So)).replace('{N}', one ? nameIn(P[So[0].p].name, '', ' ') + '쪽' : '둘 다'));
+      }
+      if (Bd.length) lines.push(t.b.replace('{L}', mlist(Bd)) + '(' + paren(Bd, t.bp) + ').');
+      if (G.length && Bd.length) lines.push(t.both.replace('{G}', mlist(G)).replace('{B}', mlist(Bd)));
+      else if (G.length) lines.push(t.go.replace('{G}', mlist(G)));
+      else if (Bd.length) lines.push(t.bo.replace('{B}', mlist(Bd)));
+      else if (So.length) lines.push(SOLO_DO.replace('{best}', bestM));
+      else lines.push(t.none);
+      return {
+        k: t.k, label: t.label, th: t.th, good: G.map(function (mo) { return mo.M; }), bad: Bd.map(function (mo) { return mo.M; }), solo: So.map(function (mo) { return mo.M; }), lines: lines,
+        basis: all.length ? all.map(function (mo) { return mo.M + '월 ' + mo.pname + ' ' + (t.th ? P[mo.p].name + ' ' : '') + mo.word; }).join(' · ') : '열두 달 카드 가운데 이 주제가 걸린 달 없음'
+      };
+    });
+    return x;
+  }
+
   function play(inA, inB, rel) {
     rel = 'LFMW'.indexOf(rel) >= 0 ? rel : 'L';
     var A = person(inA, '이쪽'), B = person(inB, '저쪽');
@@ -981,7 +1234,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
     var lineBasis = A.name + ' ' + STEM_NAME[A.ds] + ' × ' + B.name + ' ' + STEM_NAME[B.ds] + ' = ' + lb;
     var br = bChung(A.db, B.db) ? bPairName(A.db, B.db) + '충' : bHap(A.db, B.db) ? bPairName(A.db, B.db) + '합' : bTriad(A.db, B.db) ? triadName(A.db, B.db, -1) + ' 반합' : bHyeong(A.db, B.db) ? bPairName(A.db, B.db) + '형' : A.db === B.db ? '같은 글자' : '';
     if (br) lineBasis += ' · 일지 ' + br;
-    return { A: A, B: B, rel: rel, months: months, worst: worst.M, best: best.M, line: line, lineBasis: lineBasis };
+    return { A: A, B: B, rel: rel, months: months, worst: worst.M, best: best.M, line: line, lineBasis: lineBasis, x: extras(A, B, rel, months, seed, best.M) };
   }
 
   // 두 글자를 맞대면 무엇인가 (계산 장면의 도장). 천간끼리 또는 지지끼리
@@ -1035,7 +1288,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
     } catch (e) { return null; }
   }
 
-  root.GAME = { play: play, relate: relate, nunchi: nunchi, encode: encode, decode: decode, josa: josa, CHAR: CHAR, STEM_NAME: STEM_NAME, BRANCH_NAME: BRANCH_NAME, POOL: POOL };
+  root.GAME = { play: play, relate: relate, nunchi: nunchi, encode: encode, decode: decode, josa: josa, CHAR: CHAR, STEM_NAME: STEM_NAME, BRANCH_NAME: BRANCH_NAME, POOL: POOL, NOBLE: NOBLE, TOPICS: TOPICS, NEW_TEXT: { MANUAL: MANUAL, WHY: WHY, BWHY: BWHY, NOBLE_LINE: NOBLE_LINE, NOBLE_REL: NOBLE_REL } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 
@@ -1438,6 +1691,9 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
       '<li>일주는 자정에 바뀜. 밤 자시에 태어나도 그날 일주 그대로.</li>' +
       '<li>태어난 시는 30분 보정(자시 23:30~01:29)을 쓰고, 옛 표준시(1954~61)와 서머타임이 있던 해는 그 시계에 맞춤. 시를 모르면 낮 12시로 봄.</li>' +
       '<li>달마다의 사건은 2027년 그 달의 간지와 두 사람 일주 사이의 합·충·형·생·극에서 나옴. 문장은 거기에 붙인 우리말 풀이.</li>' +
+      '<li>귀인 달은 일간으로 찾는 천을귀인 글자가 2027년 그 달의 월지로 오는 달. 사용 설명서는 일간, 부딪히는 이유는 두 일간의 오행(생·극·합·충)과 두 일지에서 나옴.</li>' +
+      '<li>좋은 날은 2027년 365일의 일진을 다 계산해, 두 사람 일간·일지와 합이 되거나 귀인 글자인 날 가운데 충이 하나도 없는 날을 고름.</li>' +
+      '<li>삼재는 띠(연주의 지지)로 봄. 띠는 입춘 기준으로 봤고, 설날 기준으로 보는 집도 있음.</li>' +
       '</ol><p>재미로 보는 것. 사는 곳의 경도 차이(서울 약 32분)는 따로 넣지 않았음.</p></details>';
 
   function showRes(anim) {
@@ -1659,10 +1915,47 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
       list += '<div class="mi"><div class="h"><b>' + mo.M + '월</b><span class="seal" style="background:' + TONE[mo.mood] + '">' + sealText(mo) + '</span>' + whoHTML(mo, true) + '</div><div class="h"><span class="t">' + esc(mo.t) + '</span></div><p>' + esc(mo.b) + '</p><p class="bs">근거: ' + esc(mo.basis) + '</p></div>';
     });
     $('all-list').innerHTML = list;
+    $('more').innerHTML = moreHTML();
     $('how-final').innerHTML = HOW_HTML;
     $('toast').textContent = ''; $('sharebox').classList.remove('on');
     try { $('all').open = false; } catch (e) {}
   }
+  // 예보 아래 덧칸: 궁금한 것 · 사용 설명서 · 부딪히는 이유 · 귀인 달과 삼재 · 좋은 날 (전부 R.x, 엔진 계산)
+  function moreHTML() {
+    var x = R.x, h = '', P = [R.A, R.B];
+    function row(k, t) { return '<div class="k">' + k + '</div><p>' + esc(t) + '</p>'; }
+    h += '<div class="mh">둘의 2027, 더 깊이<small>궁금한 것 · 사용 설명서 · 부딪히는 이유 · 귀인 달 · 좋은 날</small></div>';
+    h += '<section class="xc"><h2>궁금한 것 고르기</h2><div class="chips" id="chips" role="group" aria-label="궁금한 것">';
+    x.topics.forEach(function (t, i) { h += '<button type="button" data-t="' + i + '" aria-pressed="false">' + esc(t.label) + '</button>'; });
+    h += '</div><div class="ans" id="ans" aria-live="polite"><p class="hint">하나 고르면 둘의 열두 달에서 찾아서 답함.</p></div></section>';
+    x.manual.forEach(function (m, i) {
+      h += '<section class="xc man ' + (i ? 'b' : 'a') + '"><div class="mhd happy">' + charSVG(P[i].ds) + '<div><h2>' + esc(m.title) + '</h2><div class="sub">' + esc(m.sub) + '</div></div></div>' +
+        row('잘 먹히는 것', m.good) + row('화났을 때 푸는 법', m.calm) +
+        '<div class="k">절대 하면 안 되는 말</div><p><b class="q">「' + esc(m.quote) + '」</b> ' + esc(m.never) + '</p></section>';
+    });
+    h += '<section class="xc"><h2>둘이 부딪히는 진짜 이유</h2>' + row('왜 부딪히나', x.clash.why) + row('그래서 이렇게', x.clash.how) + row('사는 박자', x.clash.life) + '<div class="bs">근거: ' + esc(x.clash.basis) + '</div></section>';
+    h += '<section class="xc"><h2>귀인이 오는 달</h2>';
+    x.noble.forEach(function (n) { h += '<div class="nb"><div class="hd">' + esc(n.head) + '</div><p>' + esc(n.line) + '</p>' + (n.near ? '<p>' + esc(n.near) + '</p>' : '') + '</div>'; });
+    if (x.nobleBoth) h += '<p>' + esc(x.nobleBoth) + '</p>';
+    h += '<div class="bs">근거: ' + esc(x.noble[0].basis) + (x.noble[1].basis !== x.noble[0].basis ? ' · ' + esc(x.noble[1].basis) : '') + ' · 2027년 그 달의 월지</div>' +
+      '<div class="sj">' + row('삼재', x.samjae.line) + '<div class="bs">근거: ' + esc(x.samjae.basis) + ' · 띠는 입춘 기준</div></div></section>';
+    h += '<section class="xc"><h2>둘이 일 벌이기 좋은 날</h2><div class="sub">여행 예약, 큰 결정, 어려운 얘기 꺼내기</div>';
+    x.days.forEach(function (d, i) { h += '<div class="dy"><div class="no">' + (i + 1) + '</div><div class="bd"><div class="dt">' + esc(d.label) + '<span class="use">' + esc(d.use) + '</span></div><div class="wy">' + esc(d.why) + '</div></div></div>'; });
+    h += '<div class="bs">2027년 365일의 일진 가운데 두 사람과 합이 되고 충은 없는 날. 서로 한 달 이상 떨어진 셋.</div></section>';
+    return h;
+  }
+  function showTopic(i) {
+    var t = R && R.x.topics[i]; if (!t) return;
+    var bs = $('chips').querySelectorAll('button');
+    for (var k = 0; k < bs.length; k++) bs[k].setAttribute('aria-pressed', k === i ? 'true' : 'false');
+    var h = '<div class="ac"><div class="k">' + esc(t.label) + '</div>';
+    t.lines.forEach(function (l, k) { h += '<p' + (k === t.lines.length - 1 && t.lines.length > 1 ? ' class="do"' : '') + '>' + esc(l).replace(/\d+월(?:·\d+월)+/g, function (m) { return '<span class="nw">' + m + '</span>'; }) + '</p>'; });
+    $('ans').innerHTML = h + '<div class="bs">근거: ' + esc(t.basis) + '</div></div>';
+  }
+  $('more').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-t]') : null; if (!b) return;
+    audioKick(); sfx('ok'); showTopic(+b.getAttribute('data-t'));
+  });
   function shareText() {
     var w = R.months[R.worst - 1], g = R.months[R.best - 1], sc = state.shared ? state.sharedScore : state.score;
     return R.A.name + ' × ' + R.B.name + ' 2027 예보\n' +
