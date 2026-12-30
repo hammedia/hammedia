@@ -234,14 +234,14 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
     <div class="who-is" id="who-is"></div>
     <div class="row"><select id="by" aria-label="태어난 해(양력, 선택)"></select><select id="bm" aria-label="태어난 달"></select><select id="bd" aria-label="태어난 날"></select></div>
   </div>
-  <ul class="tips"><li><i>하나</i><span>손바닥을 쫙 펴고, 손목부터 손끝까지 다 나오게.</span></li><li><i>둘</i><span>밝은 곳에서, 플래시 없이. 손금에 살짝 그늘이 지면 더 잘 잡힘.</span></li></ul>
+  <ul class="tips"><li><i>하나</i><span>손바닥을 쫙 펴고, 손목부터 손끝까지 다 나오게.</span></li><li><i>둘</i><span>밝은 곳에서, 플래시 없이. 손금에 살짝 그늘이 지면 더 잘 잡힘.</span></li><li><i>셋</i><span>어느 손이든 됨. 왼손은 타고난 쪽, 오른손은 만들어 가는 쪽으로 봄. 둘 다 해 봐도 됨.</span></li><li><i>넷</i><span>뒷카메라로 찍을 것. 셀카 카메라는 좌우를 뒤집어 왼손·오른손이 바뀔 수 있음.</span></li></ul>
   <div id="notice"></div>
   <div class="err" id="err" role="alert"></div>
   <label class="btn" id="pick" for="file">손바닥 사진 고르기 · 찍기</label>
   <input class="vh" type="file" id="file" accept="image/*" aria-label="손바닥 사진 고르기 · 찍기">
   <div class="load" id="load" role="status"></div>
   <div class="keep">사진은 이 폰 안에서만 재고 어디에도 보내지 않음.<small>저장도 안 함. 화면을 닫으면 사라짐. 생일도 이 화면 안에서만 계산함.</small></div>
-  <p class="tiny foot">재미로 보는 것. 못 찾은 선은 못 찾았다고 적음.</p>
+  <p class="tiny foot">재미로 보는 것. 못 찾은 선은 못 찾았다고 적음.<br>감정선·두뇌선·생명선 세 줄만 봄. 생명선은 수명이 아니라 기운으로만 읽음.<br>처음 한 번은 재는 도구 18MB쯤을 받음. 와이파이 권함.</p>
   <div class="others"><a id="to-other0" href="#">관상 보기</a><a id="to-saju0" href="#">둘이 넣는 2027 사주 게임</a></div>
 </section>
 
@@ -533,7 +533,7 @@ function sajuOf(b) { var p = S.pillars({ y: b.y, m: b.m, d: b.d }); return { p: 
 function refreshWho() {
   var b = getBirth(), ava = $('ava'), is = $('who-is');
   if (b && b !== 'bad') { var sj = sajuOf(b); ava.innerHTML = charSVG(sj.ds); ava.classList.add('has'); is.innerHTML = '<b>' + sj.stem + ' · ' + esc(sj.nick) + '</b> — ' + esc(sj.line); }
-  else { ava.textContent = AVA_TEXT; ava.classList.remove('has'); is.textContent = b === 'bad' ? '생일은 해·월·일을 다 넣거나 다 비울 것' : '생일(양력)은 선택. 넣으면 사주 캐릭터와 맞대어 줌'; }
+  else { ava.textContent = AVA_TEXT; ava.classList.remove('has'); is.textContent = b === 'bad' ? '생일은 해·월·일을 다 넣거나 다 비울 것' : '생일(양력)은 선택. 넣으면 사주 캐릭터와 맞대어 줌. 시는 안 물어봄(여기선 태어난 날의 글자만 씀)'; }
 }
 // 오행 사이: 같음 / 내가 낳음(생) / 나를 낳음 / 내가 누름(극) / 나를 누름
 function elRel(a, b) { if (a === b) return 'same'; if ((a + 1) % 5 === b) return 'gen'; if ((b + 1) % 5 === a) return 'fed'; if ((a + 2) % 5 === b) return 'ctl'; return 'hit'; }

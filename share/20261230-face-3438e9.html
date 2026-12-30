@@ -234,14 +234,14 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
     <div class="who-is" id="who-is"></div>
     <div class="row"><select id="by" aria-label="태어난 해(양력, 선택)"></select><select id="bm" aria-label="태어난 달"></select><select id="bd" aria-label="태어난 날"></select></div>
   </div>
-  <ul class="tips"><li><i>하나</i><span>정면 얼굴. 카메라는 눈높이에, 밝은 곳에서.</span></li><li><i>둘</i><span>머리카락이 이마와 눈썹을 가리지 않게. 안경은 괜찮음.</span></li></ul>
+  <ul class="tips"><li><i>하나</i><span>정면 얼굴. 카메라는 눈높이에, 밝은 곳에서.</span></li><li><i>둘</i><span>머리카락이 이마와 눈썹을 가리지 않게. 안경은 괜찮음.</span></li><li><i>셋</i><span>무표정으로, 팔을 뻗어 조금 떨어져서. 웃거나 바짝 찍으면 입꼬리와 코가 다르게 재짐.</span></li><li><i>넷</i><span>본인 사진이나 허락받은 사람 사진만.</span></li></ul>
   <div id="notice"></div>
   <div class="err" id="err" role="alert"></div>
   <label class="btn" id="pick" for="file">얼굴 사진 고르기 · 찍기</label>
   <input class="vh" type="file" id="file" accept="image/*" aria-label="얼굴 사진 고르기 · 찍기">
   <div class="load" id="load" role="status"></div>
   <div class="keep">사진은 이 폰 안에서만 재고 어디에도 보내지 않음.<small>저장도 안 함. 화면을 닫으면 사라짐. 생일도 이 화면 안에서만 계산함.</small></div>
-  <p class="tiny foot">재미로 보는 것. 생김새에 점수를 매기지 않음.</p>
+  <p class="tiny foot">재미로 보는 것. 생김새에 점수를 매기지 않음.<br>같은 사람도 사진마다 숫자가 조금 달라짐(각도·표정·거리 탓).<br>처음 한 번은 재는 도구 14MB쯤을 받음. 와이파이 권함.</p>
   <div class="others"><a id="to-other0" href="#">손금 보기</a><a id="to-saju0" href="#">둘이 넣는 2027 사주 게임</a></div>
 </section>
 
@@ -533,7 +533,7 @@ function sajuOf(b) { var p = S.pillars({ y: b.y, m: b.m, d: b.d }); return { p: 
 function refreshWho() {
   var b = getBirth(), ava = $('ava'), is = $('who-is');
   if (b && b !== 'bad') { var sj = sajuOf(b); ava.innerHTML = charSVG(sj.ds); ava.classList.add('has'); is.innerHTML = '<b>' + sj.stem + ' · ' + esc(sj.nick) + '</b> — ' + esc(sj.line); }
-  else { ava.textContent = AVA_TEXT; ava.classList.remove('has'); is.textContent = b === 'bad' ? '생일은 해·월·일을 다 넣거나 다 비울 것' : '생일(양력)은 선택. 넣으면 사주 캐릭터와 맞대어 줌'; }
+  else { ava.textContent = AVA_TEXT; ava.classList.remove('has'); is.textContent = b === 'bad' ? '생일은 해·월·일을 다 넣거나 다 비울 것' : '생일(양력)은 선택. 넣으면 사주 캐릭터와 맞대어 줌. 시는 안 물어봄(여기선 태어난 날의 글자만 씀)'; }
 }
 // 오행 사이: 같음 / 내가 낳음(생) / 나를 낳음 / 내가 누름(극) / 나를 누름
 function elRel(a, b) { if (a === b) return 'same'; if ((a + 1) % 5 === b) return 'gen'; if ((b + 1) % 5 === a) return 'fed'; if ((a + 2) % 5 === b) return 'ctl'; return 'hit'; }

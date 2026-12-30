@@ -258,6 +258,8 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important}
 }
+.why{margin:8px 2px 0;line-height:1.5}
+.soon{margin-top:8px;text-align:center;font-size:13px;font-weight:800;color:var(--ink2);border:1.5px dashed var(--line);border-radius:10px;padding:9px 6px}
 </style>
 </head>
 <body>
@@ -272,13 +274,14 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
   <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="who">
     <div class="top"><div class="ava" id="ava">괘</div><input type="text" id="name" maxlength="8" placeholder="이름이나 별명 (안 넣어도 됨)" autocomplete="off" enterkeyhint="done" aria-label="이름이나 별명"></div>
-    <div class="who-is" id="who-is">양력 생일을 넣으면 음력 생일로 바꿔서 괘를 뽑음. 태어난 시는 안 물어봄. 토정비결은 시를 안 씀.</div>
+    <div class="who-is" id="who-is">양력 생일을 넣으면 음력으로 바꿔서 괘를 뽑음. 태어난 시는 안 물어봄. 토정비결은 태어난 해·달·날 세 가지로만 괘를 뽑는 옛 방법이라 시가 들어갈 자리가 없음.</div>
     <div class="row"><select id="by" aria-label="태어난 해(양력)"></select><select id="bm" aria-label="태어난 달(양력)"></select><select id="bd" aria-label="태어난 날(양력)"></select></div>
   </div>
+  <p class="tiny why">시까지 넣고 보는 건 사주임. <b>혼자 보는 사주는 개봉박두.</b><br>음력 생일만 아는 분은 지금은 양력으로 바꿔 넣을 것. 음력으로 넣기도 곧 열림.</p>
   <div class="err" id="err" role="alert"></div>
   <button type="button" class="btn" id="go">괘 뽑기</button>
   <p class="tiny foot">생일은 서버로 가지 않고 이 화면 안에서만 계산함. 저장도 안 함.<br>재미로 보는 것. 중요한 결정은 본인이 할 것.</p>
-  <div class="rooms"><div class="k">같은 집의 다른 방</div><div class="g"><a id="to-saju0" href="#">둘이 넣는<br>2027</a><a id="to-face0" href="#">사진 한 장<br>관상</a><a id="to-palm0" href="#">사진 한 장<br>손금</a></div></div>
+  <div class="rooms"><div class="k">같은 집의 다른 방</div><div class="g"><a id="to-saju0" href="#">둘이 넣는<br>2027</a><a id="to-face0" href="#">사진 한 장<br>관상</a><a id="to-palm0" href="#">사진 한 장<br>손금</a></div><div class="soon">혼자 보는 사주 · 개봉박두</div></div>
 </section>
 
 <section class="screen" id="s-calc" aria-label="괘 뽑기">
@@ -1062,7 +1065,7 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
   function lunText(l) { return l.y + '년 ' + (l.leap ? '윤' : '') + l.m + '월 ' + l.d + '일'; }
   function preview() {
     var b = readBirth(), el = $('who-is'), av = $('ava');
-    if (!b) { el.textContent = '양력 생일을 넣으면 음력 생일로 바꿔서 괘를 뽑음. 태어난 시는 안 물어봄. 토정비결은 시를 안 씀.'; av.className = 'ava'; av.textContent = '괘'; return; }
+    if (!b) { el.textContent = '양력 생일을 넣으면 음력으로 바꿔서 괘를 뽑음. 태어난 시는 안 물어봄. 토정비결은 태어난 해·달·날 세 가지로만 괘를 뽑는 옛 방법이라 시가 들어갈 자리가 없음.'; av.className = 'ava'; av.textContent = '괘'; return; }
     var l = LN.toLunar(b.y, b.m, b.d), ds = S.pillars(b).day.s;
     el.innerHTML = '음력으로는 <b>' + lunText(l) + '</b>생. 태어난 날의 글자는 ' + S.STEMS_H[ds] + ', 캐릭터는 <b>' + esc(TJ.CHAR[ds]) + '</b>.';
     av.className = 'ava has happy'; av.innerHTML = actorHTML(ds);
@@ -1260,7 +1263,7 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
       '<div class="toast" id="toast" role="status"></div><div class="sharebox" id="sharebox"><p class="tiny" style="margin:0 0 4px">아래 글을 길게 눌러 복사해서 보내면 됨.</p><textarea id="sharetext" readonly aria-label="보낼 글"></textarea></div>';
 
     h += '<div class="more"><div class="mh">같은 집의 다른 방<small>관상·손금에는 이름과 생일이 같이 넘어감</small></div><div class="links">' +
-      '<a class="btn ghost sm" id="to-saju" href="' + LINKS.saju + '">둘이 넣는 2027 열두 달</a><a class="btn ghost sm" id="to-face" href="' + LINKS.face + hs + '">사진 한 장 관상</a><a class="btn ghost sm" id="to-palm" href="' + LINKS.palm + hs + '">사진 한 장 손금</a></div></div>';
+      '<a class="btn ghost sm" id="to-saju" href="' + LINKS.saju + '">둘이 넣는 2027 열두 달</a><a class="btn ghost sm" id="to-face" href="' + LINKS.face + hs + '">사진 한 장 관상</a><a class="btn ghost sm" id="to-palm" href="' + LINKS.palm + hs + '">사진 한 장 손금</a></div><div class="soon">혼자 보는 사주 · 개봉박두</div></div>';
 
     var up = C.up, mid = C.mid, low = C.low;
     h += '<details class="how" id="how"><summary>어떻게 계산했나</summary><ol>' +
