@@ -2269,7 +2269,7 @@ var HMCARD = (function () {
   function code() { return G.encode(R.A, R.B, R.rel, state.shared ? state.sharedScore : state.score); }
   function finish() {
     state.shared = false; renderFinal(); show('final'); sfx('J');
-    try { if (window.history && history.replaceState) history.replaceState(null, '', '#' + code()); else location.hash = code(); } catch (e) { try { location.hash = code(); } catch (e2) {} }
+    /* 주소창에 결과(이름·생일)를 써넣지 않는다 */
   }
   function renderFinal() {
     var w = R.months[R.worst - 1], g = R.months[R.best - 1];
@@ -2373,7 +2373,7 @@ var HMCARD = (function () {
     try {
       var base = String(location.href).split('#')[0];
       if (!/^https?:\/\//.test(base)) return '';
-      return base + '#' + code();
+      return base; // 결과 주소에 이름·생일을 담지 않는다
     } catch (e) { return ''; }
   }
   $('acts').addEventListener('click', function (e) {
