@@ -41,9 +41,9 @@ const creditToolsReady=window.MalangCredit?Promise.resolve(creditTools):new Prom
 });
 let credit=null,creditVersion=0,creditReady;
 function showCredit(){
-  $('#brandSubtitle').textContent=credit?'기획 참여 '+credit.name:'MOONLIGHT BAKERY';
-  $('#brandSubtitle').classList.toggle('named-credit',!!credit);
-  $('#creditName').textContent=credit?'어떤 아이디어를 냈을까?':'기획 참여 · 어린이 기획자';
+  $('#brandSubtitle').textContent='기획 참여 함소율';
+  $('#brandSubtitle').classList.add('named-credit');
+  $('#creditName').textContent='어떤 아이디어를 냈을까?';
   if($('#newFair'))$('#newFair').href='./fair.html?play=6'+creditTools.suffix(credit);
   $('#bakeryLink').href='/malang/bakery/'+(credit?'?play=6':'')+creditTools.suffix(credit,'bakery');
   $('#marketLink').href='/malang/bakery/'+(credit?'?play=6':'')+creditTools.suffix(credit,'market');

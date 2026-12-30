@@ -112,7 +112,7 @@ body.night{background-color:#30314d;background-image:radial-gradient(ellipse, #f
 </style>
 <noscript>이 게임은 자바스크립트가 필요해. 주소를 복사해서 Chrome이나 Safari로 열어 봐!</noscript>
 <main>
-<header><h1><svg viewBox="0 0 40 40"><path d="M6 23C-4 19 1 7 10 9Q19 -5 29 9C40 6 45 21 34 23L32 35Q20 39 8 35Z" fill="#fffdf1" stroke="#482f39" stroke-width="2.5"/><path d="M8 29H32" stroke="#cf5563" stroke-width="4"/><path stroke="#482f39" stroke-linecap="round" stroke-width="3" d="M14 17v2m12 -2v2"/><path d="M17 20Q20 24 23 20" stroke="#482f39" fill="none" stroke-width="2"/></svg>말랑공방</h1>
+<header><h1><svg viewBox="0 0 40 40"><path d="M6 23C-4 19 1 7 10 9Q19 -5 29 9C40 6 45 21 34 23L32 35Q20 39 8 35Z" fill="#fffdf1" stroke="#482f39" stroke-width="2.5"/><path d="M8 29H32" stroke="#cf5563" stroke-width="4"/><path stroke="#482f39" stroke-linecap="round" stroke-width="3" d="M14 17v2m12 -2v2"/><path d="M17 20Q20 24 23 20" stroke="#482f39" fill="none" stroke-width="2"/></svg><span>말랑공방<small style="display:block;font-size:12px;letter-spacing:0;line-height:1.3">기획 참여 함소율</small></span></h1>
 <div class=tools><button id=sound aria-label="효과음"></button><button id=book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="2" width="18" height="20" rx="4" fill="#ffc283"/><path d="M8 2v20M11 8h7m-7 4h5"/></svg><span id=count></span></button><button id=help aria-label="놀이 방법">?</button></div></header>
 <section class=ticket><div class=guest><div class=avatar></div><div><div class=small id=order></div><div class=talk aria-live=polite></div></div></div><div class=recipe></div></section>
 <div class=status><span class=life></span><span id=chain></span><strong id=score></strong></div>
@@ -1722,7 +1722,7 @@ function lanterns(host, api) {
   root.MalangCredit={read,suffix};
 })(window);
 
-// Display credit is carried by a verified URL fragment and never saved in game data.
+// Keep legacy invitation routing separate from public attribution.
 let friendCredit=null,creditRequest=0
 async function refreshCredit(){
  const request=++creditRequest,hash=location.hash
@@ -1734,9 +1734,9 @@ async function refreshCredit(){
 function paintCredit(){
  const label=$('#credits-dialog .credit-feature strong')
  // The offline keepsake has its own signed credit card.
- if(label&&!$('#credits-dialog .credit-sign'))label.textContent=friendCredit?'기획 참여 '+friendCredit.name:'어린이 기획자'
+ if(label&&!$('#credits-dialog .credit-sign'))label.textContent='기획 참여 함소율'
  screen.querySelectorAll('[data-credit-by]').forEach(el=>{
-  el.textContent=friendCredit?'기획 참여 '+friendCredit.name:''
+  el.textContent='기획 참여 함소율'
  })
 }
 async function acceptGiftCredit(raw){
@@ -1774,7 +1774,7 @@ function show(title,html,back=leave){
  stop()
  screen.className=""
  exit=back
- screen.innerHTML=nightSky()+waterfront()+`<div class="m-head"><button class="m-round" data-back aria-label="${back===leave?'공방으로 돌아가기':'야시장으로 돌아가기'}"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19" stroke="#fff3da" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></button><div>${friendCredit?'<small class="credit-by" data-credit-by></small>':''}<h2 id="moon-title" tabindex="-1" autofocus>${title}</h2></div><button class="m-round" data-sound></button></div>`+html
+ screen.innerHTML=nightSky()+waterfront()+`<div class="m-head"><button class="m-round" data-back aria-label="${back===leave?'공방으로 돌아가기':'야시장으로 돌아가기'}"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19" stroke="#fff3da" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></button><div><small class="credit-by" data-credit-by>기획 참여 함소율</small><h2 id="moon-title" tabindex="-1" autofocus>${title}</h2></div><button class="m-round" data-sound></button></div>`+html
  paintCredit()
  const audio=screen.querySelector('[data-sound]')
  audio.setAttribute('aria-label','소리와 진동 설정')
@@ -2004,7 +2004,7 @@ function page(title,html,back,cls='',receive=false){
  screen.className='shop '+cls
  exit=back||marketHome
  screen.innerHTML=`<div class="night-dots"></div><div class="bakery-top">${back?'<button class="orb" data-back aria-label="뒤로">'+icon('back')+'</button>':icon('moon')}
- <div><small ${friendCredit?'class="credit-by" data-credit-by':''}>말랑공방</small><h2 id="moon-title" tabindex="-1" autofocus>${title}</h2></div>
+ <div><small class="credit-by" data-credit-by>기획 참여 함소율</small><h2 id="moon-title" tabindex="-1" autofocus>${title}</h2></div>
  ${receive?'<button id="enter" class="mail">'+icon('mail')+'선물 열기</button>':''}
  <button class="orb" id="settings" aria-label="소리와 진동 설정">${icon('gear')}</button></div>${html}
  <div class="fine">${!back&&linkFor()?'<button id="invite">친구 초대</button>':''}<button id="credits">만든 사람들</button>${canSave?'':'<span>이 창에서만 놀 수 있어요 · 저장 꺼짐</span>'}</div>`

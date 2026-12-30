@@ -248,7 +248,8 @@ window.addEventListener('pagehide',()=>{disconnect();bgm.pause()});
 window.addEventListener('pageshow',e=>{if(e.persisted)gallery()});
 (async()=>{
  const c=await window.MalangCredit?.read('#p='+(hash.get('p')||''));
- if(c){credit='p='+c.token;byId('creator').textContent='기획 참여 '+c.name;byId('door').href='./?play=6#'+credit}
+ byId('creator').textContent='기획 참여 함소율';
+ if(c){credit='p='+c.token;byId('door').href='./?play=6#'+credit}
  const q=new URLSearchParams(location.search),g=q.get('game'),hostRoom=hash.get('host');
  const roomOk=x=>x&&/^[-_A-Za-z0-9]{12}$/.test(x);
  if(roomOk(hostRoom)||roomOk(ticket)){
