@@ -257,12 +257,13 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2)}
 .board{position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:46px 46px;gap:4px;margin:2px 0 6px}
 .cell{position:relative;border:1.5px solid var(--line);border-radius:8px 10px 7px 11px / 10px 7px 11px 8px;background:var(--card);overflow:hidden}
 .cell .n{position:absolute;left:5px;top:1px;font-family:var(--serif);font-weight:800;font-size:14px}
+.cell .n small{font-size:10px;font-weight:700;margin-left:1px}
 .cell .h{position:absolute;right:4px;top:4px;font-size:9px;color:var(--ink2);font-family:var(--serif)}
-.cell .s{position:absolute;left:50%;bottom:4px;transform:translateX(-50%) rotate(-7deg) scale(0);font-family:var(--serif);font-weight:800;font-size:12px;
-  color:#fff8ea;padding:0 5px;border-radius:4px;white-space:nowrap;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.cell .s{position:absolute;left:50%;bottom:4px;transform:translateX(-50%) rotate(-7deg) scale(0);font-family:var(--sans);font-weight:800;font-size:12px;
+  color:#fff8ea;padding:1px 5px;border-radius:4px;white-space:nowrap;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .cell.done .s{transform:translateX(-50%) rotate(-7deg) scale(1)}
 .cell.cur{border-color:var(--ink);border-width:2px}
-.cell.cur .s{bottom:auto;top:2px;left:auto;right:2px;transform:rotate(-7deg) scale(0);font-size:10px}
+.cell.cur .s{bottom:auto;top:2px;left:auto;right:2px;transform:rotate(-7deg) scale(0);font-size:10px;padding:0 3px}
 .cell.cur.done .h{visibility:hidden}
 .cell.cur.done .s{transform:rotate(-7deg) scale(1)}
 .cell[data-mood=C]{background:color-mix(in srgb,var(--hwa) 16%,var(--card))}.cell[data-mood=C] .s{background:var(--hwa)}
@@ -460,7 +461,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
 <section class="screen" id="s-game" aria-label="열두 달 보드">
   <div class="bar">
     <div class="now" id="now"></div>
-    <div class="sc" id="sc">눈치 0</div>
+    <div class="sc" id="sc">맞힌 달 0</div>
     <button type="button" class="snd" id="snd" aria-pressed="true">소리 켬</button>
   </div>
   <div class="board" id="board"></div>
@@ -700,8 +701,8 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
     { nick: '바다', line: '속을 알 수 없음. 본인도 모름.' },
     { nick: '빗방울', line: '조용히 스며들어 이미 와 있음.' }
   ];
-  var MOOD_WORD = { C: '쾅', R: '흥', S: '꿀', T: '짝', J: '대박' };
-  var SOLO_WORD = { '식': '냠', '재': '돈', '관': '일', '인': '쿨', '비': '나' };
+  var MOOD_WORD = { C: '다툼', R: '삐짐', S: '달달', T: '찰떡', J: '대박' };
+  var SOLO_WORD = { '식': '입맛', '재': '지갑', '관': '일복', '인': '충전', '비': '내 멋' };
   var THEMES = ['인', '식', '재', '관', '비'];
   var THEME_WORD = { '비': '친구이자 맞수', '식': '먹을 것과 말', '재': '돈', '관': '일과 잔소리', '인': '쉼과 챙김' };
   var TRIADS = [[8, 0, 4], [5, 9, 1], [2, 6, 10], [11, 3, 7]]; // b%4 = 0 신자진, 1 사유축, 2 인오술, 3 해묘미
@@ -794,9 +795,9 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
   T('S', '식', '{m}에 밤새 수다를 여는 사람은?', '{p이} 말문 열고 새벽 2시', '{p}의 안 하던 얘기까지 나옴. 다음 날 피곤한데 둘 다 기분은 좋음.', { alt: { W: { t: '{p이} 말문 열고 점심이 두 시간', b: '{p}의 안 하던 얘기까지 나옴. 오후가 피곤한데 둘 다 기분은 좋음.' } } });
   T('S', '재', '{m}에 한턱 쏘는 사람은?', '{p}의 지갑이 열리는 달', '{o은} 사양하지 말 것. {p}에게 이런 달 자주 안 옴. {o은} 제일 비싼 걸로 고를 것.');
   T('S', '재', '{m}에 선물을 사 오는 사람은?', '{p이} 뭘 들고 옴', "기념일도 아닌데 {p이} 선물을 사 옴. {o은} '왜?'라고 묻지 말고 '헐'이라고 할 것.");
-  T('S', '재', '{m}에 공돈이 생기는 사람은?', '{p}에게 생각 못 한 돈이 들어옴', '{p}의 환급이든 당첨이든. {o은} 옆에 붙어 있으면 치킨 정도는 떨어짐.');
+  T('S', '재', '{m}에 공돈이 생기는 사람은?', '{p}에게 생각 못 한 돈이 들어옴', '{p}의 환급이든 당첨이든. {o은} 옆에 붙어 있으면 치킨 정도는 떨어짐.', { w: 'p' });
   T('S', '재', "{m}에 '이번엔 내가 살게'를 말하는 사람은?", "{p}: '이번엔 내가 살게'", '{p}, 진심임. {o은} 다음을 기약하지 말고 디저트까지 시킬 것.', { only: 'F' });
-  T('S', '관', '{m}에 일이 잘 풀려 기분 좋은 사람은?', '{p}, 밖에서 칭찬받고 옴', '{p은} 기분이 좋아서 다 들어줌. {o은} 부탁할 게 있으면 이 달에 할 것.');
+  T('S', '관', '{m}에 일이 잘 풀려 기분 좋은 사람은?', '{p}, 밖에서 칭찬받고 옴', '{p은} 기분이 좋아서 다 들어줌. {o은} 부탁할 게 있으면 이 달에 할 것.', { w: 'p' });
   T('S', '관', '{m}에 미뤄 둔 걸 드디어 해치우는 사람은?', '{p이} 미루던 걸 해냄', '{o이} 석 달 전에 말한 그것임. {o은} 놀라지 말고 크게 칭찬할 것. 그래야 {p이} 또 함.');
   T('S', '관', '{m}에 계획을 다 짜 오는 사람은?', '{p이} 계획을 다 짜 옴', '{p}의 시간표에 화장실 가는 시간까지 있음. {o은} 몸만 가면 되는 달.');
   T('S', '관', '{m}에 상대 일을 대신 막아 주는 사람은?', '{p이} 대신 총대를 멤', '{p이} {o}의 실수를 조용히 덮어 줌. {o은} 점심 한 번으로는 부족함. 두 번 살 것.', { only: 'W' });
@@ -1472,8 +1473,8 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
   function buildBoard() {
     var b = $('board'), html = '';
     R.months.forEach(function (mo) {
-      var M = mo.M, row = M <= 6 ? 1 : 2, col = M <= 6 ? M : 13 - M;
-      html += '<div class="cell" style="grid-row:' + row + ';grid-column:' + col + '"><span class="n">' + M + '</span><span class="h">' + mo.hanja + '</span><span class="s"></span></div>';
+      var M = mo.M, row = M <= 6 ? 1 : 2, col = M <= 6 ? M : M - 6;
+      html += '<div class="cell" style="grid-row:' + row + ';grid-column:' + col + '"><span class="n">' + M + '<small>월</small></span><span class="s"></span></div>';
     });
     html += '<div class="tok a" id="tok-a">' + actorHTML(R.A.ds) + '</div><div class="tok b" id="tok-b">' + actorHTML(R.B.ds) + '</div>';
     b.innerHTML = html;
@@ -1496,7 +1497,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
     var mo = R.months[i], c = cells[i];
     c.setAttribute('data-mood', mo.mood); c.querySelector('.s').textContent = mo.word; c.classList.add('done');
   }
-  function setScore() { $('sc').textContent = '눈치 ' + state.score; }
+  function setScore() { $('sc').textContent = '맞힌 달 ' + state.score; }
   function clearFx() {
     var st = $('stage'); st.className = 'stage';
     ['act-a', 'act-b'].forEach(function (id) { $(id).className = 'actor ' + (id === 'act-a' ? 'a' : 'b'); });
@@ -1520,7 +1521,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
   }
   function bubble(pi, word, color) {
     var e = document.createElement('span'); e.className = 'bub'; e.textContent = word; e.style.background = color;
-    if (pi === 0) e.style.left = '36%'; else e.style.right = '36%';
+    e.style.left = 'calc(50% - ' + (word.length * 9 + 9) + 'px)';
     $('fx').appendChild(e);
   }
   function playFx(mo, quiet) {
@@ -1545,12 +1546,12 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
   function enterMonth(walk) {
     var mo = R.months[state.idx];
     state.answered = false;
-    $('now').innerHTML = mo.M + '월 <small>' + mo.pname + ' · ' + (state.idx + 1) + '/12</small>';
+    $('now').innerHTML = mo.M + '월 <small>열두 달 중 ' + (state.idx + 1) + '번째</small>';
     $('stage-bg').textContent = mo.hanja;
     cells.forEach(function (c, i) { c.classList.toggle('cur', i === state.idx); });
     var card = $('card');
     card.style.transition = 'none'; card.classList.remove('flipped'); void card.offsetWidth; card.style.transition = '';
-    $('card-back').innerHTML = '<div class="bm">' + mo.M + '월</div><div class="bh">' + mo.hanja + '</div><div class="bt">' + mo.pname + ' 카드 · 아래에서 고르면 뒤집힘</div>';
+    $('card-back').innerHTML = '<div class="bm">' + mo.M + '월</div><div class="bh">' + mo.hanja + '</div><div class="bt">2027년 ' + mo.M + '월은 ' + mo.pname + ' · 아래에서 고르면 뒤집힘</div>';
     $('card-front').innerHTML = '';
     clearTimeout(fxTimer); clearFx();
     if (walk) {
@@ -1575,7 +1576,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
   function frontHTML(mo, ok) {
     var who = mo.p === 0 ? R.A.name : R.B.name;
     return '<div class="hd">' + whoHTML(mo) + '<span class="seal" style="background:' + TONE[mo.mood] + '">' + mo.word + '</span></div>' +
-      (ok === undefined ? '' : '<p class="vd"><span class="seal' + (ok ? '' : ' no') + '">' + (ok ? '맞힘' : '땡') + '</span>질문의 답은 <b>' + esc(who) + '</b> · ' + mo.M + '월 ' + mo.pname + '</p>') +
+      (ok === undefined ? '' : '<p class="vd"><span class="seal' + (ok ? '' : ' no') + '">' + (ok ? '맞힘' : '땡') + '</span>질문의 답은 <b>' + esc(who) + '</b></p>') +
       '<h2>' + esc(mo.t) + '</h2><p class="bd">' + esc(mo.b) + '</p><p class="bs">근거: ' + esc(mo.basis) + '</p>';
   }
   function reveal(k, restoring) {
@@ -1590,7 +1591,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
     clearTimeout(fxTimer);
     fxTimer = setTimeout(function () { playFx(mo, restoring); }, restoring ? 0 : wait(380));
     var last = state.idx === 11;
-    $('qa').innerHTML = '<p class="verdict">' + (ok ? '사주도 ' : '사주는 ') + esc(who) + (G.josa(who, '이').slice(-1) === '이' ? '이라고 함' : '라고 함') + '</p>' +
+    $('qa').innerHTML = 
       '<button type="button" class="btn" id="next">' + (last ? '우리 둘 2027 예보 보기' : (mo.M + 1) + '월로 걷기') + '</button>';
   }
   $('qa').addEventListener('click', function (e) {
@@ -1631,7 +1632,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
       '<div class="tile bad"><div class="k">가장 조심할 달</div><div class="mo">' + w.M + '월</div>' + whoHTML(w, true) + '<div class="tx">' + esc(short(w)) + '</div></div>' +
       '<div class="tile good"><div class="k">가장 좋은 달</div><div class="mo">' + g.M + '월</div>' + whoHTML(g, true) + '<div class="tx">' + esc(short(g)) + '</div></div></div>' +
       '<div class="line"><div class="k">둘의 한 줄</div><p>' + esc(R.line) + '</p><div class="tiny">' + esc(R.lineBasis) + '</div></div>' +
-      (hasSc ? '<div class="nun"><div><div class="k">눈치 점수</div><div class="num">' + sc + '<small> / 12</small></div></div><div class="tx">' + esc(G.nunchi(sc)) + '</div></div>' : '') +
+      (hasSc ? '<div class="nun"><div><div class="k">눈치 점수 · 맞힌 달</div><div class="num">' + sc + '<small> / 12</small></div></div><div class="tx">' + esc(G.nunchi(sc)) + '</div></div>' : '') +
       '<div class="fine">재미로 보는 것 · 생일은 서버로 가지 않고 보내는 주소 안에만 담김</div>';
     $('acts').innerHTML = state.shared
       ? '<button type="button" class="btn" id="again">나도 누구랑 해 보기</button><button type="button" class="btn ghost" id="share">이 예보 다른 데 보내기</button>'
@@ -1651,7 +1652,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
       '조심할 달: ' + w.M + '월 — ' + w.t.replace(new RegExp('^' + w.M + '월, '), '') + '\n' +
       '좋은 달: ' + g.M + '월 — ' + g.t.replace(new RegExp('^' + g.M + '월, '), '') + '\n' +
       '둘의 한 줄: ' + R.line +
-      (sc !== null && sc !== undefined ? '\n눈치 점수: ' + sc + '/12' : '');
+      (sc !== null && sc !== undefined ? '\n눈치 점수(맞힌 달): ' + sc + '/12' : '');
   }
   function shareUrl() {
     try {
