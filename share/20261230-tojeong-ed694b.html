@@ -2,6 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>/* 결과가 담긴 옛 주소는 더 열지 않는다: 이름·생일이 든 해시를 읽기 전에 지운다 */
+(function(){try{var h=String(location.hash||'');var clean=location.pathname+location.search;
+if(/^#r[12]-/.test(h)||/(^#|&)r=1(&|$)/.test(h)){history.replaceState(null,'',clean);return;}
+if(/(^#|&)b=\d{8}/.test(h)){window.addEventListener('load',function(){setTimeout(function(){try{history.replaceState(null,'',clean);}catch(e){}},1200);});}
+}catch(e){}})();</script>
+
 <title>혼자 뽑는 2027 토정비결</title>
 <meta property="og:title" content="혼자 뽑는 2027 토정비결">
 <meta property="og:description" content="생일 하나로 1분. 내 괘 번호와 열두 달에 할 것·하지 말 것을 받아 감. 무료, 생일은 서버로 안 감.">

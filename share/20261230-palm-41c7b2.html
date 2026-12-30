@@ -2,6 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>/* 결과가 담긴 옛 주소는 더 열지 않는다: 이름·생일이 든 해시를 읽기 전에 지운다 */
+(function(){try{var h=String(location.hash||'');var clean=location.pathname+location.search;
+if(/^#r[12]-/.test(h)||/(^#|&)r=1(&|$)/.test(h)){history.replaceState(null,'',clean);return;}
+if(/(^#|&)b=\d{8}/.test(h)){window.addEventListener('load',function(){setTimeout(function(){try{history.replaceState(null,'',clean);}catch(e){}},1200);});}
+}catch(e){}})();</script>
+
 <title>사진 한 장 손금</title>
 <meta property="og:title" content="사진 한 장 손금">
 <meta property="og:description" content="손바닥 사진 한 장으로 1분. 폰 안에서 손 모양과 손금 세 줄을 재서 풀어 줌. 무료, 사진은 폰 밖으로 안 나감.">
