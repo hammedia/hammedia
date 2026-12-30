@@ -2,12 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script>/* 결과가 담긴 옛 주소는 더 열지 않는다: 이름·생일이 든 해시를 읽기 전에 지운다 */
-(function(){try{var h=String(location.hash||'');var clean=location.pathname+location.search;
-if(/^#r[12]-/.test(h)||/(^#|&)r=1(&|$)/.test(h)){history.replaceState(null,'',clean);return;}
-if(/(^#|&)b=\d{8}/.test(h)){window.addEventListener('load',function(){setTimeout(function(){try{history.replaceState(null,'',clean);}catch(e){}},1200);});}
-}catch(e){}})();</script>
-
+<script>/* 이름·생일이 든 주소는 읽지 않고 지운다 */(function(){try{var h=String(location.hash||'');if(/^#r[12]-/.test(h)||/(^#|&)(r=1|b=\d{6,8}|n=[0-9a-fA-F]{2,})/.test(h)){history.replaceState(null,'',location.pathname+location.search);}}catch(e){}})();</script>
 <title>사진 한 장 관상</title>
 <meta property="og:title" content="사진 한 장 관상">
 <meta property="og:description" content="얼굴 사진 한 장으로 1분. 폰 안에서 재서 오행 얼굴형과 강한 운 둘을 알려 줌. 무료, 사진은 폰 밖으로 안 나감.">
@@ -22,6 +17,7 @@ if(/(^#|&)b=\d{8}/.test(h)){window.addEventListener('load',function(){setTimeout
 <meta name="description" content="얼굴 사진 한 장을 넣으면 폰 안에서 점 478개를 찍고 눈·코·입·얼굴형을 실제로 재서 옛 관상으로 풀어 주는 게임이다. 사진은 기기 밖으로 나가지 않는다.">
 <!-- 이 페이지는 같은 출처 밖으로 아무 요청도 보내지 못함(사진·좌표·결과 포함). 재는 도구는 ./vendor/ 에서만 읽음 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
 <style>
 :root{
@@ -113,7 +109,7 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
 .notice h2{font-size:19px;margin:0 0 4px;word-break:keep-all}
 .notice p{margin:0 0 10px;font-size:14px;word-break:keep-all}
 .notice .acts{margin-top:0}
-.others{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+.others{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
 .others a{min-height:48px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:12px;font-size:13px;font-weight:800;color:var(--ink);text-decoration:none;text-align:center;padding:4px 6px;word-break:keep-all}
 
 /* 캐릭터 */
@@ -200,9 +196,12 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
 .fine{margin-top:8px;font-size:10.5px;color:var(--ink2);text-align:center;line-height:1.4}
 .rc{background:var(--card);border:2px solid var(--ink);border-radius:16px 20px 14px 22px / 20px 14px 22px 16px;padding:12px 13px 6px;margin-bottom:10px;position:relative;overflow:hidden}
 .rc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--ec,var(--line))}
+.sealw{display:inline-flex;flex-direction:column;align-items:center;gap:4px;flex:0 0 auto}
+.sealw i{font-style:normal;font-size:10.5px;font-weight:800;color:var(--ink2);line-height:1;white-space:nowrap}
 .rc .hd{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .rc .hd .seal{font-size:14px;background:var(--ec,var(--seal))}
 .rc .hd h2{font-size:22px;margin:0;line-height:1.2}
+.refn{margin:6px 4px 10px;word-break:keep-all}
 .rc .hd .mm{margin-left:auto;font-size:12px;color:var(--ink2);font-weight:700;text-align:right;word-break:keep-all}
 .it{padding:8px 0 10px;border-top:1px dashed var(--line)}
 .it .k{font-size:12px;color:var(--ink2);font-weight:700;line-height:1.4;word-break:keep-all}
@@ -254,8 +253,8 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
   <div class="load" id="load" role="status"></div>
   <div class="keep">사진은 이 폰 안에서만 재고 어디에도 보내지 않음.<small>저장도 안 함. 화면을 닫으면 사라짐. 생일도 이 화면 안에서만 계산함.</small></div>
   <p class="tiny foot">재미로 보는 것. 생김새에 점수를 매기지 않음.<br>같은 사람도 사진마다 숫자가 조금 달라짐(각도·표정·거리 탓).<br>처음 한 번은 재는 도구 14MB쯤을 받음. 와이파이 권함.</p>
-  <div class="others"><a id="to-other0" href="#">사진 한 장<br>손금</a><a id="to-saju0" href="#">둘이 넣는<br>2027 사주 게임</a><a id="to-tj0" href="#">혼자 뽑는<br>2027 토정비결</a></div>
-  <p class="made"><a href="https://hammedia.co.kr/">만든 곳 · 햄미디어</a></p>
+  <div class="others"><a id="to-other0" data-room="palm">사진 한 장<br>손금</a><a id="to-saju0" data-room="saju">둘이 넣는<br>2027 사주 게임</a><a id="to-tj0" data-room="tj">혼자 뽑는<br>2027 토정비결</a><a id="to-solo0" data-room="solo">혼자 보는 사주<br>나 사용 설명서</a></div>
+  <p class="made"><a href="https://hammedia.co.kr/" rel="noreferrer" referrerpolicy="no-referrer">만든 곳 · 햄미디어</a></p>
 </section>
 
 <section class="screen" id="s-scan" aria-label="관상 재는 중">
@@ -630,6 +629,44 @@ var HMCARD = (function () {
       }
     } };
   }
+  // 맨 위 한 줄짜리 머리: 두 캐릭터(작게) 사이에 「○○ × ○○」와 작은 제목. 주인공 칸(says)에 자리를 내주려고 낮게 그림
+  function bTop(g, sp, k, imgs) {
+    var cs = 150 * k, gap = 18 * k, tw = CW - (cs + gap) * 2, o = sp.top;
+    var t = tb(g, o.title, SERIF, 800, sz([72, 64, 56, 50, 44], k), tw, 1, 1.16);
+    if (t.cut) t = tb(g, o.title, SERIF, 800, sz([50, 46, 42, 38, 34, 30], k), tw, 2, 1.16);
+    var sub = tb(g, o.sub || '', SERIF, 800, sz([46], k), tw, 1, 1.2, INK2);
+    var nick = sp.duo.map(function (c) { return tb(g, c.sub || '', SANS, 700, sz([24, 22, 20], k), cs + gap, 1, 1.3, INK2); });
+    var kk = o.kick ? tb(g, o.kick, SANS, 800, sz([26, 24, 22], k), tw, 1, 1.3, INK2) : null; // 무엇인지 알려 주는 작은 머리글. 칸 높이에는 안 더함(아래 칸들의 글자 크기가 줄지 않게)
+    var th = t.h + sub.h, h = Math.max(cs + nick[0].h, th);
+    return { h: h, draw: function (y) {
+      sp.duo.forEach(function (c, i) {
+        var x = i ? X0 + CW - cs : X0;
+        drawChar(g, imgs[i], c.col, x, y, cs, i === 1); nick[i].draw(x + cs / 2, y + cs, 'center');
+      });
+      var yy = y + (h - th) / 2; if (kk) { if (th + kk.h <= h) yy += kk.h / 2; kk.draw(X0 + CW / 2, yy - kk.h, 'center'); } // 자리가 남으면 같이 가운데로, 모자라면 위 여백으로 올려 그림
+      t.draw(X0 + CW / 2, yy, 'center'); sub.draw(X0 + CW / 2, yy + t.h, 'center');
+    } };
+  }
+  // 주인공 칸: 「누구에게 절대 하면 안 되는 말」과 그 말을 카드에서 제일 크게. 길면 줄을 바꾸고, 그래도 넘치면 글자를 줄임
+  function bSays(g, sp, k) {
+    var pad = 30 * k, gap = 20 * k, iw = CW - pad * 2;
+    var ss = sp.says.map(function (o) {
+      var a = tb(g, o.k, SANS, 800, sz([33, 30, 27, 24], k), iw, 1, 1.3, SEAL);
+      var b = tb(g, o.t, SERIF, 800, sz([84, 76, 68], k), iw, 2, 1.2), w;
+      if (b.cut) b = tb(g, o.t, SERIF, 800, sz([66, 60, 54, 48, 42, 36], k), iw, 3, 1.2);
+      // 두 줄 넘게 가면 줄 길이를 고르게(마지막 줄에 낱말 하나만 남지 않게): 같은 줄 수가 나오는 가장 좁은 폭으로 다시 나눔
+      if (b.n > 1 && !b.cut) for (w = iw * 0.45; w < iw; w += iw * 0.03) { var c = tb(g, o.t, SERIF, 800, [b.size], w, b.n, 1.2); if (!c.cut) { b = c; break; } }
+      return { a: a, b: b, h: pad * 2 + a.h + 6 * k + b.h };
+    });
+    var h = 0; ss.forEach(function (x, i) { h += x.h + (i ? gap : 0); });
+    return { h: h, draw: function (y) {
+      ss.forEach(function (x) {
+        rr(g, X0, y, CW, x.h, 30); g.fillStyle = TONE.gold; g.fill(); g.strokeStyle = INK; g.lineWidth = 5; g.stroke();
+        x.a.draw(X0 + CW / 2, y + pad, 'center'); x.b.draw(X0 + CW / 2, y + pad + x.a.h + 6 * k, 'center');
+        y += x.h + gap;
+      });
+    } };
+  }
   function bSolo(g, sp, k, imgs) {
     var o = sp.solo, ph = o.photo || null, cs = (ph ? 216 : 268) * k, ps = 268 * k, gap = 22 * k;
     var tx = X0 + (ph ? ps + gap : 0) + cs + gap, tw = X0 + CW - tx, parts = [];
@@ -646,9 +683,9 @@ var HMCARD = (function () {
     } };
   }
   function bTiles(g, sp, k) {
-    var gap = 24, tw = (CW - gap) / 2, pad = 26 * k, iw = tw - pad * 2;
+    var sm = !!sp.tilesSmall, gap = 24, tw = (CW - gap) / 2, pad = (sm ? 20 : 26) * k, iw = tw - pad * 2;
     var ts = sp.tiles.map(function (t) {
-      return { k: tb(g, t.k, SANS, 800, sz([27], k), iw, 1, 1.3, INK2), big: tb(g, t.big, SERIF, 800, sz([76, 66, 56, 48, 42], k), iw, 1, 1.12), tx: tb(g, t.tx, SANS, 700, sz([34, 31, 28], k), iw, 3, 1.32), tone: TONE[t.tone] || CARD };
+      return { k: tb(g, t.k, SANS, 800, sz([sm ? 24 : 27], k), iw, 1, 1.3, INK2), big: tb(g, t.big, SERIF, 800, sz(sm ? [52, 46, 40] : [76, 66, 56, 48, 42], k), iw, 1, 1.12), tx: tb(g, t.tx, SANS, 700, sz(sm ? [28, 26, 24] : [34, 31, 28], k), iw, sm ? 2 : 3, 1.32), tone: TONE[t.tone] || CARD };
     });
     var h = 0; ts.forEach(function (t) { t.h = pad * 2 + t.k.h + t.big.h + 6 * k + t.tx.h; h = Math.max(h, t.h); });
     return { h: h, draw: function (y) {
@@ -660,7 +697,7 @@ var HMCARD = (function () {
     } };
   }
   function bLine(g, sp, k) {
-    var kk = tb(g, sp.line.k, SANS, 800, sz([27], k), CW, 1, 1.3, INK2), t = tb(g, sp.line.t, SANS, 800, sz([44, 40, 36, 32], k), CW, 3, 1.3);
+    var kk = tb(g, sp.line.k, SANS, 800, sz([27], k), CW, 1, 1.3, INK2), t = tb(g, sp.line.t, SANS, 800, sz(sp.line.sizes || [44, 40, 36, 32], k), CW, 3, 1.3);
     var top = 18 * k;
     return { h: top + kk.h + 2 * k + t.h, draw: function (y) { dash(g, X0, y, CW); kk.draw(X0, y + top); t.draw(X0, y + top + kk.h + 2 * k); } };
   }
@@ -701,6 +738,7 @@ var HMCARD = (function () {
   }
 
   // sp: { kicker, seal, title[], duo[2] | solo, small, tiles[2], line{k,t}, rows[], what, order[] }
+  //     title이 없으면 큰 머리를 안 그림. order에 'top'(top{kick,title,sub} + duo), 'says'(says[{k,t}])를 넣을 수 있음. tilesSmall, line.sizes로 작게
   function draw(sp) {
     var cs = sp.duo ? sp.duo : [sp.solo];
     return Promise.all(cs.map(function (c) { return loadImg(svgURL(c.svg)); })).then(function (imgs) {
@@ -714,9 +752,11 @@ var HMCARD = (function () {
       var top = 36 + 16 + 34, foot = bFoot(g, sp), bottom = H - 36 - 38 - foot.h, avail = bottom - top;
       var order = sp.order || ['hero', 'tiles', 'line', 'rows'], k, blocks, sum, minGap;
       for (k = 1.3; k >= 0.6; k -= 0.03) { // 담을 것이 적으면 글자를 키우고, 많으면 줄임
-        blocks = [bHead(g, sp, k)];
+        blocks = sp.title ? [bHead(g, sp, k)] : [];
         order.forEach(function (name) {
-          if (name === 'hero') blocks.push(sp.duo ? bDuo(g, sp, k, imgs) : bSolo(g, sp, k, imgs));
+          if (name === 'top' && sp.top && sp.duo) blocks.push(bTop(g, sp, k, imgs));
+          else if (name === 'says' && sp.says && sp.says.length) blocks.push(bSays(g, sp, k));
+          else if (name === 'hero') blocks.push(sp.duo ? bDuo(g, sp, k, imgs) : bSolo(g, sp, k, imgs));
           else if (name === 'tiles' && sp.tiles) blocks.push(bTiles(g, sp, k));
           else if (name === 'line' && sp.line) blocks.push(bLine(g, sp, k));
           else if (name === 'rows' && sp.rows && sp.rows.length) blocks.push(bRows(g, sp, k));
@@ -759,7 +799,7 @@ var HMCARD = (function () {
       '.cardzoom button{min-height:48px;min-width:150px;border:2px solid #fbf6ea;background:transparent;color:#fbf6ea;border-radius:14px;font-weight:800;font-size:16px}';
     document.head.appendChild(s);
   }
-  // o: { spec(withPhoto), text(), url(), title, file, photo(켜는 단추 글, 없으면 단추 없음), ghost }
+  // o: { spec(withPhoto), text(), url(), title, file, photo(켜는 단추 글, 없으면 단추 없음), ghost }. url()은 # 없는 첫 화면 주소(이름·생일을 담지 않음)
   function mount(host, o) {
     css();
     var st = { blob: null, burl: '', photo: false, busy: false };
@@ -860,9 +900,62 @@ var HMCARD = (function () {
 </script>
 
 <!-- ===================== 3. 재기·풀이·화면 ===================== -->
+<!-- ===================== 다른 방으로 넘어갈 때: 이름·생일을 주소에 담지 않고 이 탭 안(sessionStorage 한 칸)에 잠깐 들고 감. 도착한 화면이 읽자마자 지움. 다섯 화면이 같은 블록을 씀 ===================== -->
+<script id="handoff">
+var HMHAND = (function () {
+  'use strict';
+  var KEY = 'hm_handoff', LIFE = 120000, timer = 0; // 2분 넘은 것은 버림
+  function drop() { try { sessionStorage.removeItem(KEY); } catch (e) {} }
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  // v: { n: 이름, b: { y, m, d }(양력), h: 태어난 시 칸 번호(모르면 -1) }. 넣을 것이 없으면 칸을 비움
+  function put(v) {
+    drop(); if (!v) return;
+    var o = { t: Date.now() }, n = String(v.n || '').replace(/\s+/g, ' ').trim().slice(0, 8), b = v.b;
+    if (n) o.n = n;
+    if (b && b.y >= 1900 && b.y <= 2100 && b.m >= 1 && b.m <= 12 && b.d >= 1 && b.d <= 31) { o.b = '' + b.y + p2(b.m) + p2(b.d); if (v.h >= 0 && v.h < 24) o.h = v.h | 0; }
+    if (!o.n && !o.b) return;
+    try { sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  // 읽자마자 지움. 형식이 이상하거나 2분이 넘었으면 null
+  function take() {
+    var raw = null, o, m, out = { n: '', b: null, h: -1 };
+    try { raw = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (e) { return null; }
+    if (!raw || raw.length > 400) return null;
+    try { o = JSON.parse(raw); } catch (e2) { return null; }
+    if (!o || typeof o !== 'object' || typeof o.t !== 'number') return null;
+    var age = Date.now() - o.t; if (!(age >= -5000 && age <= LIFE)) return null;
+    if (typeof o.n === 'string') out.n = o.n.replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 8);
+    if (typeof o.b === 'string' && (m = /^(\d{4})(\d{2})(\d{2})$/.exec(o.b))) {
+      var y = +m[1], mo = +m[2], d = +m[3];
+      if (y >= 1900 && y <= 2100 && mo >= 1 && mo <= 12 && d >= 1 && d <= new Date(Date.UTC(y, mo, 0)).getUTCDate()) {
+        out.b = { y: y, m: mo, d: d };
+        if (typeof o.h === 'number' && o.h === (o.h | 0) && o.h >= 0 && o.h < 24) out.h = o.h;
+      }
+    }
+    return (out.n || out.b) ? out : null;
+  }
+  // 다른 방 링크(a[data-room])의 href는 links 상수의 주소만(이름·생일 없음). 누르는 순간 get(a)이 준 것을 들려 보냄
+  function wire(links, get) {
+    function fill(root) {
+      var as = (root || document).querySelectorAll('a[data-room]'), i, u;
+      for (i = 0; i < as.length; i++) { u = links[as[i].getAttribute('data-room')]; if (u) as[i].setAttribute('href', u); }
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[data-room]') : null; if (!a) return;
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { drop(); return; } // 새 탭·새 창으로 여는 누름에는 안 들려 보냄
+      var v = null; try { v = get(a); } catch (x) {}
+      put(v);
+      try { clearTimeout(timer); timer = setTimeout(drop, LIFE); } catch (x2) {} // 못 넘어가고 이 화면에 남았으면 2분 뒤 지움
+    }, true);
+    try { window.addEventListener('pageshow', function (e) { if (e.persisted) drop(); }); } catch (e) {} // 뒤로 와서 되살아난 화면에도 안 남게
+    fill(); return fill;
+  }
+  return { put: put, take: take, drop: drop, wire: wire, KEY: KEY };
+})();
+</script>
 <script id="app-js">
-// ---------- 공통: 주소·입력·사진·재는 장면 (관상·손금이 같이 씀)
-var LINKS = { saju: './20261230-saju-2027-b613a7.html', face: './20261230-face-3438e9.html', palm: './20261230-palm-41c7b2.html', tj: './20261230-tojeong-ed694b.html' }; // 공개할 때 여기만 바꾸면 됨
+// ---------- 공통: 입력·사진·재는 장면 (관상·손금이 같이 씀)
+var LINKS = { saju: './20261230-saju-2027-b613a7.html', face: './20261230-face-3438e9.html', palm: './20261230-palm-41c7b2.html', tj: './20261230-tojeong-ed694b.html', solo: './20261230-solo-ca85cc.html' };
 var VENDOR = './20261230-pf-2784ce/mediapipe/';
 var S = window.SAJU;
 function $(id) { return document.getElementById(id); }
@@ -874,19 +967,6 @@ function josa(w, a, b) { return w + (batchim(w) ? a : b); }
 var EL_VAR = ['mok', 'hwa', 'to', 'geum', 'su'], EL_KR = ['목', '화', '토', '금', '수'], EL_H = ['木', '火', '土', '金', '水'], EL_N = ['나무', '불', '흙', '쇠', '물'];
 function show(id) { ['s-start', 's-scan', 's-result'].forEach(function (s) { $(s).classList.toggle('on', s === id); }); window.scrollTo(0, 0); }
 
-// ---------- 주소 해시: #n=<이름을 UTF-8 16진수로>&b=yyyymmdd (영문·숫자만. 서버로는 가지 않음)
-function hexName(s) { var out = '', b = unescape(encodeURIComponent(s)), i; for (i = 0; i < b.length; i++) out += ('0' + b.charCodeAt(i).toString(16)).slice(-2); return out; }
-function unhexName(h) { try { if (!/^([0-9a-fA-F]{2}){1,48}$/.test(h)) return ''; var s = '', i; for (i = 0; i < h.length; i += 2) s += String.fromCharCode(parseInt(h.substr(i, 2), 16)); return decodeURIComponent(escape(s)).slice(0, 8); } catch (e) { return ''; } }
-function readHash() {
-  var out = { n: '', b: null }, h = String(location.hash || '').replace(/^#/, '');
-  h.split('&').forEach(function (kv) {
-    var p = kv.split('=');
-    if (p[0] === 'n' && p[1]) out.n = unhexName(p[1]);
-    if (p[0] === 'b' && /^\d{8}$/.test(p[1] || '')) { var y = +p[1].slice(0, 4), m = +p[1].slice(4, 6), d = +p[1].slice(6, 8); if (y >= 1930 && y <= 2026 && m >= 1 && m <= 12 && d >= 1 && d <= S.daysIn(y, m)) out.b = { y: y, m: m, d: d }; }
-  });
-  return out;
-}
-function makeHash(name, b) { var a = []; if (name) a.push('n=' + hexName(name)); if (b) a.push('b=' + b.y + ('0' + b.m).slice(-2) + ('0' + b.d).slice(-2)); return a.length ? '#' + a.join('&') : ''; }
 
 // ---------- 생일 칸(선택)
 function opt(v, t) { return '<option value="' + v + '">' + t + '</option>'; }
@@ -1066,6 +1146,8 @@ function initScan(title, stages) {
   show('s-scan'); scene = new Scene($('cv')); scene.fit(); scene.dim = 0.22;
 }
 function notice(title, body, btns) {
+  // 「다른 사진 고르기」 하나뿐이면 단추를 안 그림: 바로 아래의 사진 고르기 단추가 같은 일을 함
+  if (btns.length === 1 && btns[0][1] === pickAgain) btns = [];
   var h = '<div class="notice" role="alert"><h2>' + title + '</h2><p>' + body + '</p><div class="acts">';
   btns.forEach(function (b, i) { h += '<button type="button" class="btn' + (i ? ' ghost' : '') + '" data-i="' + i + '">' + b[0] + '</button>'; });
   $('notice').innerHTML = h + '</div></div>';
@@ -1077,14 +1159,17 @@ function itemHTML(r) {
   return '<div class="it' + (r.none ? ' none' : '') + '" data-key="' + r.key + '" data-idx="' + (r.idx === undefined ? '' : r.idx) + '"><div class="k">쟀더니 <b>' + esc(r.k) + '</b>' + (r.ref ? '<small>' + esc(r.ref) + '</small>' : '') + '</div>' +
     (r.tag ? '<span class="tg">' + esc(r.tag) + '</span>' : '') + '<p class="rd">' + esc(r.rd) + '</p>' + (r.jk ? '<p class="jk">' + esc(r.jk) + '</p>' : '') + (r.todo ? '<p class="do"><i>할 것</i><span>' + esc(r.todo) + '</span></p>' : '') + '</div>';
 }
+// 한자 도장 아래에 한글 뜻을 작게
+var SEAL_K = { '木': '나무', '火': '불', '土': '흙', '金': '쇠', '水': '물', '右': '오른손', '左': '왼손', '指': '손가락', '運': '운', '情': '마음', '智': '생각', '氣': '기운' };
+function sealHTML(h) { return '<span class="sealw"><span class="seal">' + esc(h) + '</span>' + (SEAL_K[h] ? '<i>' + SEAL_K[h] + '</i>' : '') + '</span>'; }
 function cardHTML(c) {
   var v = EL_VAR[c.el] || 'geum';
-  return '<article class="rc" data-id="' + c.id + '" style="--ec:var(--' + v + ')"><div class="hd"><span class="seal">' + esc(c.seal || EL_H[c.el]) + '</span><h2>' + esc(c.title) + '</h2><span class="mm">' + esc(c.sub || '') + '</span></div>' + c.rows.map(itemHTML).join('') + '</article>';
+  return '<article class="rc" data-id="' + c.id + '" style="--ec:var(--' + v + ')"><div class="hd">' + sealHTML(c.seal || EL_H[c.el]) + '<h2>' + esc(c.title) + '</h2><span class="mm">' + esc(c.sub || '') + '</span></div>' + c.rows.map(itemHTML).join('') + '</article>';
 }
 function snapshot(target, src) { target.width = src.width; target.height = src.height; target.getContext('2d').drawImage(src, 0, 0); }
-function otherLinks(name, b) {
-  var hs = makeHash(name, b && b !== 'bad' ? b : null);
-  return '<div class="acts"><button type="button" class="btn" id="again">다시 하기</button><a class="btn ghost" id="to-saju" href="' + LINKS.saju + '">둘이 넣는 2027 사주 게임 하러 가기</a><a class="btn ghost" id="to-other" href="' + LINKS[OTHER] + hs + '">' + OTHER_LABEL + '</a><a class="btn ghost" id="to-tj" href="' + LINKS.tj + hs + '">혼자 뽑는 2027 토정비결</a></div>';
+// 다른 방 링크: 주소에는 아무것도 안 담음. 누를 때 칸에 든 이름·생일을 이 탭 안에 잠깐 들려 보냄(HMHAND)
+function otherLinks() {
+  return '<div class="acts"><button type="button" class="btn" id="again">다시 하기</button><a class="btn ghost" id="to-saju" data-room="saju">둘이 넣는 2027 사주 게임 하러 가기</a><a class="btn ghost" id="to-other" data-room="' + OTHER + '">' + OTHER_LABEL + '</a><a class="btn ghost" id="to-tj" data-room="tj">혼자 뽑는 2027 토정비결</a><a class="btn ghost" id="to-solo" data-room="solo">혼자 보는 사주 · 나 사용 설명서</a></div>';
 }
 
 // ---------- 얼굴 재기 (DOM 없음). 입력: 478점(0~1), 사진 크기, 4x4 변환 행렬(있으면)
@@ -1200,9 +1285,9 @@ var FREAD = (function () {
       ['세 칸이 고름', '세 칸이 고르면 초년·중년·말년이 크게 출렁이지 않는다고 봄.', '기복 없는 인생. 드라마는 남의 것으로 볼 것.', '지금 속도를 지킬 것. 남의 속도에 맞추지 말 것.']
     ],
     inter: [
-      ['가까운 편', '눈 사이가 가까우면 집중이 빠르고 하나를 파는 쪽으로 봄.', '한번 꽂히면 밥때를 놓침.', '한 번에 하나만 할 것. 그게 제일 빠름.'],
+      ['촘촘한 쪽', '눈 사이가 촘촘하면 집중이 빠르고 하나를 파는 쪽으로 봄.', '한번 꽂히면 밥때를 놓침.', '한 번에 하나만 할 것. 그게 제일 빠름.'],
       ['알맞음', '눈 사이가 알맞으면 치우침 없이 본다고 함.', '양쪽 말을 다 들어 줌. 그래서 결정은 늦음.', '기한을 정하고 고를 것. 5분이면 충분함.'],
-      ['넓은 편', '눈 사이가 넓으면 마음이 넓고 급하지 않다고 봄.', '웬만한 일은 「그럴 수 있지」로 끝남.', '급한 사람 옆에 서 있을 것. 그 사람이 살아남.']
+      ['넉넉한 쪽', '눈 사이가 넉넉하면 마음이 넓고 급하지 않다고 봄.', '웬만한 일은 「그럴 수 있지」로 끝남.', '급한 사람 옆에 서 있을 것. 그 사람이 살아남.']
     ],
     tilt: [
       ['차분히 내려감', '눈꼬리가 내려가면 정이 많고 사람이 붙는다고 봄.', '부탁을 거절 못 함. 그래서 달력이 꽉 참.', '거절 문장 하나를 외워 둘 것. 「이번 주는 어려움.」'],
@@ -1215,29 +1300,29 @@ var FREAD = (function () {
       ['크고 둥근 눈', '눈이 크고 둥글면 감정이 풍부하고 표현이 빠르다고 봄.', '표정이 자막임. 포커는 하지 말 것.', '좋으면 좋다고 바로 말할 것. 어차피 들킴.']
     ],
     brow: [
-      ['짧은 편', '눈썹이 짧은 편이면 독립심이 세고 제 힘으로 간다고 봄.', '도움을 청하느니 혼자 세 번 함.', '세 번째엔 도와 달라고 할 것. 다들 기다리고 있었음.'],
+      ['간결한 쪽', '눈썹이 간결한 쪽이면 독립심이 세고 제 힘으로 간다고 봄.', '도움을 청하느니 혼자 세 번 함.', '세 번째엔 도와 달라고 할 것. 다들 기다리고 있었음.'],
       ['눈과 맞는 길이', '눈썹이 눈 길이와 맞으면 사람 사이 거리를 잘 잰다고 봄.', '친한 사람과 아는 사람을 정확히 구분함.', '가까운 세 사람을 챙길 것. 그걸로 충분함.'],
       ['넉넉히 긺', '눈썹이 눈보다 넉넉히 길면 형제·친구 덕, 사람 복이 있다고 봄.', '「언제 밥 한번」이 많음. 진짜로 먹음.', '먼저 연락할 것. 받는 쪽이 더 반가워함.']
     ],
     gap: [
-      ['가까운 편', '눈썹과 눈이 가까우면 판단이 빠르고 실행이 앞선다고 봄.', '메뉴판을 펴기 전에 이미 골랐음.', '고른 뒤 10초만 더 볼 것. 가끔 옆 메뉴가 나음.'],
+      ['촘촘한 쪽', '눈썹과 눈 사이가 촘촘하면 판단이 빠르고 실행이 앞선다고 봄.', '메뉴판을 펴기 전에 이미 골랐음.', '고른 뒤 10초만 더 볼 것. 가끔 옆 메뉴가 나음.'],
       ['알맞음', '눈썹과 눈 사이(전택궁)가 알맞으면 급할 때와 쉴 때를 가린다고 봄.', '마감 전날에만 다른 사람이 됨.', '급한 일은 오전에 할 것.'],
-      ['넓은 편', '눈썹과 눈 사이(전택궁)가 넓으면 느긋하고 베푸는 쪽으로 봄.', '재촉을 받아도 속도가 안 변함.', '마감은 남이 정하게 둘 것. 스스로는 안 정함.']
+      ['넉넉한 쪽', '눈썹과 눈 사이(전택궁)가 넉넉하면 느긋하고 베푸는 쪽으로 봄.', '재촉을 받아도 속도가 안 변함.', '마감은 남이 정하게 둘 것. 스스로는 안 정함.']
     ],
     nosew: [
-      ['갸름한 편', '콧방울이 갸름하면 돈보다 기준이 먼저고, 새는 돈이 적다고 봄.', '영수증을 봄. 진짜로 봄.', '가끔은 자신한테도 쓸 것. 아낀 사람이 먼저 누릴 것.'],
+      ['갸름한 쪽', '콧방울이 갸름하면 돈보다 기준이 먼저고, 새는 돈이 적다고 봄.', '영수증을 봄. 진짜로 봄.', '가끔은 자신한테도 쓸 것. 아낀 사람이 먼저 누릴 것.'],
       ['알맞음', '콧방울이 알맞으면 버는 것과 쓰는 것이 맞아떨어진다고 봄.', '통장이 늘 비슷함. 그것도 실력임.', '하던 대로 쓸 것. 무리한 한 방만 피할 것.'],
-      ['넉넉한 편', '콧방울이 넉넉하면 재물 창고가 크다고 봄. 들어온 것을 쥐는 힘.', '지갑은 잘 안 열리는데 열리면 크게 열림.', '모으는 통장을 따로 둘 것. 창고는 채워야 창고임.']
+      ['넉넉한 쪽', '콧방울이 넉넉하면 재물 창고가 크다고 봄. 들어온 것을 쥐는 힘.', '지갑은 잘 안 열리는데 열리면 크게 열림.', '모으는 통장을 따로 둘 것. 창고는 채워야 창고임.']
     ],
     nosel: [
-      ['짧은 편', '코가 짧은 편이면 눈치가 빠르고 태세 전환이 좋다고 봄.', '분위기가 바뀌면 제일 먼저 앎.', '눈치로 안 것을 말로 확인할 것. 가끔 틀림.'],
+      ['아담한 쪽', '코가 아담한 쪽이면 눈치가 빠르고 태세 전환이 좋다고 봄.', '분위기가 바뀌면 제일 먼저 앎.', '눈치로 안 것을 말로 확인할 것. 가끔 틀림.'],
       ['알맞음', '코 길이가 알맞으면 고집과 융통이 반반이라고 봄.', '우기다가도 맛있는 걸 주면 넘어감.', '우길 일과 넘길 일을 나눠 적을 것.'],
-      ['긴 편', '코가 길면 자존심과 원칙이 뚜렷하다고 봄.', '한번 정한 단골집은 십 년 감.', '원칙 하나는 양보할 것. 열 개 중 하나임.']
+      ['길쭉한 쪽', '코가 길쭉하면 자존심과 원칙이 뚜렷하다고 봄.', '한번 정한 단골집은 십 년 감.', '원칙 하나는 양보할 것. 열 개 중 하나임.']
     ],
     mouth: [
-      ['작은 편', '입이 작으면 말을 아끼고 꼼꼼하다고 봄.', '비밀을 맡기면 본인도 잊어버릴 만큼 안 샘.', '중요한 한마디는 먼저 할 것. 아끼다 식음.'],
+      ['아담한 쪽', '입이 아담하면 말을 아끼고 꼼꼼하다고 봄.', '비밀을 맡기면 본인도 잊어버릴 만큼 안 샘.', '중요한 한마디는 먼저 할 것. 아끼다 식음.'],
       ['코와 맞는 폭', '입이 코와 균형이 맞으면 말과 행동이 같이 간다고 봄.', '한다고 한 건 함. 안 한다고 한 것도 가끔 함.', '약속을 적어 둘 것. 지키는 입이라 쌓이면 재산임.'],
-      ['큰 편', '입이 크면 통이 크고 먹을 복, 말 복이 있다고 봄.', '「한 입만」이 한 입이 아님.', '밥을 살 것. 복이 입으로 들어온다고 함.']
+      ['시원한 쪽', '입이 시원하게 크면 통이 크고 먹을 복, 말 복이 있다고 봄.', '「한 입만」이 한 입이 아님.', '밥을 살 것. 복이 입으로 들어온다고 함.']
     ],
     corner: [
       ['차분히 내려감', '입꼬리가 차분히 내려가면 진지하고 책임감이 있다고 봄.', '웃기면 효과가 두 배임. 아껴 쓸 것.', '첫인사에 한 번만 웃어 줄 것. 나머지는 그대로.'],
@@ -1245,26 +1330,26 @@ var FREAD = (function () {
       ['위로 올라감', '입꼬리가 올라가면 복이 들어오는 입이라고 봄.', '가만히 있어도 기분 좋아 보임. 오해가 이득인 드문 경우.', '그 얼굴로 부탁할 것. 성공률이 높음.']
     ]
   };
-  // 강한 운: 실제 잰 값이 기준에서 가장 멀리 나간 항목 둘
+  // 강한 운: 실제 잰 값이 기준에서 가장 멀리 나간 항목 둘. say는 결과 한 장(그림)에만 쓰는 짧은 풀이
   var LUCK = [
-    { nm: '재물', k: 'noseWP', sg: 1, why: function (m) { return '콧방울 폭 ÷ 얼굴 폭 ' + fx(m.noseWP, 1) + '%'; }, todo: '들어온 돈에 이름표를 붙일 것.', dont: '기분 좋은 날 결제하지 말 것.' },
-    { nm: '인복', k: 'browR', sg: 1, why: function (m) { return '눈썹 길이 ÷ 눈 길이 ' + fx(m.browR, 2); }, todo: '먼저 밥 먹자고 할 것.', dont: '혼자 다 하려 들지 말 것.' },
-    { nm: '일', k: 'mi', sg: 1, why: function (m) { return '가운데 칸(눈썹~코) ' + fx(m.mi, 1) + '%'; }, todo: '벌인 일 하나를 끝까지 볼 것.', dont: '쉬는 날까지 일정을 잡지 말 것.' },
-    { nm: '말솜씨', k: 'mouthR', sg: 1, why: function (m) { return '입 폭 ÷ 코 폭 ' + fx(m.mouthR, 2); }, todo: '중요한 얘기는 글보다 말로 할 것.', dont: '이긴 말싸움을 한 번 더 이기지 말 것.' },
-    { nm: '끈기', k: 'lo', sg: 1, why: function (m) { return '아래 칸(코~턱) ' + fx(m.lo, 1) + '%'; }, todo: '오래 걸리는 걸 고를 것. 거기서 이김.', dont: '초반 성적만 보고 접지 말 것.' },
-    { nm: '승부', k: 'eyeTilt', sg: 1, why: function (m) { return '눈꼬리 기울기 ' + (m.eyeTilt >= 0 ? '+' : '') + fx(m.eyeTilt, 1) + '°'; }, todo: '내기는 작게 걸 것. 이기는 게 목적임.', dont: '가족 상대로 전력을 내지 말 것.' },
-    { nm: '여유', k: 'gapR', sg: 1, why: function (m) { return '눈썹~눈 ÷ 눈 길이 ' + fx(m.gapR, 2); }, todo: '급한 자리에서 한마디 할 것. 다들 진정함.', dont: '약속 시간까지 여유 부리지 말 것.' },
-    { nm: '집중', k: 'interR', sg: -1, why: function (m) { return '눈 사이 ÷ 눈 길이 ' + fx(m.interR, 2); }, todo: '하나를 골라 끝을 볼 것.', dont: '밥때를 넘기지 말 것.' }
+    { nm: '재물', say: '들어온 돈이 잘 안 나감', k: 'noseWP', sg: 1, why: function (m) { return '콧방울 폭 ÷ 얼굴 폭 ' + fx(m.noseWP, 1) + '%'; }, todo: '들어온 돈에 이름표를 붙일 것.', dont: '기분 좋은 날 결제하지 말 것.' },
+    { nm: '인복', say: '밥 사 주는 사람이 꼭 나타남', k: 'browR', sg: 1, why: function (m) { return '눈썹 길이 ÷ 눈 길이 ' + fx(m.browR, 2); }, todo: '먼저 밥 먹자고 할 것.', dont: '혼자 다 하려 들지 말 것.' },
+    { nm: '일', say: '일이 먼저 알아보고 찾아옴', k: 'mi', sg: 1, why: function (m) { return '가운데 칸(눈썹~코) ' + fx(m.mi, 1) + '%'; }, todo: '벌인 일 하나를 끝까지 볼 것.', dont: '쉬는 날까지 일정을 잡지 말 것.' },
+    { nm: '말솜씨', say: '말로 밥값은 하고도 남음', k: 'mouthR', sg: 1, why: function (m) { return '입 폭 ÷ 코 폭 ' + fx(m.mouthR, 2); }, todo: '중요한 얘기는 글보다 말로 할 것.', dont: '이긴 말싸움을 한 번 더 이기지 말 것.' },
+    { nm: '끈기', say: '남들 접을 때 아직 하고 있음', k: 'lo', sg: 1, why: function (m) { return '아래 칸(코~턱) ' + fx(m.lo, 1) + '%'; }, todo: '오래 걸리는 걸 고를 것. 거기서 이김.', dont: '초반 성적만 보고 접지 말 것.' },
+    { nm: '승부', say: '져도 한 판 더 하자고 함', k: 'eyeTilt', sg: 1, why: function (m) { return '눈꼬리 기울기 ' + (m.eyeTilt >= 0 ? '+' : '') + fx(m.eyeTilt, 1) + '°'; }, todo: '내기는 작게 걸 것. 이기는 게 목적임.', dont: '가족 상대로 전력을 내지 말 것.' },
+    { nm: '여유', say: '급한 자리에서 혼자 안 급함', k: 'gapR', sg: 1, why: function (m) { return '눈썹~눈 ÷ 눈 길이 ' + fx(m.gapR, 2); }, todo: '급한 자리에서 한마디 할 것. 다들 진정함.', dont: '약속 시간까지 여유 부리지 말 것.' },
+    { nm: '집중', say: '꽂히면 불러도 안 들림', k: 'interR', sg: -1, why: function (m) { return '눈 사이 ÷ 눈 길이 ' + fx(m.interR, 2); }, todo: '하나를 골라 끝을 볼 것.', dont: '밥때를 넘기지 말 것.' }
   ];
   function row(key, idx, k, ref) { var t = T[key][idx]; return { key: key, idx: idx, tag: t[0], k: k, ref: ref, rd: t[1], jk: t[2], todo: t[3] }; }
-  function rng(k, a, b, d) { return '보통 ' + fx(a, d) + '~' + fx(b, d); }
+  function rng(k, a, b, d) { return '가운데 범위 ' + fx(a, d) + '~' + fx(b, d); } // 시험 얼굴 42장의 가운데 범위. 좋고 나쁨의 선이 아님
   function read(m) {
     var zu = z(m, 'up'), zm = z(m, 'mi'), zl = z(m, 'lo'), zi = 3, mx = Math.max(zu, zm, zl);
     if (mx >= 0.5) zi = mx === zl ? 2 : mx === zm ? 1 : 0;
     var sh = shape(m), S = SHAPE[sh.el];
-    var lucks = LUCK.map(function (L, i) { return { i: i, v: z(m, L.k) * L.sg }; }).sort(function (a, b) { return b.v - a.v || a.i - b.i; }).slice(0, 2).map(function (x) { var L = LUCK[x.i]; return { nm: L.nm, why: L.why(m), todo: L.todo, dont: L.dont }; });
+    var lucks = LUCK.map(function (L, i) { return { i: i, v: z(m, L.k) * L.sg }; }).sort(function (a, b) { return b.v - a.v || a.i - b.i; }).slice(0, 2).map(function (x) { var L = LUCK[x.i]; return { nm: L.nm, say: L.say, why: L.why(m), todo: L.todo, dont: L.dont }; });
     var cards = [
-      { id: 'zone', title: '세 칸', sub: '삼정 · 초년·중년·말년', el: 2, rows: [row('zone', zi, '이마 ' + fx(m.up, 1) + '% · 눈썹~코 ' + fx(m.mi, 1) + '% · 코~턱 ' + fx(m.lo, 1) + '%', '기준 20.1 · 39.6 · 40.3')] },
+      { id: 'zone', title: '세 칸', sub: '삼정 · 초년·중년·말년', el: 2, rows: [row('zone', zi, '이마 ' + fx(m.up, 1) + '% · 눈썹~코 ' + fx(m.mi, 1) + '% · 코~턱 ' + fx(m.lo, 1) + '%', '시험 얼굴 가운데값 20.1 · 39.6 · 40.3')] },
       { id: 'eye', title: '눈', sub: '사이 · 꼬리 · 크기', el: 4, rows: [
         row('inter', pick(m.interR, 1.32, 1.39), '눈 사이 ÷ 눈 길이 ' + fx(m.interR, 2), rng('interR', 1.32, 1.39, 2)),
         row('tilt', pick(m.eyeTilt, 4.6, 6.4), '눈꼬리 기울기 ' + (m.eyeTilt >= 0 ? '+' : '') + fx(m.eyeTilt, 1) + '°', rng('eyeTilt', 4.6, 6.4, 1) + '°'),
@@ -1439,23 +1524,23 @@ var SAJU_X = {
 function sajuCard() {
   var sj = st.sj, R = st.R, a = sj.el, b = R.shape.el, rel = elRel(a, b), X = SAJU_X[rel], b0 = st.birth;
   var jk = rel === 'same' ? '사주도 얼굴도 ' + EL_N[a] + '. 겉도 속도 ' + EL_IN[a] + '.' : '사주는 ' + EL_N[a] + '인데 얼굴은 ' + EL_N[b] + '. 겉은 ' + EL_OUT[b] + ' 속은 ' + EL_IN[a] + '.';
-  var rd = X[0].replace('{a}', EL_N[a]).replace('{b}', EL_N[b]);
-  return '<article class="rc" data-id="saju" data-rel="' + rel + '" style="--ec:var(--' + EL_VAR[a] + ')"><div class="hd"><span class="seal">' + EL_H[a] + '</span><h2>사주 × 관상</h2><span class="mm">속과 겉</span></div>' +
+  var rd = X[0].replace('{b}가', josa(EL_N[b], '이', '가')).replace('{a}를', josa(EL_N[a], '을', '를')).replace('{a}', EL_N[a]).replace('{b}', EL_N[b]); // 불이·흙이·물이 / 불을·흙을·물을
+  return '<article class="rc" data-id="saju" data-rel="' + rel + '" style="--ec:var(--' + EL_VAR[a] + ')"><div class="hd">' + sealHTML(EL_H[a]) + '<h2>사주 × 관상</h2><span class="mm">속과 겉</span></div>' +
     '<div class="it"><div class="sx"><div class="a happy"><div class="bob">' + charSVG(sj.ds) + '</div><div class="n">' + sj.stem + ' · ' + esc(sj.nick) + '</div><div class="s">사주 일간</div></div><div class="x">×</div>' +
     '<div class="a happy"><div class="bob">' + charSVG(R.S.ch) + '</div><div class="n">' + R.S.nm + ' · ' + esc(R.S.nick) + '</div><div class="s">얼굴형</div></div></div>' +
     '<p class="jk">' + esc(jk) + '</p><p class="rd">' + esc(rd) + '</p><p class="do"><i>할 것</i><span>' + esc(X[1]) + '</span></p>' +
-    '<div class="k" style="margin-top:8px">근거 <b>양력 ' + b0.y + '.' + b0.m + '.' + b0.d + ' → ' + sj.day + '일주, 일간 ' + sj.stem + '(' + EL_H[a] + ')</b><small>얼굴형 ' + R.S.nm + '(' + EL_H[b] + ') · ' + relWord(a, b) + ' · 일간 한마디: ' + esc(sj.line) + '</small></div></div></article>';
+    '<div class="k" style="margin-top:8px">근거 <b>생일 → ' + sj.day + '일주, 일간 ' + sj.stem + '(' + EL_H[a] + ')</b><small>얼굴형 ' + R.S.nm + '(' + EL_H[b] + ') · ' + relWord(a, b) + ' · 일간 한마디: ' + esc(sj.line) + '</small></div></div></article>';
 }
 var HOW = '<details class="how"><summary>어떻게 쟀나</summary><ol>' +
   '<li>사진을 긴 변 1280픽셀로 줄인 뒤, 이 폰 안에서 얼굴에 점 478개를 찍음(구글 MediaPipe Face Landmarker를 이 페이지에 같이 실어 폰 안에서 돌림).</li>' +
   '<li>고개 기울기·좌우 돌아감·끄덕임을 구해 점들을 정면으로 돌려 놓고 잼. 20° 넘게 돌아가면 다시 찍으라고 알림.</li>' +
   '<li>세 칸은 이마 위 점~눈썹~코 밑~턱 끝. 이마 위 점은 머리카락 선이 아니라 이마 윗부분이라 이마 칸이 실제보다 짧게 나옴. 그래서 같은 방법으로 잰 기준값(20.1 · 39.6 · 40.3)과 견줌.</li>' +
-  '<li>「보통」 범위는 시험 얼굴 42장(사람이 아니라 AI가 그린 얼굴)을 같은 방법으로 재서 잡은 것. 사람 수천 명의 통계가 아님.</li>' +
+  '<li>「가운데 범위」는 시험 얼굴 42장(사람이 아니라 AI가 그린 얼굴)을 같은 방법으로 재서 잡은 것. 사람 수천 명의 통계가 아님.</li>' +
   '<li>얼굴형 오행은 폭÷길이·턱 폭·턱 각·이마 폭을 합쳐 가장 가까운 형 하나를 고름. 강한 운 둘은 기준에서 가장 멀리 나간 항목.</li>' +
   '<li>웃거나 눈을 크게 뜨면 눈·입 숫자가 달라짐. 가까이서 찍으면(셀카) 코가 크게 찍힘. 같은 사진이면 같은 결과.</li>' +
   '<li>풀이는 옛 관상의 통설을 우리말로 줄인 것. 생김새의 좋고 나쁨이나 몸 상태는 재지도 말하지도 않음.</li>' +
   '<li>생일을 넣으면 사주 게임과 같은 만세력으로 일간을 구해 얼굴형 오행과 맞댐(같음·生·剋).</li>' +
-  '</ol><p>사진은 이 폰 안에서만 재고 어디에도 보내지 않음. 저장하지 않아서 화면을 닫으면 사라짐. 재미로 보는 것.</p></details>';
+  '</ol><p>사진은 이 폰 안에서만 재고 어디에도 보내지 않음. 저장하지 않아서 화면을 닫으면 사라짐. 이름과 생일은 주소에 담기지 않음. 다른 방으로 넘어갈 때만 이름과 생일을 이 탭 안에 잠깐 들고 가고, 도착하면 바로 지움. 재미로 보는 것.</p></details>';
 
 // ---------- 결과 한 장(그림)과 보내기. 주소에는 결과를 담지 않음(이 페이지 주소만). 사진은 본인이 켰을 때만 그림에 들어감
 function pageUrl() { try { var u = location.origin + location.pathname; return /^https?:\/\//.test(u) ? u : ''; } catch (e) { return ''; } }
@@ -1465,9 +1550,9 @@ var CARD_OPT = {
   spec: function (withPhoto) {
     var R = st.R, S0 = R.S;
     return {
-      kicker: st.name ? st.name + '의 관상' : '사진 한 장 관상', seal: EL_H[R.shape.el], title: [S0.nm + ' · ' + S0.nick],
-      solo: { svg: charSVG(S0.ch), col: COL[S0.ch], photo: withPhoto ? st.snap : null, lines: [{ t: S0.look, serif: 1, sizes: [52, 46, 40, 36] }, { t: R.second.nm.charAt(0) + ' 기운이 조금 섞임', sizes: [30, 27], dim: 1 }] },
-      tiles: R.lucks.map(function (l, i) { return { k: '강한 운 ' + (i + 1), big: l.nm, tx: l.why, tone: i ? 'good' : 'gold' }; }),
+      kicker: st.name ? st.name + '의 관상' : '사진 한 장 관상', seal: EL_N[R.shape.el] + ' ' + EL_H[R.shape.el], title: [S0.nm],
+      solo: { svg: charSVG(S0.ch), col: COL[S0.ch], photo: withPhoto ? st.snap : null, lines: [{ t: S0.nick, serif: 1, sizes: [52, 46, 40, 36] }, { t: R.second.nm.charAt(0) + ' 기운이 조금 섞임', sizes: [30, 27], dim: 1 }] }, // 그림에는 생김새 한 줄(look)을 안 넣음
+      tiles: R.lucks.map(function (l, i) { return { k: '강한 운 ' + (i + 1), big: l.nm, tx: l.say || l.why, tone: i ? 'good' : 'gold' }; }), // 그림에는 잰 숫자 대신 짧은 풀이(숫자는 화면 요약 장에 그대로)
       line: { k: '이런 사람', t: S0.jk },
       rows: [{ k: '할 것', t: R.lucks[0].todo, tone: 'do' }, { k: '하지 말 것', t: S0.dont, tone: 'dont' }],
       what: '얼굴 사진 한 장 · 1분 · 무료'
@@ -1478,7 +1563,7 @@ var CARD_OPT = {
 function result() {
   var R = st.R, m = st.m, S0 = R.S, h = '';
   h += '<div class="sum" id="sum" data-el="' + R.shape.el + '"><div class="from">' + esc(st.name ? st.name + '의 관상' : '관상') + ' · 한 장 요약</div>' +
-    '<div class="ttl"><h1><b>' + S0.nm + '</b> · ' + esc(S0.nick) + '</h1><span class="seal">' + EL_H[R.shape.el] + '</span></div>' +
+    '<div class="ttl"><h1><b>' + S0.nm + '</b> · ' + esc(S0.nick) + '</h1>' + sealHTML(EL_H[R.shape.el]) + '</div>' +
     '<div class="duo"><div class="pic"><canvas id="snap"></canvas></div><div class="me happy"><div class="bob">' + charSVG(S0.ch) + '</div><div class="nk">' + esc(S0.look) + '</div><div class="lk">' + esc(R.second.nm.charAt(0)) + ' 기운이 조금 섞임</div></div></div>' +
     '<div class="two">' + R.lucks.map(function (l, i) { return '<div class="tile ' + (i ? 'good' : 'gold') + '"><div class="k">강한 운 ' + (i + 1) + '</div><div class="mo">' + l.nm + '</div><div class="tx">' + esc(l.why) + '</div></div>'; }).join('') + '</div>' +
     '<div class="line"><div class="k">이런 사람</div><p>' + esc(S0.jk) + '</p></div>' +
@@ -1486,24 +1571,26 @@ function result() {
     '<div class="fine">사진은 이 폰 안에서만 재고 어디에도 보내지 않음 · 재미로 보는 것</div></div>';
   h += '<div class="acts"><div id="cardhost"></div></div>';
   if (st.sj) h += sajuCard();
-  h += R.cards.map(cardHTML).join('');
-  h += otherLinks(st.name, st.birth) + HOW + '<p class="made"><a href="https://hammedia.co.kr/">만든 곳 · 햄미디어</a></p>';
-  $('res').innerHTML = h; snapshot($('snap'), st.snap);
+  // 첫 카드 아래 한 줄: 견주는 범위가 무엇인지 밝힘(점수가 아님)
+  h += R.cards.map(function (c, i) { return cardHTML(c) + (i ? '' : '<p class="tiny refn">「가운데 범위」·「가운데값」은 시험 얼굴 42장(AI가 그린 얼굴)을 같은 방법으로 잰 값의 가운데 범위임. 좋고 나쁨을 가르는 선이 아니고, 어느 쪽에 가까운지만 봄.</p>'); }).join('');
+  h += otherLinks() + HOW + '<p class="made"><a href="https://hammedia.co.kr/" rel="noreferrer" referrerpolicy="no-referrer">만든 곳 · 햄미디어</a></p>';
+  $('res').innerHTML = h; fillRooms($('res')); snapshot($('snap'), st.snap);
   HMCARD.mount($('cardhost'), CARD_OPT);
   $('again').addEventListener('click', reset);
   show('s-result');
 }
 function reset() { runId++; st.photo = null; st.m = null; st.snap = null; st.R = null; $('res').innerHTML = ''; $('file').value = ''; $('chips').innerHTML = ''; var c = $('cv'); c.width = c.width; setLoad(''); $('pick').classList.remove('busy'); show('s-start'); }
 
+var fillRooms = HMHAND.wire(LINKS, function () { var b = getBirth(); return { n: $('name').value, b: b && b !== 'bad' ? b : null }; });
 (function init() {
-  fillBirth(); var hs = readHash();
-  if (hs.n) $('name').value = hs.n;
-  if (hs.b) { $('by').value = hs.b.y; $('bm').value = hs.b.m; $('bd').value = hs.b.d; }
+  fillBirth(); var hd = null; try { hd = HMHAND.take(); } catch (e) {}
+  // 다른 방에서 들고 온 이름·생일(HMHAND)이 있으면 미리 채움. 읽자마자 지워짐. 주소의 # 는 읽지 않음
+  if (hd && hd.n) $('name').value = hd.n;
+  if (hd && hd.b && hd.b.y >= 1930 && hd.b.y <= 2026) { $('by').value = hd.b.y; $('bm').value = hd.b.m; $('bd').value = hd.b.d; }
   refreshWho(); ['by', 'bm', 'bd'].forEach(function (id) { $(id).addEventListener('change', refreshWho); });
   $('file').addEventListener('change', function () { var f = this.files && this.files[0]; if (f) start(f); });
   $('pick').addEventListener('click', function () { getTask('face').catch(function () {}); });
   $('panel').addEventListener('click', function () { fast = true; });
-  $('to-saju0').href = LINKS.saju; $('to-other0').href = LINKS[OTHER]; $('to-tj0').href = LINKS.tj;
   show('s-start');
 })();
 </script>
