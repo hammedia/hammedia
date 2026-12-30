@@ -256,6 +256,12 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2)}
 .bar .snd{min-width:58px;min-height:44px;border:1.5px solid var(--line);background:transparent;border-radius:12px;font-size:12px;font-weight:700;padding:0 6px}
 .board{position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:46px 46px;gap:4px;margin:2px 0 6px}
 .cell{position:relative;border:1.5px solid var(--line);border-radius:8px 10px 7px 11px / 10px 7px 11px 8px;background:var(--card);overflow:hidden}
+.rooms0{margin:18px 0 6px;padding-top:12px;border-top:1.5px dashed var(--line)}
+.rooms0 .k{font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:6px}
+.rooms0 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rooms0 .g a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;border:1.8px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);font-weight:800;font-size:13px;line-height:1.25;text-decoration:none}
+.soon0{margin-top:6px;text-align:center;font-size:13px;font-weight:800;color:var(--ink2);border:1.5px dashed var(--line);border-radius:10px;padding:9px 6px}
+.rooms0 p{margin:8px 0 0;text-align:center}
 .legend{display:flex;flex-wrap:wrap;gap:1px 9px;font-size:10.5px;line-height:1.45;color:var(--ink2);margin:0 0 4px}
 .legend b{flex-basis:100%;color:var(--ink);font-size:11.5px}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:0}
@@ -393,6 +399,7 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2)}
 .more{margin-top:14px;display:grid;gap:10px}
 .more .mh{font-family:var(--serif);font-weight:800;font-size:19px;border-top:2px solid var(--ink);padding-top:10px;line-height:1.3}
 .pfrow{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;margin-top:8px}
+.pft{display:flex;align-items:center;justify-content:center;min-height:44px;margin:6px 0 4px;font-size:14px;text-decoration:none}
 .pfwho{display:flex;align-items:center;gap:6px;font-weight:800;min-width:0}
 .pfwho .ch,.pfwho svg{width:30px;height:30px;flex:0 0 auto}
 .pfwho b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -483,6 +490,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
   <div class="err" id="err" role="alert"></div>
   <button type="button" class="btn" id="go">캐릭터 불러오기</button>
   <p class="tiny foot">생일은 서버로 가지 않음. 이 화면 안에서만 계산함.<br>재미로 보는 것. 중요한 결정은 둘이 얘기해서.</p>
+  <div class="rooms0"><div class="k">혼자 볼 사람은</div><div class="g"><a id="r-tj" href="./20261230-tojeong-ed694b.html">혼자 뽑는<br>2027 토정비결</a><a id="r-face" href="./20261230-face-3438e9.html">사진 한 장<br>관상</a><a id="r-palm" href="./20261230-palm-41c7b2.html">사진 한 장<br>손금</a></div><div class="soon0">혼자 보는 사주 · 개봉박두</div><p class="tiny">음력 생일만 아는 분은 지금은 양력으로 바꿔 넣을 것. 음력으로 넣기도 곧 열림.</p></div>
 </section>
 
 <section class="screen" id="s-intro" aria-label="사주 계산">
@@ -1926,7 +1934,8 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
     try { $('all').open = false; } catch (e) {}
   }
   // 예보 아래 덧칸: 궁금한 것 · 사용 설명서 · 부딪히는 이유 · 귀인 달과 삼재 · 좋은 날 (전부 R.x, 엔진 계산)
-  var PF_LINKS = { face: './20261230-face-3438e9.html', palm: './20261230-palm-41c7b2.html' }; // 공개할 때 주소를 바꿔 치기
+  var PF_LINKS = { face: './20261230-face-3438e9.html', palm: './20261230-palm-41c7b2.html', tj: './20261230-tojeong-ed694b.html' };
+  (function () { var m = { 'r-tj': 'tj', 'r-face': 'face', 'r-palm': 'palm' }; for (var k in m) { var e = document.getElementById(k); if (e) e.setAttribute('href', PF_LINKS[m[k]]); } })(); // 공개할 때 주소를 바꿔 치기
   function moreHTML() {
     var x = R.x, h = '', P = [R.A, R.B];
     function row(k, t) { return '<div class="k">' + k + '</div><p>' + esc(t) + '</p>'; }
@@ -1949,11 +1958,12 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
     x.days.forEach(function (d, i) { h += '<div class="dy"><div class="no">' + (i + 1) + '</div><div class="bd"><div class="dt">' + esc(d.label) + '<span class="use">' + esc(d.use) + '</span></div><div class="wy">' + esc(d.why) + '</div></div></div>'; });
     h += '<div class="bs">2027년 365일의 일진 가운데 두 사람과 합이 되고 충은 없는 날. 서로 한 달 이상 떨어진 셋.</div></section>';
     // 사진 한 장으로 더 보기: 이름과 생일을 주소 해시에 담아 관상·손금으로 넘긴다(서버로는 가지 않음)
-    h += '<section class="xc pf"><h2>사진 한 장으로 더 보기</h2><p class="hint">얼굴이나 손바닥 사진 한 장을 재서 사주와 맞대어 줌. 사진은 폰 안에서만 잼.</p>';
+    h += '<section class="xc pf"><h2>한 사람씩 더 보기</h2><p class="hint">관상·손금은 사진 한 장을 폰 안에서만 재서 사주와 맞대어 줌. 토정비결은 생일로 괘를 뽑음.</p>';
     P.forEach(function (X) {
       var u8 = unescape(encodeURIComponent(X.name)), hx = '', q; for (q = 0; q < u8.length; q++) hx += ('0' + u8.charCodeAt(q).toString(16)).slice(-2);
       var hs = '#n=' + hx + '&b=' + ('000' + X.y).slice(-4) + ('0' + X.m).slice(-2) + ('0' + X.d).slice(-2);
       h += '<div class="pfrow"><span class="pfwho">' + charSVG(X.ds) + '<b>' + esc(X.name) + '</b></span><a class="btn ghost" href="' + PF_LINKS.face + hs + '">관상 보기</a><a class="btn ghost" href="' + PF_LINKS.palm + hs + '">손금 보기</a></div>';
+      h += '<a class="btn ghost pft" href="' + PF_LINKS.tj + hs + '">' + esc(X.name) + ' · 혼자 뽑는 2027 토정비결</a>';
     });
     h += '</section>';
     return h;
