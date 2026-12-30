@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <title>혼자 뽑는 2027 토정비결</title>
 <meta property="og:title" content="혼자 뽑는 2027 토정비결">
-<meta property="og:description" content="생일 하나로 2027년 괘를 뽑고 열두 달에 할 것과 하지 말 것을 받아 가는 곳. 1분쯤 걸림.">
+<meta property="og:description" content="생일 하나로 1분. 내 괘 번호와 열두 달에 할 것·하지 말 것을 받아 감. 무료, 생일은 서버로 안 감.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://hammedia.co.kr/share/20261230-pf-2784ce/og/tojeong.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -260,6 +264,8 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
 }
 .why{margin:8px 2px 0;line-height:1.5}
 .soon{margin-top:8px;text-align:center;font-size:13px;font-weight:800;color:var(--ink2);border:1.5px dashed var(--line);border-radius:10px;padding:9px 6px}
+.made{margin:14px 0 2px;text-align:center}
+.made a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;font-size:12.5px;font-weight:700;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -282,6 +288,7 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
   <button type="button" class="btn" id="go">괘 뽑기</button>
   <p class="tiny foot">생일은 서버로 가지 않고 이 화면 안에서만 계산함. 저장도 안 함.<br>재미로 보는 것. 중요한 결정은 본인이 할 것.</p>
   <div class="rooms"><div class="k">같은 집의 다른 방</div><div class="g"><a id="to-saju0" href="#">둘이 넣는<br>2027</a><a id="to-face0" href="#">사진 한 장<br>관상</a><a id="to-palm0" href="#">사진 한 장<br>손금</a></div><div class="soon">혼자 보는 사주 · 개봉박두</div></div>
+  <p class="made"><a href="https://hammedia.co.kr/">만든 곳 · 햄미디어</a></p>
 </section>
 
 <section class="screen" id="s-calc" aria-label="괘 뽑기">
@@ -1011,6 +1018,366 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 
+<!-- ===================== 결과 한 장(그림): 캔버스 2D로 직접 그림. 네 화면이 같은 블록을 씀. 밖으로 아무것도 보내지 않고 저장도 안 함 ===================== -->
+<script id="card">
+var HMCARD = (function () {
+  'use strict';
+  var W = 1080, H = 1350, X0 = 88, CW = W - 176;
+  var SERIF = '"AppleMyungjo","Apple SD Gothic Neo","Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR","Batang",serif';
+  var SANS = '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif';
+  var INK = '#1f1c18', INK2 = '#5d564a', PAPER = '#f2ead8', CARD = '#fbf6ea', LINE = '#cdbf9f', SEAL = '#c23b2a';
+  var TONE = { good: '#e0e7d3', bad: '#f5ded0', gold: '#f2e5c8' };
+  var STRIP = ['#4f9a5c', '#d2492f', '#c9972b', '#8b939c', '#3d6bb0'];
+
+  // ---------- 캐릭터 SVG → 그림. 화면의 CSS 대신 같은 모양을 SVG 안에 적어 넣음(웃는 얼굴). 바깥 참조 없음
+  var CH_CSS = '.st{stroke:#1f1c18;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.leg{fill:#1f1c18}.eye-w{fill:#fff}.eye-p{fill:#1f1c18}' +
+    '.m,.brow{fill:none;stroke:#1f1c18;stroke-width:2.8;stroke-linecap:round;display:none}.m-o{fill:#1f1c18;stroke:none}.blush{fill:#ff8f7a;opacity:.75}.m-h{display:block}';
+  function svgURL(svg) {
+    var s = String(svg).replace(/<svg[^>]*>/, '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 100 100"><style>' + CH_CSS + '</style>');
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+  }
+  function loadImg(url) {
+    return new Promise(function (res) {
+      var im = new Image(), done = false;
+      function fin(v) { if (done) return; done = true; res(v); }
+      im.onload = function () { if (im.decode) im.decode().then(function () { fin(im); }, function () { fin(im); }); else fin(im); };
+      im.onerror = function () { fin(null); };
+      setTimeout(function () { fin(null); }, 4000);
+      im.src = url;
+    });
+  }
+
+  // ---------- 글자
+  function font(g, fam, wt, px) { g.font = wt + ' ' + (Math.round(px * 10) / 10) + 'px ' + fam; }
+  // 띄어쓰기에서만 줄을 바꿈(낱말이 줄보다 길 때만 글자에서). 줄 수를 넘으면 … 으로 끊음
+  function wrap(g, text, maxW, maxLines) {
+    var words = String(text).split(/\s+/).filter(Boolean), lines = [], cur = '', i, cut = false;
+    for (i = 0; i < words.length; i++) {
+      var w = words[i], t = cur ? cur + ' ' + w : w;
+      if (g.measureText(t).width <= maxW) { cur = t; continue; }
+      if (cur) { lines.push(cur); cur = ''; }
+      while (w.length > 1 && g.measureText(w).width > maxW) {
+        var n = w.length - 1; while (n > 1 && g.measureText(w.slice(0, n)).width > maxW) n--;
+        lines.push(w.slice(0, n)); w = w.slice(n);
+      }
+      cur = w;
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      cut = true; lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1].replace(/[\s.,·」]+$/, '');
+      while (last.length > 1 && g.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      lines[maxLines - 1] = last + '…';
+    }
+    return { lines: lines, cut: cut };
+  }
+  // 큰 글자부터 대 보고, 줄 수 안에 들어가는 첫 크기를 씀
+  function tb(g, text, fam, wt, sizes, maxW, maxLines, lhm, color) {
+    var i, r, size;
+    for (i = 0; i < sizes.length; i++) { size = sizes[i]; font(g, fam, wt, size); r = wrap(g, text, maxW, maxLines); if (!r.cut) break; }
+    var lh = size * (lhm || 1.3), w = 0;
+    r.lines.forEach(function (ln) { w = Math.max(w, g.measureText(ln).width); });
+    return {
+      h: r.lines.length * lh, w: w, size: size, n: r.lines.length, cut: r.cut,
+      draw: function (x, y, align) {
+        font(g, fam, wt, size); g.fillStyle = color || INK; g.textAlign = align || 'left'; g.textBaseline = 'alphabetic';
+        r.lines.forEach(function (ln, k) { g.fillText(ln, x, y + k * lh + lh / 2 + size * 0.35); });
+      }
+    };
+  }
+  function rr(g, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  }
+  function dash(g, x, y, w) { g.save(); g.strokeStyle = LINE; g.lineWidth = 3; g.setLineDash([10, 8]); g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y); g.stroke(); g.restore(); }
+  function sealBox(g, text, px) {
+    font(g, SERIF, 800, px); var w = g.measureText(text).width + px * 0.8, h = px * 1.5;
+    return { w: w, h: h, draw: function (cx, cy, rot) {
+      g.save(); g.translate(cx, cy); g.rotate((rot === undefined ? -6 : rot) * Math.PI / 180);
+      rr(g, -w / 2, -h / 2, w, h, px * 0.28); g.fillStyle = SEAL; g.fill();
+      rr(g, -w / 2 + 3, -h / 2 + 3, w - 6, h - 6, px * 0.22); g.strokeStyle = 'rgba(255,248,234,.55)'; g.lineWidth = 2.5; g.stroke();
+      font(g, SERIF, 800, px); g.fillStyle = '#fff8ea'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(text, 0, px * 0.35);
+      g.restore();
+    } };
+  }
+  function drawChar(g, im, col, x, y, s, flip) {
+    if (im) { g.save(); if (flip) { g.translate(x + s, y); g.scale(-1, 1); g.drawImage(im, 0, 0, s, s); } else g.drawImage(im, x, y, s, s); g.restore(); return; }
+    // 그림을 못 읽은 기기: 같은 색 동그라미에 눈·입만
+    g.save(); g.fillStyle = col || '#c9972b'; g.strokeStyle = INK; g.lineWidth = s * 0.03; g.beginPath(); g.arc(x + s / 2, y + s * 0.52, s * 0.36, 0, 6.3); g.fill(); g.stroke();
+    g.fillStyle = '#fff'; [-1, 1].forEach(function (d) { g.beginPath(); g.arc(x + s / 2 + d * s * 0.1, y + s * 0.48, s * 0.062, 0, 6.3); g.fill(); });
+    g.fillStyle = INK; [-1, 1].forEach(function (d) { g.beginPath(); g.arc(x + s / 2 + d * s * 0.1 + s * 0.01, y + s * 0.49, s * 0.032, 0, 6.3); g.fill(); });
+    g.beginPath(); g.lineCap = 'round'; g.moveTo(x + s * 0.43, y + s * 0.6); g.quadraticCurveTo(x + s / 2, y + s * 0.69, x + s * 0.57, y + s * 0.6); g.stroke(); g.restore();
+  }
+  function drawPhoto(g, src, x, y, s) {
+    var sw = src.width, sh = src.height, m = Math.min(sw, sh);
+    g.save(); rr(g, x, y, s, s, s * 0.09); g.fillStyle = '#1d1a17'; g.fill(); g.clip();
+    g.imageSmoothingQuality = 'high'; g.drawImage(src, (sw - m) / 2, (sh - m) / 2, m, m, x, y, s, s); g.restore();
+    rr(g, x, y, s, s, s * 0.09); g.strokeStyle = INK; g.lineWidth = 4; g.stroke();
+  }
+
+  // ---------- 칸들. k는 전체 글자 배율(안 들어가면 줄여서 다시 잼)
+  function sz(a, k) { return a.map(function (v) { return v * k; }); }
+  function bHead(g, sp, k) {
+    var seal = sp.seal ? sealBox(g, sp.seal, 40 * k) : null, tw = CW - (seal ? seal.w + 26 : 0);
+    var kick = tb(g, sp.kicker, SANS, 800, sz([30], k), tw, 1, 1.3, INK2);
+    var ts = sp.title.map(function (t) {
+      var a = tb(g, t, SERIF, 800, sz([84, 76, 68, 60], k), tw, 1, 1.16);
+      return a.cut ? tb(g, t, SERIF, 800, sz([66, 58, 50, 44], k), tw, 2, 1.16) : a;
+    });
+    var h = kick.h + 6 * k; ts.forEach(function (t) { h += t.h; });
+    return { h: h, draw: function (y) {
+      kick.draw(X0, y); var yy = y + kick.h + 6 * k; ts.forEach(function (t) { t.draw(X0, yy); yy += t.h; });
+      if (seal) seal.draw(X0 + CW - seal.w / 2 - 4, y + seal.h / 2 + 14 * k);
+    } };
+  }
+  function bDuo(g, sp, k, imgs) {
+    var cs = 232 * k, colW = CW * 0.4, cx = [X0 + CW * 0.21, X0 + CW * 0.79];
+    var nm = sp.duo.map(function (c) { return tb(g, c.name, SERIF, 800, sz([48, 42, 36, 30, 26], k), colW, 1, 1.25); });
+    var sub = sp.duo.map(function (c) { return tb(g, c.sub || '', SANS, 600, sz([27, 24], k), colW, 1, 1.3, INK2); });
+    var h = cs + 4 * k + nm[0].h + sub[0].h;
+    return { h: h, draw: function (y) {
+      sp.duo.forEach(function (c, i) {
+        drawChar(g, imgs[i], c.col, cx[i] - cs / 2, y, cs, i === 1);
+        nm[i].draw(cx[i], y + cs + 4 * k, 'center'); sub[i].draw(cx[i], y + cs + 4 * k + nm[i].h, 'center');
+      });
+      var mx = X0 + CW / 2;
+      font(g, SERIF, 800, 78 * k); g.fillStyle = INK2; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText('×', mx, y + cs * 0.5 + 10 * k);
+      if (sp.small) {
+        font(g, SANS, 800, 26 * k); var w = g.measureText(sp.small).width + 36 * k, hh = 48 * k, py = y + cs * 0.5 + 44 * k;
+        rr(g, mx - w / 2, py, w, hh, hh / 2); g.fillStyle = CARD; g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke();
+        g.fillStyle = INK; g.fillText(sp.small, mx, py + hh / 2 + 26 * k * 0.35);
+      }
+    } };
+  }
+  function bSolo(g, sp, k, imgs) {
+    var o = sp.solo, ph = o.photo || null, cs = (ph ? 216 : 268) * k, ps = 268 * k, gap = 22 * k;
+    var tx = X0 + (ph ? ps + gap : 0) + cs + gap, tw = X0 + CW - tx, parts = [];
+    if (o.big) parts.push(tb(g, o.big, SERIF, 800, sz(ph ? [96, 84, 72] : [128, 112, 96], k), tw, 1, 1.08));
+    (o.lines || []).forEach(function (l) { parts.push(tb(g, l.t, l.serif ? SERIF : SANS, l.serif ? 800 : 700, sz(l.sizes || [32], k), tw, l.max || 2, 1.26, l.dim ? INK2 : INK)); });
+    var seal = o.seal ? sealBox(g, o.seal, 34 * k) : null, th = 0;
+    parts.forEach(function (p) { th += p.h; }); if (seal) th += seal.h + 14 * k;
+    var h = Math.max(ph ? ps : cs, th);
+    return { h: h, draw: function (y) {
+      if (ph) drawPhoto(g, ph, X0, y + (h - ps) / 2, ps);
+      drawChar(g, imgs[0], o.col, X0 + (ph ? ps + gap : 0), y + (h - cs) / 2, cs, false);
+      var yy = y + (h - th) / 2; parts.forEach(function (p) { p.draw(tx, yy); yy += p.h; });
+      if (seal) seal.draw(tx + seal.w / 2 + 6, yy + 14 * k + seal.h / 2, -4);
+    } };
+  }
+  function bTiles(g, sp, k) {
+    var gap = 24, tw = (CW - gap) / 2, pad = 26 * k, iw = tw - pad * 2;
+    var ts = sp.tiles.map(function (t) {
+      return { k: tb(g, t.k, SANS, 800, sz([27], k), iw, 1, 1.3, INK2), big: tb(g, t.big, SERIF, 800, sz([76, 66, 56, 48, 42], k), iw, 1, 1.12), tx: tb(g, t.tx, SANS, 700, sz([34, 31, 28], k), iw, 3, 1.32), tone: TONE[t.tone] || CARD };
+    });
+    var h = 0; ts.forEach(function (t) { t.h = pad * 2 + t.k.h + t.big.h + 6 * k + t.tx.h; h = Math.max(h, t.h); });
+    return { h: h, draw: function (y) {
+      ts.forEach(function (t, i) {
+        var x = X0 + i * (tw + gap);
+        rr(g, x, y, tw, h, 28); g.fillStyle = t.tone; g.fill(); g.strokeStyle = INK; g.lineWidth = 4; g.stroke();
+        t.k.draw(x + pad, y + pad); t.big.draw(x + pad, y + pad + t.k.h); t.tx.draw(x + pad, y + pad + t.k.h + t.big.h + 6 * k);
+      });
+    } };
+  }
+  function bLine(g, sp, k) {
+    var kk = tb(g, sp.line.k, SANS, 800, sz([27], k), CW, 1, 1.3, INK2), t = tb(g, sp.line.t, SANS, 800, sz([44, 40, 36, 32], k), CW, 3, 1.3);
+    var top = 18 * k;
+    return { h: top + kk.h + 2 * k + t.h, draw: function (y) { dash(g, X0, y, CW); kk.draw(X0, y + top); t.draw(X0, y + top + kk.h + 2 * k); } };
+  }
+  function bRows(g, sp, k) {
+    var top = 18 * k, gap = 14 * k, chipW = 0, px = 28 * k;
+    font(g, SANS, 800, px);
+    sp.rows.forEach(function (r) { if (!r.stack) chipW = Math.max(chipW, g.measureText(r.k).width + 30 * k); });
+    var rs = sp.rows.map(function (r) {
+      if (r.stack) { var a = tb(g, r.k, SANS, 800, sz([27, 24], k), CW, 1, 1.3, SEAL), b = tb(g, r.t, SANS, 800, sz([44, 40, 36, 32], k), CW, 2, 1.26); return { r: r, a: a, b: b, h: a.h + b.h }; }
+      var t = tb(g, r.t, SANS, 800, sz([38, 35, 32, 29], k), CW - chipW - 20 * k, 2, 1.28);
+      return { r: r, b: t, h: Math.max(t.h, px * 1.7) };
+    });
+    var h = top; rs.forEach(function (r, i) { h += r.h + (i ? gap : 0); });
+    return { h: h, draw: function (y) {
+      dash(g, X0, y, CW); var yy = y + top;
+      rs.forEach(function (r) {
+        if (r.r.stack) { r.a.draw(X0, yy); r.b.draw(X0, yy + r.a.h); }
+        else {
+          var ch = px * 1.7, cy = yy + (r.b.n > 1 ? px * 0.1 : (r.h - ch) / 2), dont = r.r.tone === 'dont';
+          rr(g, X0, cy, chipW, ch, 12); g.fillStyle = dont ? CARD : INK; g.fill(); g.strokeStyle = dont ? SEAL : INK; g.lineWidth = 3; g.stroke();
+          font(g, SANS, 800, px); g.fillStyle = dont ? SEAL : PAPER; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(r.r.k, X0 + chipW / 2, cy + ch / 2 + px * 0.35);
+          r.b.draw(X0 + chipW + 20 * k, yy + (r.h - r.b.h) / 2);
+        }
+        yy += r.h + gap;
+      });
+    } };
+  }
+  function bFoot(g, sp) {
+    var site = 'hammedia.co.kr'; font(g, SANS, 800, 30); var sw = g.measureText(site).width + 44, sh = 60;
+    var what = tb(g, sp.what, SANS, 800, [32, 29, 26, 24], CW - sw - 24, 1, 1.3), fine = tb(g, '재미로 보는 것', SANS, 600, [24], CW - sw - 24, 1, 1.3, INK2);
+    var h = 22 + what.h + fine.h;
+    return { h: h, draw: function (y) {
+      dash(g, X0, y, CW); what.draw(X0, y + 22); fine.draw(X0, y + 22 + what.h);
+      var px = X0 + CW - sw, py = y + 22 + (what.h + fine.h - sh) / 2;
+      rr(g, px, py, sw, sh, sh / 2); g.fillStyle = INK; g.fill();
+      font(g, SANS, 800, 30); g.fillStyle = PAPER; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(site, px + sw / 2, py + sh / 2 + 30 * 0.35);
+    } };
+  }
+
+  // sp: { kicker, seal, title[], duo[2] | solo, small, tiles[2], line{k,t}, rows[], what, order[] }
+  function draw(sp) {
+    var cs = sp.duo ? sp.duo : [sp.solo];
+    return Promise.all(cs.map(function (c) { return loadImg(svgURL(c.svg)); })).then(function (imgs) {
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      var g = cv.getContext('2d'), i;
+      g.fillStyle = PAPER; g.fillRect(0, 0, W, H);
+      rr(g, 36, 36, W - 72, H - 72, 46); g.fillStyle = CARD; g.fill();
+      // 맨 위 오행 색 띠
+      g.save(); rr(g, 36, 36, W - 72, H - 72, 46); g.clip(); for (i = 0; i < 12; i++) { g.fillStyle = STRIP[i % 5]; g.fillRect(36 + i * (W - 72) / 12, 36, (W - 72) / 12 + 1, 16); } g.restore();
+      rr(g, 36, 36, W - 72, H - 72, 46); g.strokeStyle = INK; g.lineWidth = 6; g.stroke();
+      var top = 36 + 16 + 34, foot = bFoot(g, sp), bottom = H - 36 - 38 - foot.h, avail = bottom - top;
+      var order = sp.order || ['hero', 'tiles', 'line', 'rows'], k, blocks, sum, minGap;
+      for (k = 1.3; k >= 0.6; k -= 0.03) { // 담을 것이 적으면 글자를 키우고, 많으면 줄임
+        blocks = [bHead(g, sp, k)];
+        order.forEach(function (name) {
+          if (name === 'hero') blocks.push(sp.duo ? bDuo(g, sp, k, imgs) : bSolo(g, sp, k, imgs));
+          else if (name === 'tiles' && sp.tiles) blocks.push(bTiles(g, sp, k));
+          else if (name === 'line' && sp.line) blocks.push(bLine(g, sp, k));
+          else if (name === 'rows' && sp.rows && sp.rows.length) blocks.push(bRows(g, sp, k));
+        });
+        sum = 0; blocks.forEach(function (b) { sum += b.h; }); minGap = 20 * k;
+        if (sum + minGap * blocks.length <= avail) break;
+      }
+      var gap = Math.min(52, (avail - sum) / blocks.length), y = top + Math.max(0, (avail - sum - gap * blocks.length) / 2);
+      blocks.forEach(function (b) { b.draw(y); y += b.h + gap; });
+      foot.draw(bottom);
+      return cv;
+    });
+  }
+  function toBlob(cv) {
+    return new Promise(function (res) {
+      try { if (cv.toBlob) { cv.toBlob(function (b) { res(b); }, 'image/png'); return; } } catch (e) {}
+      try { var bin = atob(cv.toDataURL('image/png').split(',')[1]), u = new Uint8Array(bin.length), i; for (i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); res(new Blob([u], { type: 'image/png' })); } catch (e2) { res(null); }
+    });
+  }
+
+  // ---------- 화면: 만들기 → 그림 + 「보내기」「사진첩에 저장」
+  var cssDone = false;
+  function css() {
+    if (cssDone) return; cssDone = true;
+    var s = document.createElement('style');
+    s.textContent = '.cardbox{display:grid;gap:8px}.cardout{display:grid;gap:8px}.cardout[hidden],.cardbox .btn[hidden]{display:none}' +
+      '.cardimg{display:block;width:100%;max-width:280px;height:auto;margin:2px auto 0;border-radius:10px;border:1.5px solid var(--ink);background:#fbf6ea;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}' +
+      '.cardopt{display:flex;align-items:center;gap:10px;min-height:48px;width:100%;padding:4px 10px;border:1.5px dashed var(--line);border-radius:12px;background:transparent;text-align:left;font-size:14px;font-weight:800;line-height:1.3;color:var(--ink)}' +
+      '.cardopt i{flex:0 0 24px;width:24px;height:24px;border:2px solid var(--ink);border-radius:6px;position:relative;background:var(--card)}' +
+      '.cardopt[aria-pressed="true"] i{background:var(--ink)}.cardopt[aria-pressed="true"] i:after{content:"";position:absolute;left:6px;top:1px;width:6px;height:12px;border:solid var(--paper);border-width:0 3px 3px 0;transform:rotate(45deg)}' +
+      '.cardopt small{display:block;font-weight:400;font-size:12px;color:var(--ink2);word-break:keep-all}' +
+      '.cardacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cardacts .btn{font-size:16px;padding:10px 6px}' +
+      '.cardtip{margin:0;text-align:center;font-size:12px;color:var(--ink2)}' +
+      '.cardbox .toast{min-height:22px;text-align:center;font-weight:700;font-size:14px;margin:0;word-break:keep-all}' +
+      '.cardbox .sharebox{display:none;margin:0}.cardbox .sharebox.on{display:block}' +
+      '.cardbox .sharebox textarea{display:block;width:100%;min-height:104px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);padding:10px;font:inherit;font-size:14px;line-height:1.5;-webkit-user-select:text;user-select:text}' +
+      '.cardzoom{position:fixed;left:0;top:0;right:0;bottom:0;z-index:60;background:rgba(20,16,12,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}.cardzoom[hidden]{display:none}' +
+      '.cardzoom p{margin:0;color:#fbf6ea;font-weight:800;font-size:16px;line-height:1.4;text-align:center;word-break:keep-all}' +
+      '.cardzoom img{display:block;max-width:100%;max-height:66vh;width:auto;height:auto;border-radius:8px;background:#fbf6ea;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}' +
+      '.cardzoom button{min-height:48px;min-width:150px;border:2px solid #fbf6ea;background:transparent;color:#fbf6ea;border-radius:14px;font-weight:800;font-size:16px}';
+    document.head.appendChild(s);
+  }
+  // o: { spec(withPhoto), text(), url(), title, file, photo(켜는 단추 글, 없으면 단추 없음), ghost }
+  function mount(host, o) {
+    css();
+    var st = { blob: null, burl: '', photo: false, busy: false };
+    host.innerHTML = '<div class="cardbox"><button type="button" class="btn' + (o.ghost ? ' ghost' : '') + '" id="mkcard">결과 한 장 만들기</button>' +
+      '<div class="cardout" id="cardout" hidden><span id="cardpic"></span>' +
+      (o.photo ? '<button type="button" class="cardopt" id="cardphoto" aria-pressed="false"><i></i><span>' + o.photo + '<small>지금은 캐릭터만 들어감. 켜면 점·선이 그려진 사진이 그림에 들어감.</small></span></button>' : '') +
+      '<div class="cardacts"><button type="button" class="btn" id="cardsend">보내기</button><button type="button" class="btn ghost" id="cardsave">사진첩에 저장</button></div>' +
+      '<p class="cardtip">그림을 길게 눌러 저장해도 됨.</p></div>' +
+      '<div class="toast" id="toast" role="status"></div>' +
+      '<div class="sharebox" id="sharebox"><p class="tiny" style="margin:0 0 4px">같이 보낼 글. 길게 눌러 복사하면 됨.</p><textarea id="sharetext" readonly aria-label="보낼 글"></textarea></div></div>';
+    function q(id) { return host.querySelector('#' + id); }
+    // 그림 칸은 스크립트로 만듦. 주소는 이 화면에서 그린 data: 그림뿐(바깥 그림을 읽는 일 없음)
+    var pic = document.createElement('img'); pic.className = 'cardimg'; pic.id = 'cardimg'; pic.alt = '보낼 결과 한 장'; pic.width = 1080; pic.height = 1350;
+    q('cardpic').parentNode.replaceChild(pic, q('cardpic'));
+    function toast(t) { q('toast').textContent = t; }
+    function showBox(full, msg) { q('sharetext').value = full; q('sharebox').classList.add('on'); toast(msg); try { q('sharebox').scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+    function make() {
+      if (st.busy) return; st.busy = true; toast('그리는 중');
+      var p; try { p = draw(o.spec(st.photo)); } catch (e) { p = Promise.reject(e); }
+      p.then(function (cv) {
+        var url = cv.toDataURL('image/png');
+        return toBlob(cv).then(function (b) {
+          try { if (st.burl) URL.revokeObjectURL(st.burl); } catch (e) {}
+          st.blob = b; st.burl = ''; try { if (b) st.burl = URL.createObjectURL(b); } catch (e2) {}
+          q('cardimg').src = url; q('cardout').hidden = false; q('mkcard').hidden = true; st.busy = false;
+          toast('만들었음. 보내거나 저장하면 됨.');
+          try { q('cardout').scrollIntoView({ block: 'nearest' }); } catch (e3) {}
+        });
+      }).catch(function () { st.busy = false; toast('그림을 못 만들었음. 한 번 더 눌러 볼 것.'); });
+    }
+    function send() {
+      var text = o.text(), url = o.url(), full = url ? text + '\n' + url : text, file = null, nav = navigator;
+      function copy(pre) {
+        var tail = ' 그림은 「사진첩에 저장」으로 따로 붙일 것.';
+        try {
+          var fp = document.featurePolicy || document.permissionsPolicy;
+          if (fp && fp.allowsFeature && !fp.allowsFeature('clipboard-write')) { showBox(full, '아래 글을 길게 눌러 복사하면 됨.' + tail); return; }
+          if (nav.clipboard && nav.clipboard.writeText) {
+            nav.clipboard.writeText(full).then(function () { showBox(full, '글과 주소를 복사했음. 보낼 곳에 붙여 넣으면 됨.' + tail); }, function () { showBox(full, '아래 글을 길게 눌러 복사하면 됨.' + tail); });
+            return;
+          }
+        } catch (e) {}
+        showBox(full, '아래 글을 길게 눌러 복사하면 됨.' + tail);
+      }
+      function textOnly() {
+        try {
+          if (nav.share) {
+            var d = { title: o.title, text: text }; if (url) d.url = url;
+            showBox(full, '이 폰은 그림을 같이 못 보내서 글과 주소만 보냄. 그림은 「사진첩에 저장」으로 따로 붙일 것.');
+            nav.share(d).then(function () { toast('글과 주소를 보냈음. 그림은 「사진첩에 저장」으로 따로 붙일 것.'); }, function (err) { if (err && err.name === 'AbortError') return; copy(); });
+            return;
+          }
+        } catch (e) {}
+        copy();
+      }
+      try { if (st.blob && typeof File === 'function') file = new File([st.blob], o.file, { type: 'image/png' }); } catch (e) { file = null; }
+      try {
+        if (file && nav.share && nav.canShare && nav.canShare({ files: [file] })) {
+          var data = { files: [file], title: o.title, text: text }; if (url) data.url = url; // 주소는 여기 한 번만
+          showBox(full, '보내기 창이 안 뜨면 그림은 「사진첩에 저장」, 글은 아래를 길게 눌러 복사하면 됨.'); // 창이 조용히 안 뜨는 곳에서도 길이 남게
+          nav.share(data).then(function () { toast('보냈음. 글이 같이 안 갔으면 아래 글을 복사해 붙일 것.'); }, function (err) { if (err && err.name === 'AbortError') return; textOnly(); });
+          return;
+        }
+      } catch (e) {}
+      textOnly();
+    }
+    function zoom() {
+      var z = document.getElementById('cardzoom');
+      if (!z) {
+        z = document.createElement('div'); z.id = 'cardzoom'; z.className = 'cardzoom'; z.hidden = true; z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', '그림 저장');
+        z.innerHTML = '<p>그림을 길게 눌러<br>「사진 앱에 저장」(이미지 저장)을 누를 것</p><button type="button">닫기</button>';
+        var zi = document.createElement('img'); zi.alt = '보낼 결과 한 장'; z.insertBefore(zi, z.lastChild);
+        z.querySelector('button').addEventListener('click', function () { z.hidden = true; });
+        document.body.appendChild(z);
+      }
+      z.querySelector('img').src = q('cardimg').src; z.hidden = false;
+    }
+    function save() {
+      var ua = String(navigator.userAgent || ''), a = document.createElement('a');
+      var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var inapp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|; wv\)/i.test(ua);
+      // 아이폰과 앱 안 브라우저는 내려받기가 사진첩으로 안 감: 그림을 크게 띄우고 길게 눌러 저장
+      if (ios || inapp || !('download' in a) || !st.burl) { zoom(); toast('그림을 길게 눌러 저장하면 됨.'); return; }
+      try { a.href = st.burl; a.download = o.file; a.style.display = 'none'; document.body.appendChild(a); a.click(); document.body.removeChild(a); toast('저장했음. 안 보이면 그림을 길게 눌러 저장할 것.'); }
+      catch (e) { zoom(); toast('그림을 길게 눌러 저장하면 됨.'); }
+    }
+    q('mkcard').addEventListener('click', make);
+    q('cardsend').addEventListener('click', send);
+    q('cardsave').addEventListener('click', save);
+    if (o.photo) q('cardphoto').addEventListener('click', function () {
+      if (st.busy) return; st.photo = !st.photo; this.setAttribute('aria-pressed', st.photo ? 'true' : 'false');
+      this.querySelector('small').textContent = st.photo ? '점·선이 그려진 사진이 그림에 들어가 있음. 끄면 캐릭터만 남음.' : '지금은 캐릭터만 들어감. 켜면 점·선이 그려진 사진이 그림에 들어감.';
+      make();
+    });
+  }
+  return { draw: draw, mount: mount, W: W, H: H };
+})();
+</script>
+
 <!-- ===================== 4. 화면 ===================== -->
 <script id="ui">
 (function () {
@@ -1259,8 +1626,9 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
       '<div class="fine">재미로 보는 것 · 생일은 서버로 가지 않음</div></div>';
     h += '</div>';
 
-    h += '<div class="acts"><button type="button" class="btn" id="share">결과 보내기</button>' + (state.shared ? '<button type="button" class="btn ghost" id="replay">괘 뽑는 장면부터 보기</button>' : '') + '<button type="button" class="btn ghost" id="again">' + (state.shared ? '내 생일로 뽑기' : '다시 하기') + '</button></div>' +
-      '<div class="toast" id="toast" role="status"></div><div class="sharebox" id="sharebox"><p class="tiny" style="margin:0 0 4px">아래 글을 길게 눌러 복사해서 보내면 됨.</p><textarea id="sharetext" readonly aria-label="보낼 글"></textarea></div>';
+    // 받은 사람에겐 「내 생일로 뽑기」가 먼저, 뽑은 사람에겐 「결과 한 장 만들기」가 먼저
+    h += '<div class="acts">' + (state.shared ? '<button type="button" class="btn" id="again">내 생일로 뽑기</button><div id="cardhost"></div><button type="button" class="btn ghost" id="replay">괘 뽑는 장면부터 보기</button>'
+      : '<div id="cardhost"></div><button type="button" class="btn ghost" id="again">다시 하기</button>') + '</div>';
 
     h += '<div class="more"><div class="mh">같은 집의 다른 방<small>관상·손금에는 이름과 생일이 같이 넘어감</small></div><div class="links">' +
       '<a class="btn ghost sm" id="to-saju" href="' + LINKS.saju + '">둘이 넣는 2027 열두 달</a><a class="btn ghost sm" id="to-face" href="' + LINKS.face + hs + '">사진 한 장 관상</a><a class="btn ghost sm" id="to-palm" href="' + LINKS.palm + hs + '">사진 한 장 손금</a></div><div class="soon">혼자 보는 사주 · 개봉박두</div></div>';
@@ -1279,39 +1647,32 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
       '<li>열두 달은 보기 쉽게 양력 달로 나눔. 2027년 그 달의 월주가 태어난 날의 천간 ' + S.STEMS_H[R.ds] + '에게 무엇인지(돈·일·쉼·말·사람), 월지가 일지 ' + S.BRANCHES_H[R.db] + '와 합인지 충인지, 귀인 글자인지를 괘의 결에 얹어 문장을 고름. 양력 1월은 아직 설 전임.</li>' +
       '<li>귀인 달은 일간으로 찾는 천을귀인 글자가 월지로 오는 달. 삼재는 띠(입춘 기준)로 봄.</li></ol>' +
       '<p>생일은 서버로 가지 않고 이 화면 안에서만 계산함. 저장도 안 함. 재미로 보는 것이고, 건강·돈·계약 같은 결정은 본인과 전문가가 할 것.</p></details>';
+    h += '<p class="made"><a href="https://hammedia.co.kr/">만든 곳 · 햄미디어</a></p>';
     $('res').innerHTML = h;
+    HMCARD.mount($('cardhost'), { spec: cardSpec, text: shareText, url: shareUrl, title: '혼자 뽑는 2027 토정비결', file: 'tojeong2027.png', ghost: state.shared });
+  }
+  // 보내는 글은 받는 사람이 읽는 말로. 자세한 것은 그림 한 장과 주소 안에 있음
+  function shareText() {
+    var R = state.R;
+    return (state.shared ? R.poss : '나') + ' 2027 토정비결 ' + state.C.code + '괘 나옴. 「' + R.gwae + '」\n너도 뽑아 봐 →';
+  }
+  // 결과 한 장(그림)에 담을 것. 생일·음력 날짜·나이는 넣지 않음
+  function cardSpec() {
+    var C = state.C, R = state.R, best = R.best1, worst = R.worst1;
+    return {
+      kicker: '혼자 뽑는 2027 토정비결', seal: '丁未年', title: [R.poss + ' 2027 토정비결'], order: ['hero', 'line', 'tiles', 'rows'],
+      solo: { svg: charSVG(R.ds), col: COL[R.ds], big: C.code + '괘', lines: [{ t: R.gwae, serif: 1, sizes: [50, 44, 38], max: 1 }, { t: R.gwaeH, sizes: [34, 30], dim: 1, max: 1 }], seal: R.gradeH + ' · ' + R.gradeW },
+      line: { k: '올해 한 줄', t: R.line },
+      tiles: [{ k: '가장 좋은 달', big: best.M + '월', tx: best.t, tone: 'good' }, { k: '조심할 달', big: worst.M + '월', tx: worst.t, tone: 'bad' }],
+      rows: [{ k: '할 것', t: R.doOne, tone: 'do' }, { k: '하지 말 것', t: R.dontOne, tone: 'dont' }],
+      what: '생일 하나로 1분 · 무료'
+    };
   }
 
   function shareUrl() { try { var base = String(location.href).split('#')[0]; if (!/^https?:\/\//.test(base)) return ''; return base + hashFor(true); } catch (e) { return ''; } }
-  function showBox(full, msg) { $('sharetext').value = full; $('sharebox').classList.add('on'); $('toast').textContent = msg; try { $('sharebox').scrollIntoView({ block: 'nearest' }); } catch (e) {} }
-  function doShare() {
-    var text = state.R.share, url = shareUrl(), full = url ? text + '\n' + url : text;
-    function copy() {
-      try {
-        var fp = document.featurePolicy || document.permissionsPolicy;
-        if (fp && fp.allowsFeature && !fp.allowsFeature('clipboard-write')) { showBox(full, '아래 글을 길게 눌러 복사하면 됨.'); return; }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(full).then(function () { showBox(full, '복사했음. 보낼 곳에 붙여 넣으면 됨.'); }, function () { showBox(full, '아래 글을 길게 눌러 복사하면 됨.'); });
-          return;
-        }
-      } catch (e) {}
-      showBox(full, '아래 글을 길게 눌러 복사하면 됨.');
-    }
-    try {
-      if (navigator.share) {
-        var data = { title: '혼자 뽑는 2027 토정비결', text: text };
-        if (url) data.url = url;
-        showBox(full, '보내기 창이 안 뜨면 아래 글을 길게 눌러 복사하면 됨.');
-        navigator.share(data).then(function () { $('toast').textContent = '보냈음.'; }, function (err) { if (err && err.name === 'AbortError') return; copy(); });
-        return;
-      }
-    } catch (e) {}
-    copy();
-  }
   $('res').addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('button') : null; if (!t) return;
-    if (t.id === 'share') doShare();
-    else if (t.id === 'replay') runCalc();
+    if (t.id === 'replay') runCalc();
     else if (t.id === 'again') {
       var keep = state.shared; state.shared = false;
       if (keep) { $('name').value = ''; $('by').value = ''; $('bm').value = ''; fillDays(); $('bd').value = ''; preview(); }
