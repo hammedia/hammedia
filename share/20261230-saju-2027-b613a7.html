@@ -472,6 +472,8 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
 }
 .made{margin:14px 0 2px;text-align:center}
 .made a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;font-size:12.5px;font-weight:700;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.togame{display:flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 12px;padding:4px 12px;border:1.5px solid var(--ink);border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:800;font-size:14px;text-align:center;line-height:1.25;word-break:keep-all}
+.rooms0 .g a.wide{grid-column:1/-1;min-height:44px}
 </style>
 </head>
 <body>
@@ -484,6 +486,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
     <p>둘이 생일을 넣고, 폰 하나를 같이 보면서 열두 달 카드를 뒤집는 게임. 2분쯤 걸림.</p>
   </div>
   <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <a class="togame" id="to-single-top" data-room="single">혼자라면 혼자 하는 게임은 여기 →</a>
 
   <div class="who" data-k="a">
     <div class="top"><div class="ava" id="ava-a">하나</div><input type="text" id="name-a" maxlength="8" placeholder="한 사람 이름이나 별명" autocomplete="off" enterkeyhint="done" aria-label="첫 번째 사람 이름"></div>
@@ -514,7 +517,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
   <div class="err" id="err" role="alert"></div>
   <button type="button" class="btn" id="go">사주 맞대 보기</button>
   <p class="tiny foot">생일은 서버로 가지 않음. 이 화면 안에서만 계산함.<br>재미로 보는 것. 중요한 결정은 둘이 얘기해서.</p>
-  <div class="rooms0"><div class="k">혼자 볼 사람은</div><div class="g"><a id="r-solo" data-room="solo">혼자 보는 사주<br>나 사용 설명서</a><a id="r-tj" data-room="tj">혼자 뽑는<br>2027 토정비결</a><a id="r-face" data-room="face">사진 한 장<br>관상</a><a id="r-palm" data-room="palm">사진 한 장<br>손금</a></div></div>
+  <div class="rooms0"><div class="k">혼자 볼 사람은</div><div class="g"><a id="r-solo" data-room="solo">혼자 보는 사주<br>나 사용 설명서</a><a id="r-tj" data-room="tj">혼자 뽑는<br>2027 토정비결</a><a id="r-face" data-room="face">사진 한 장<br>관상</a><a id="r-palm" data-room="palm">사진 한 장<br>손금</a><a id="r-single" class="wide" data-room="single">혼자 하는 게임 · 혼자 넣는 2027 열두 달</a></div></div>
   <p class="made"><a href="https://hammedia.co.kr/" rel="noreferrer" referrerpolicy="no-referrer">만든 곳 · 햄미디어</a></p>
 </section>
 
@@ -2493,7 +2496,7 @@ var HMHAND = (function () {
     try { $('all').open = false; } catch (e) {}
   }
   // 예보 아래 덧칸: 궁금한 것 · 사용 설명서 · 부딪히는 이유 · 귀인 달과 삼재 · 좋은 날 (전부 R.x, 엔진 계산)
-  var PF_LINKS = { face: './20261230-face-3438e9.html', palm: './20261230-palm-41c7b2.html', tj: './20261230-tojeong-ed694b.html', solo: './20261230-solo-ca85cc.html' };
+  var PF_LINKS = { face: './20261230-face-3438e9.html', palm: './20261230-palm-41c7b2.html', tj: './20261230-tojeong-ed694b.html', solo: './20261230-solo-ca85cc.html', single: './20261231-single-84ee59.html' };
   // 다른 방 링크(a[data-room])의 주소는 위 상수로만 채움. 주소에는 이름·생일을 안 담고, 누른 사람 것만 이 탭 안에 잠깐 들려 보냄
   var fillRooms = HMHAND.wire(PF_LINKS, function (a) {
     var w = a.getAttribute('data-who'); if (w === null || !R) return null;

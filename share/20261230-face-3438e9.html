@@ -110,6 +110,7 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
 .notice p{margin:0 0 10px;font-size:14px;word-break:keep-all}
 .notice .acts{margin-top:0}
 .others{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.others a.wide{grid-column:1/-1}
 .others a{min-height:48px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:12px;font-size:13px;font-weight:800;color:var(--ink);text-decoration:none;text-align:center;padding:4px 6px;word-break:keep-all}
 
 /* 캐릭터 */
@@ -255,7 +256,7 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
   <div class="load" id="load" role="status"></div>
   <div class="keep">사진은 이 폰 안에서만 재고 어디에도 보내지 않음.<small>저장도 안 함. 화면을 닫으면 사라짐. 생일도 이 화면 안에서만 계산함.</small></div>
   <p class="tiny foot">재미로 보는 것. 생김새에 점수를 매기지 않음.<br>같은 사람도 사진마다 숫자가 조금 달라짐(각도·표정·거리 탓).<br>처음 한 번은 재는 도구 14MB쯤을 받음. 와이파이 권함.</p>
-  <div class="others"><a id="to-other0" data-room="palm">사진 한 장<br>손금</a><a id="to-saju0" data-room="saju">둘이 넣는<br>2027 사주 게임</a><a id="to-tj0" data-room="tj">혼자 뽑는<br>2027 토정비결</a><a id="to-solo0" data-room="solo">혼자 보는 사주<br>나 사용 설명서</a></div>
+  <div class="others"><a id="to-other0" data-room="palm">사진 한 장<br>손금</a><a id="to-saju0" data-room="saju">둘이 넣는<br>2027 사주 게임</a><a id="to-tj0" data-room="tj">혼자 뽑는<br>2027 토정비결</a><a id="to-solo0" data-room="solo">혼자 보는 사주<br>나 사용 설명서</a><a id="to-single0" class="wide" data-room="single">혼자 하는 게임 · 혼자 넣는 2027 열두 달</a></div>
   <p class="made"><a href="https://hammedia.co.kr/" rel="noreferrer" referrerpolicy="no-referrer">만든 곳 · 햄미디어</a></p>
 </section>
 
@@ -962,7 +963,7 @@ var HMHAND = (function () {
 </script>
 <script id="app-js">
 // ---------- 공통: 입력·사진·재는 장면 (관상·손금이 같이 씀)
-var LINKS = { saju: './20261230-saju-2027-b613a7.html', face: './20261230-face-3438e9.html', palm: './20261230-palm-41c7b2.html', tj: './20261230-tojeong-ed694b.html', solo: './20261230-solo-ca85cc.html' };
+var LINKS = { saju: './20261230-saju-2027-b613a7.html', face: './20261230-face-3438e9.html', palm: './20261230-palm-41c7b2.html', tj: './20261230-tojeong-ed694b.html', solo: './20261230-solo-ca85cc.html', single: './20261231-single-84ee59.html' };
 var VENDOR = './20261230-pf-2784ce/mediapipe/';
 var S = window.SAJU;
 function $(id) { return document.getElementById(id); }

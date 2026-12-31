@@ -106,6 +106,7 @@ select:focus,input:focus{outline:2px solid var(--su);outline-offset:1px}
 .rooms{margin-top:16px;border-top:1px dashed var(--line);padding-top:10px}
 .rooms .k{font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:6px}
 .rooms .g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rooms .g a.wide{grid-column:1/-1}
 .rooms a{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid var(--ink);border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;color:var(--ink);text-decoration:none;font-weight:800;font-size:13.5px;text-align:center;line-height:1.2;padding:4px;word-break:keep-all}
 
 /* 캐릭터 */
@@ -330,7 +331,7 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
   <div class="err" id="err" role="alert"></div>
   <button type="button" class="btn" id="go">내 사주 세우기</button>
   <p class="tiny foot">생일은 서버로 가지 않고 이 화면 안에서만 계산함. 저장도 안 함. 보내는 주소에도 담기지 않음.<br>재미로 보는 것. 중요한 결정은 본인이 할 것.</p>
-  <div class="rooms"><div class="k">같은 집의 다른 방</div><div class="g"><a id="to-saju0" data-room="saju">둘이 하는 게임<br>2027 열두 달</a><a id="to-tj0" data-room="tj">혼자 뽑는<br>2027 토정비결</a><a id="to-face0" data-room="face">사진 한 장<br>관상</a><a id="to-palm0" data-room="palm">사진 한 장<br>손금</a></div></div>
+  <div class="rooms"><div class="k">같은 집의 다른 방</div><div class="g"><a id="to-saju0" data-room="saju">둘이 하는 게임<br>2027 열두 달</a><a id="to-tj0" data-room="tj">혼자 뽑는<br>2027 토정비결</a><a id="to-face0" data-room="face">사진 한 장<br>관상</a><a id="to-palm0" data-room="palm">사진 한 장<br>손금</a><a id="to-single0" class="wide" data-room="single">혼자 하는 게임 · 혼자 넣는 2027 열두 달</a></div></div>
   <p class="made"><a href="https://hammedia.co.kr/" rel="noreferrer" referrerpolicy="no-referrer">만든 곳 · 햄미디어</a></p>
 </section>
 
@@ -1504,7 +1505,7 @@ var HMHAND = (function () {
 <script id="ui">
 (function () {
   'use strict';
-  var LINKS = { saju: './20261230-saju-2027-b613a7.html', face: './20261230-face-3438e9.html', palm: './20261230-palm-41c7b2.html', tj: './20261230-tojeong-ed694b.html', solo: './20261230-solo-ca85cc.html' };
+  var LINKS = { saju: './20261230-saju-2027-b613a7.html', face: './20261230-face-3438e9.html', palm: './20261230-palm-41c7b2.html', tj: './20261230-tojeong-ed694b.html', solo: './20261230-solo-ca85cc.html', single: './20261231-single-84ee59.html' };
   var S = window.SAJU, SO = window.SOLO, LN = window.LUNAR;
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
