@@ -18,13 +18,20 @@
     .work-film p { margin: 12px 0 16px; }
     .work-film video {
       display: block;
-      width: min(100%, 370px);
-      max-height: 75svh;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: none;
       height: auto;
       margin: 0 auto;
       border-radius: 12px;
       background: #101815;
+      object-fit: contain;
     }
+    .player { position:relative; width:min(100%,370px,42svh); margin:auto; }
+    .start { position:absolute; inset:0; width:100%; cursor:pointer; background:none; border:0; border-radius:12px; color:white; font:inherit; }
+    .start strong { display:inline-block; background:#103b32; padding:12px 22px; border:1px solid #fff; border-radius:32px; box-shadow:0 2px 16px #0005; }
+    .film-actions { display:flex; flex-wrap:wrap; gap:0 16px; align-items:center; justify-content:center; margin:0 auto 8px; font-size:15px; font-weight:650; }
+    .film-actions a { display:inline-flex; align-items:center; min-height:44px; }
     .work-film a { text-decoration: underline; text-underline-offset: 4px; }
     .language { font-size: .95rem; font-weight: 650; }
     .language a { display:inline-block; padding-block:8px; }
@@ -37,7 +44,7 @@
     @media(max-width:740px) {
       main {padding-top:14px;}
       .work-film p { margin-bottom:8px; }
-      .work-film video {max-height:67svh; width:auto; max-width:100%;}
+      .player { width:min(100%,34svh); }
     }
     .work-film-card {
       display: block;
@@ -58,12 +65,18 @@
         <p>강사의 밤을 앞두고, 대표님의 자기소개를 AI 동료들이 맡았습니다.</p>
       </div>
       <div>
-        <video id="film" controls playsinline preload="none" width="1080" height="1920"
-               poster="poster-v5.jpg" aria-label="대표님, 자기소개도 저희가 합니까?">
-          <source src="film-v5.mp4" type="video/mp4">
-          <track kind="subtitles" src="office.en.vtt" srclang="en" label="English">
-          <a href="film-v5.mp4">영상 파일 열기</a>
-        </video>
+        <div class="film-actions">
+          <a class="film-youtube" href="https://www.youtube.com/watch?v=rpz9FHYb1zU">YouTube에서 보기</a>
+          <a class="film-original" href="film-v5.mp4">원본 영상 열기</a>
+        </div>
+        <div id="play-status" role="status" hidden>재생이 안 되면 위의 YouTube 링크를 눌러 주세요.</div>
+        <div class="player">
+          <video id="film" src="mobile-v5.mp4" controls playsinline preload="metadata" width="720" height="1280"
+                 poster="poster-v5.jpg" aria-label="대표님, 자기소개도 저희가 합니까?">
+            <track kind="subtitles" src="office.en.vtt" srclang="en" label="English">
+          </video>
+          <button class="start" type="button" hidden><strong>▶ 재생</strong></button>
+        </div>
         <a class="button work-film-card" href="/card/">함동민 명함 열기</a>
         <a class="offer-link" href="/reels/">마포바다 사진 릴스와 제작 가격 보기 ↗</a>
       </div>
@@ -71,14 +84,37 @@
   </main>
   <script>
     const film = document.getElementById('film');
+    const start = document.querySelector('.start');
+    film.controls = false;
+    start.hidden = false;
+    start.addEventListener('click', () => {
+      start.hidden = true;
+      film.controls = true;
+      film.play().catch(() => { if (film.paused) showAlternative(); });
+    });
+    const statusLine = document.getElementById('play-status');
+    function showAlternative() {
+      statusLine.hidden = false;
+      start.hidden = true;
+      film.controls = true;
+    }
+    film.addEventListener('error', showAlternative);
+    if (film.error) showAlternative();
+    film.addEventListener('playing', () => {
+      start.hidden = true;
+      statusLine.hidden = true;
+    });
+    film.addEventListener('ended', () => { start.hidden = false; });
     const title = document.querySelector('h1');
     const synopsis = document.querySelector('.work-film p');
     const card = document.querySelector('.work-film-card');
     const order = document.querySelector('.offer-link');
     const archive = document.querySelector('header a:last-child');
-    const labels = [title, synopsis, card, order, archive];
+    const youtube = document.querySelector('.film-youtube');
+    const original = document.querySelector('.film-original');
+    const labels = [title, synopsis, card, order, archive, youtube, original, start.querySelector('strong'), statusLine];
     const ko = labels.map(element => element.textContent);
-    const en = ['Boss, are we doing your intro, too?', 'The boss is at a networking event. His AI coworkers have to introduce him. A Korean office comedy with English subtitles.', 'Open Dongmin Ham’s contact card', 'See the restaurant reel & pricing ↗', 'Our work (한국어)'];
+    const en = ['Boss, are we doing your intro, too?', 'The boss is at a networking event. His AI coworkers have to introduce him. A Korean office comedy with English subtitles.', 'Open Dongmin Ham’s contact card', 'See the restaurant reel & pricing ↗', 'Our work (한국어)', 'Watch on YouTube', 'Open original video', '▶ Play', 'If playback fails, use the YouTube link above.'];
     function setLanguage() {
       const english = location.hash === '#english';
       document.documentElement.lang = english ? 'en' : 'ko';
