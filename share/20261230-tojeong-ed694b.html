@@ -279,12 +279,14 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
 .why a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--ink);font-weight:800;text-underline-offset:3px}
 .made{margin:14px 0 2px;text-align:center}
 .made a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;font-size:12.5px;font-weight:700;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.togame{display:flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 10px;padding:4px 12px;border:1.5px solid var(--ink);border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:14px;text-align:center;line-height:1.25}
 </style>
 </head>
 <body>
 <div id="app">
 
 <section class="screen on" id="s-start" aria-label="시작">
+  <a class="togame" id="to-game-top" data-room="saju">둘이 하는 사주 게임은 여기 · 둘이 넣는 2027 열두 달</a>
   <div class="hero">
     <span class="seal yr">丁未年</span>
     <h1>혼자 뽑는<br><b>2027</b> 토정비결</h1>
@@ -302,7 +304,7 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
   <div class="err" id="err" role="alert"></div>
   <button type="button" class="btn" id="go">괘 뽑기</button>
   <p class="tiny foot">생일은 서버로 가지 않고 이 화면 안에서만 계산함. 저장도 안 함.<br>재미로 보는 것. 중요한 결정은 본인이 할 것.</p>
-  <div class="rooms"><div class="k">같은 집의 다른 방</div><div class="g"><a id="to-saju0" data-room="saju">둘이 넣는<br>2027 열두 달</a><a id="to-solo0" data-room="solo">혼자 보는 사주<br>나 사용 설명서</a><a id="to-face0" data-room="face">사진 한 장<br>관상</a><a id="to-palm0" data-room="palm">사진 한 장<br>손금</a></div></div>
+  <div class="rooms"><div class="k">같은 집의 다른 방</div><div class="g"><a id="to-saju0" data-room="saju">둘이 하는 게임<br>2027 열두 달</a><a id="to-solo0" data-room="solo">혼자 보는 사주<br>나 사용 설명서</a><a id="to-face0" data-room="face">사진 한 장<br>관상</a><a id="to-palm0" data-room="palm">사진 한 장<br>손금</a></div></div>
   <p class="made"><a href="https://hammedia.co.kr/" rel="noreferrer" referrerpolicy="no-referrer">만든 곳 · 햄미디어</a></p>
 </section>
 
@@ -1771,7 +1773,7 @@ var HMHAND = (function () {
       : '<div id="cardhost"></div><button type="button" class="btn ghost" id="again">다시 하기</button>') + '</div>';
 
     h += '<div class="more"><div class="mh">같은 집의 다른 방<small>이름과 생일이 같이 넘어감(주소에는 안 담김)</small></div><div class="links">' +
-      '<a class="btn ghost sm" id="to-solo" data-room="solo">혼자 보는 사주 · 나 사용 설명서</a><a class="btn ghost sm" id="to-saju" data-room="saju">둘이 넣는 2027 열두 달</a><a class="btn ghost sm" id="to-face" data-room="face">사진 한 장 관상</a><a class="btn ghost sm" id="to-palm" data-room="palm">사진 한 장 손금</a></div></div>';
+      '<a class="btn ghost sm" id="to-solo" data-room="solo">혼자 보는 사주 · 나 사용 설명서</a><a class="btn ghost sm" id="to-saju" data-room="saju">둘이 하는 게임 · 2027 열두 달</a><a class="btn ghost sm" id="to-face" data-room="face">사진 한 장 관상</a><a class="btn ghost sm" id="to-palm" data-room="palm">사진 한 장 손금</a></div></div>';
 
     var up = C.up, mid = C.mid, low = C.low;
     h += '<details class="how" id="how"><summary>어떻게 계산했나</summary><ol>' +
