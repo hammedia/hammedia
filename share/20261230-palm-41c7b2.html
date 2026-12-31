@@ -837,16 +837,18 @@ var HMCARD = (function () {
     function send() {
       var text = o.text(), url = o.url(), full = url ? text + '\n' + url : text, file = null, nav = navigator;
       function copy(pre) {
-        var tail = ' 그림은 「사진첩에 저장」으로 따로 붙일 것.';
+        // 그림을 같이 못 넘기는 곳(카카오톡 안 등): 글은 복사하고, 그림을 크게 띄워 「길게 눌러 저장 → 사진으로 보내기」를 한 번에 안내
+        var tail = ' 그림은 길게 눌러 저장한 뒤 사진으로 보낼 것.';
+        function box(ok) { showBox(full, (ok ? '글과 주소를 복사했음. 보낼 곳에 붙여 넣으면 됨.' : '아래 글을 길게 눌러 복사하면 됨.') + tail); if (st.blob) { try { zoom(ok ? 'copied' : 'nocopy'); } catch (e) {} } }
         try {
           var fp = document.featurePolicy || document.permissionsPolicy;
-          if (fp && fp.allowsFeature && !fp.allowsFeature('clipboard-write')) { showBox(full, '아래 글을 길게 눌러 복사하면 됨.' + tail); return; }
+          if (fp && fp.allowsFeature && !fp.allowsFeature('clipboard-write')) { box(false); return; }
           if (nav.clipboard && nav.clipboard.writeText) {
-            nav.clipboard.writeText(full).then(function () { showBox(full, '글과 주소를 복사했음. 보낼 곳에 붙여 넣으면 됨.' + tail); }, function () { showBox(full, '아래 글을 길게 눌러 복사하면 됨.' + tail); });
+            nav.clipboard.writeText(full).then(function () { box(true); }, function () { box(false); });
             return;
           }
         } catch (e) {}
-        showBox(full, '아래 글을 길게 눌러 복사하면 됨.' + tail);
+        box(false);
       }
       function textOnly() {
         try {
@@ -870,15 +872,18 @@ var HMCARD = (function () {
       } catch (e) {}
       textOnly();
     }
-    function zoom() {
+    function zoom(how) {
       var z = document.getElementById('cardzoom');
       if (!z) {
         z = document.createElement('div'); z.id = 'cardzoom'; z.className = 'cardzoom'; z.hidden = true; z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', '그림 저장');
-        z.innerHTML = '<p>그림을 길게 눌러<br>「사진 앱에 저장」(이미지 저장)을 누를 것</p><button type="button">닫기</button>';
+        z.innerHTML = '<p></p><button type="button">닫기</button>';
         var zi = document.createElement('img'); zi.alt = '보낼 결과 한 장'; z.insertBefore(zi, z.lastChild);
         z.querySelector('button').addEventListener('click', function () { z.hidden = true; });
         document.body.appendChild(z);
       }
+      var zp = z.querySelector('p');
+      if (how) zp.innerHTML = '① 그림을 길게 눌러 「이미지 저장」<br>② 채팅방에서 사진으로 보내기<br><span style="font-weight:400;font-size:13px">' + (how === 'copied' ? '글과 주소는 복사해 뒀음. 채팅방에 붙여 넣으면 됨.' : '같이 보낼 글은 이 창을 닫으면 아래에 있음.') + '</span>';
+      else zp.innerHTML = '그림을 길게 눌러<br>「사진 앱에 저장」(이미지 저장)을 누를 것';
       z.querySelector('img').src = q('cardimg').src; z.hidden = false;
     }
     function save() {
