@@ -4,14 +4,15 @@
   const names={video:'영상 제작',page:'소개 페이지',document:'문서·책 편집',monthly:'월간 운영',automation:'반복 업무 정리'};
   const params=new URLSearchParams(location.search);
   const source=params.get('source')||'';
-  const reservationGuide=source==='work-menu-guide-one-more';
+  const reservationMessage=source==='work-menu-guide-reservation-message';
+  const reservationGuide=reservationMessage||source==='work-menu-guide-one-more';
   if(reservationGuide){
     document.getElementById('form-title').textContent='우리 가게 예약 안내 제작 문의';
     document.getElementById('inquiry-example').textContent='인원이나 시간에 따라 예약 방법이 달라진다면, 지금 쓰는 기준을 한 줄 적어 주세요.';
     document.getElementById('q1').placeholder='예: 4명까지는 온라인 신청, 5명부터는 전화 문의로 안내하고 싶어요.';
     const examplesLink=document.getElementById('inquiry-examples-link');
-    examplesLink.href='/work/menu-guide/#one-more-guest';
-    examplesLink.textContent='예약 안내 체험 다시 보기 →';
+    examplesLink.href=reservationMessage?'/work/menu-guide/reservation-message/':'/work/menu-guide/#one-more-guest';
+    examplesLink.textContent=reservationMessage?'예약 안내문 만들기로 돌아가기 →':'예약 안내 체험 다시 보기 →';
   }
   const malangPurchase=source==='malang-workshop-3900';
   const malangTitle='말랑공방 정식판 3,900원 구매 문의';
@@ -258,6 +259,7 @@
     'desk-intro':{"name": "자기소개 시간 계산기", "href": "/tools/desk/intro/", "text": "자기소개 시간 계산기 도구를 써 보고 문의합니다. 행사용 자기소개 대본과 소개 영상 제작에 필요한 자료와 제작 기간, 비용을 알려 주세요."},
 
     'work-stop-class':{name:'소금빵 가게 · 멈춰 보는 온라인 수업',href:'/work/stop-class/',text:stopClassText},
+    'work-menu-guide-reservation-message':{name:'우리 가게 예약 안내문 만들기',href:'/work/menu-guide/reservation-message/',text:''},
     'work-menu-guide-one-more':{name:'한 명만 더 눌러 보세요',href:'/work/menu-guide/#one-more-guest',text:''},
     'work-room-change':{name:'몇 호에 도착했나요? · 갈림길 실습',href:'/work/room-change/',text:'강의실 변경 체험처럼, 실제 업무에서 자주 생기는 실수를 직접 선택하고 결과를 확인하는 모바일 실습을 만들고 싶습니다.'},
     'video-notes-bread':{"name":"빵 나오는 시간 · 가게 영상 제작","href":"/greetings/shop-notes/bread/","text":"빵 나오는 시간 카드를 보고 문의합니다. 빵을 꺼내는 장면과 굽는 시간 중심으로 짧은 영상을 만들고 싶습니다. 필요한 촬영 자료와 편당 견적을 알려 주세요."},
