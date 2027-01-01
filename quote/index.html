@@ -195,6 +195,14 @@
     const optionalDetails = document.getElementById("quote-optional");
 
     const soopbitFilm = /^work-soopbit-(sitcom|brand|product|making)$/.exec(new URLSearchParams(location.search).get("source"))?.[1];
+    if (new URLSearchParams(location.search).get("source") === "reels-menu-photo") {
+      document.getElementById("form-title").textContent = "메뉴 사진으로 릴스 만들기";
+      document.getElementById("inquiry-example").textContent = "알리고 싶은 메뉴와 답변받을 연락처를 적어 주세요. 사진은 지금 보내지 않아도 됩니다.";
+      taskField.placeholder = "예: 겨울 한 상 사진 4장으로 릴스 한 편을 만들고 싶어요.";
+      const sample = document.getElementById("inquiry-examples-link");
+      sample.href = "/reels/#photo-reel-sample";
+      sample.textContent = "마포바다 메뉴 릴스 다시 보기 →";
+    }
     if (soopbitFilm) {
       const names = {sitcom:"대표님, 광고 어떠셨어요?", brand:"한 방울의 시간", product:"숲빛 제품편", making:"메이킹 필름"};
       document.getElementById("form-title").textContent = "우리 제품 영상 제작 문의";
