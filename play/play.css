@@ -141,3 +141,16 @@ h1 {
 @media (max-width: 719px) {
   .game-picture { height: clamp(114px, 36vw, 255px); }
 }
+
+.game-saju {
+  grid-column: 1 / -1;
+  --panel: #f2eada;
+  --accent: #8d3023;
+}
+.game-saju .game-picture { height: auto; }
+.game-saju img { height: auto; }
+@media (min-width: 640px) {
+  .game-saju a { flex-direction: row; align-items: center; }
+  .game-saju .game-picture { width: 55%; }
+  .game-saju .game-copy { border-top: 0; }
+}
