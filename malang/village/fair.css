@@ -25,3 +25,19 @@
 .fair-card svg{height:clamp(65px,10.5vh,98px)}
 #fair.playing #notice:not(:empty){position:fixed;bottom:8px;left:10%;right:10%;background:#301b4a;padding:8px;border-radius:14px;pointer-events:none;z-index:10}
 #fair:not([data-mode="home"]) .mv-port{display:none}
+
+.pass-entry{margin-top:18px;text-align:center}
+.pass-entry .fair-btn{margin:8px 0 5px}
+.pass-entry small,.pass-panel .fair-sub{display:block;color:#efe4ff;font-size:13px}
+.pass-choices,.pass-scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pass-choices .fair-row{margin:4px 0;min-height:46px}
+.pass-scores{margin:14px 0}
+.pass-scores span{padding:10px 4px;border-radius:14px;background:#ffffff18}
+.pass-scores b{display:block;color:#ffdc8b;font-size:21px}
+.pass-panel .fair-icon{max-height:85px}
+#fair[data-mode^="pass-"] .fair-btn,#fair[data-mode^="pass-"] .fair-row{min-height:46px}
+@media(max-width:355px){
+ .pass-panel{padding:12px 8px}
+ .pass-choices .fair-row{font-size:14px;padding:8px 3px}
+ #fair.playing .fair-bar{gap:3px}
+}

@@ -9,7 +9,8 @@ const games={
 };
 const codes=Object.keys(games), ms=60000, legacyMs=30000, protocol=6;
 const hash=new URLSearchParams(location.hash.slice(1)), ticket=hash.get('r');
-let credit='', current, game, cleanup, timer, link, peer, round, remoteAction;
+let credit='', current, game, cleanup, timer, link, peer, round, remoteAction, passMatch;
+const passMs=30000;
 const bgm=new Audio('./audio/bgm.mp3'); bgm.loop=true; bgm.volume=.21;
 let sound=true,buzzOn=true,musicOn=true;
 try { const s=JSON.parse(localStorage.getItem('ham-malang-village-v2'))||{};sound=s.sound!==false; buzzOn=s.buzz!==false; musicOn=s.music!==false } catch {}
@@ -47,16 +48,37 @@ function recordLabel(k){
  return '<em class="record">★ 최고 '+best+'점'+(last===null?'':' · 최근 '+last+'점')+'</em>'
 }
 function gallery(){
- disconnect(); round=null;
+ disconnect(); round=null;passMatch=null;
  view('home','<div class="fair-marquee"><h1>오늘은 뭐 하고 놀까?</h1><p>혼자 연습하거나 친구랑 둘이서 60초!</p></div><div class="fair-grid">'+codes.map(k=>{
  const [title,line,,a,b,c]=games[k];return '<button class="fair-card" id="'+k+'" style="--light:'+a+';--tint:'+b+';--shadow:'+c+'">'+icon(k)+'<b>'+title+'</b><span>'+line+'</span>'+recordLabel(k)+'</button>'}).join('')+'</div><div class="fair-links">'+btn('room','내 인형 방',true)+'<a class="fair-row" href="../bakery/?play=6#market'+(credit?'&'+credit:'')+'">원래 야시장　›</a></div>');
+ const links=stage.querySelector('.fair-links');links.insertAdjacentHTML('beforebegin','<div class="pass-entry">'+btn('pass','한 폰 둘이 · 30초씩')+'<small>폰 하나로 번갈아 놀아요. 인터넷이 필요 없어요.</small></div>');
+ on('pass',passChoose);
  codes.forEach(k=>on(k,()=>select(k)));
  on('room',()=>{view('room',btn('back','‹　놀이 골목으로',true)+'<div id="playfield"></div>');on('back',gallery);cleanup=MalangArcade.room(context(1,false))});
 }
 function select(k){
- game=k;const [title,,hint]=games[k];
- view('select','<section class="fair-panel">'+icon(k)+'<h1>'+title+'</h1><p>'+hint+'</p>'+btn('pair','친구랑 둘이 하기')+btn('solo','혼자 60초 놀기',true)+'</section>'+btn('back','다른 놀이 고르기',true));
- on('pair',()=>connect(true,token()));on('solo',solo);on('back',gallery)
+ passMatch=null;game=k;const [title,,hint]=games[k];
+ view('select','<section class="fair-panel">'+icon(k)+'<h1>'+title+'</h1><p>'+hint+'</p>'+btn('pair','각자 폰으로 둘이 · 인터넷 필요')+btn('same','한 폰 둘이 · 30초씩',true)+btn('solo','혼자 60초 놀기',true)+'</section>'+btn('back','다른 놀이 고르기',true));
+ on('pair',()=>connect(true,token()));on('same',()=>passLobby(k));on('solo',solo);on('back',gallery)
+}
+function passChoose(){
+ disconnect();passMatch=null;round=null;
+ view('pass-choose','<section class="fair-panel pass-panel"><h1>한 폰 둘이</h1><p>같은 놀이를 30초씩 해요. 이름이나 인터넷은 필요 없어요.</p><div class="pass-choices">'+codes.map(k=>'<button class="fair-row" data-pass-game="'+k+'">'+games[k][0]+'</button>').join('')+'</div><p class="fair-sub">인형 뽑기에서 얻은 인형은 이 폰의 내 방에 함께 쌓여요.</p></section>'+btn('back','놀이 골목으로',true));
+ stage.querySelectorAll('[data-pass-game]').forEach(b=>b.onclick=()=>passLobby(b.dataset.passGame));on('back',gallery);
+}
+function passLobby(k){
+ disconnect();game=k;passMatch={seed:seed(),turn:0,scores:[]};round=null;
+ passReady();
+}
+function passReady(){
+ const second=passMatch.turn===1;
+ view('pass-ready','<section class="fair-panel pass-panel">'+icon(game)+'<h1>'+games[game][0]+'</h1><p class="fair-mark">'+(second?'두 번째 사람 차례':'첫 번째 사람 차례')+'</p><p>'+(second?'폰을 건네 주세요. 첫 번째 사람과 같은 순서로 30초 동안 놀아요.':'두 사람이 같은 순서로 30초씩 놀아요. 준비되면 시작해요.')+'</p>'+(second?'<p>첫 번째 사람 '+passMatch.scores[0]+'점</p>':'')+btn('passReady',second?'폰을 건네고 두 번째 사람 준비':'첫 번째 사람 준비')+'</section>'+btn('back','놀이 골목으로',true));
+ on('passReady',()=>{music();begin(passMatch.seed,clock()+2050,false,passMs)});on('back',gallery);
+}
+function passResult(){
+ const [a,b]=passMatch.scores, winner=a===b?'무승부!':a>b?'첫 번째 사람 승리!':'두 번째 사람 승리!';
+ view('pass-result','<section class="fair-panel pass-panel">'+icon(game)+'<h1>'+winner+'</h1><div class="pass-scores"><span>첫 번째 <b>'+a+'점</b></span><span>두 번째 <b>'+b+'점</b></span></div>'+btn('again','같은 놀이 다시 하기')+'</section>'+btn('back','놀이 골목으로',true));
+ fx('stamp');on('again',()=>passLobby(game));on('back',gallery);
 }
 function token(n=9){return btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(n)))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')}
 function seed(){return crypto.getRandomValues(new Uint32Array(1))[0]}
@@ -70,12 +92,12 @@ function context(s,duel){
 function solo(){begin(seed(),clock()+2050,false)}
 function begin(s,start,duel,duration=ms){
  round={seed:s,start,duel,ms:duration,mine:0,theirs:0,final:false,queue:[]};
- view('count','<section class="fair-panel">'+icon(game)+'<h2>'+games[game][0]+'</h2><p>'+games[game][2]+'</p><div id="count" class="fair-huge"></div></section>');
+ view('count','<section class="fair-panel">'+icon(game)+'<h2>'+games[game][0]+'</h2>'+(passMatch?'<p class="fair-mark">'+(passMatch.turn?'두 번째':'첫 번째')+' 사람 차례</p>':'')+'<p>'+games[game][2]+'</p><div id="count" class="fair-huge"></div></section>');
  const count=()=>{const t=Math.ceil((start-clock())/1000);if(t<=0)return play();byId('count').textContent=t};
  timer=setInterval(count,40);count()
 }
 function play(){
- view('play','<div class="fair-bar"><button class="fair-back" id="quit" aria-label="그만하기">×</button><span>나 <b id="points">0</b></span><b class="fair-clock" id="time">'+Math.ceil(round.ms/1000)+'초</b><span>'+(round.duel?'친구 <b id="other">0</b>':'혼자 놀기')+'</span><button class="fair-back" id="mute" aria-label="소리 전환">'+(sound||musicOn?'♫':'♪×')+'</button></div><div id="playfield"></div>');
+ view('play','<div class="fair-bar"><button class="fair-back" id="quit" aria-label="그만하기">×</button><span>'+(passMatch?(passMatch.turn?'두 번째':'첫 번째'):'나')+' <b id="points">0</b></span><b class="fair-clock" id="time">'+Math.ceil(round.ms/1000)+'초</b><span>'+(passMatch?'한 폰 둘이':round.duel?'친구 <b id="other">0</b>':'혼자 놀기')+'</span><button class="fair-back" id="mute" aria-label="소리 전환">'+(sound||musicOn?'♫':'♪×')+'</button></div><div id="playfield"></div>');
  on('mute',()=>{sound=musicOn=!(sound||musicOn);music();byId('mute').textContent=sound||musicOn?'♫':'♪×'});
  on('quit',()=>{gallery()});
  const ctx=context(round.seed,round.duel);fx('stamp');buzz(22);
@@ -84,7 +106,13 @@ function play(){
  timer=setInterval(()=>{const t=ctx.remaining();byId('time').textContent=Math.ceil(t/1000)+'초';if(t<=0)finish()},50)
 }
 function finish(){
- clearInterval(timer);if(round.duel){tell('final',{n:round.mine}); if(!round.final){
+ clearInterval(timer);
+ if(passMatch){
+  passMatch.scores.push(round.mine);
+  if(passMatch.turn===0){passMatch.turn=1;return passReady()}
+  return passResult()
+ }
+ if(round.duel){tell('final',{n:round.mine}); if(!round.final){
  view('wait','<div class="fair-panel"><h2>시간 끝! 점수를 맞추고 있어…</h2></div>');
  const since=clock();timer=setInterval(()=>{if(round.final)return results();if(clock()-since>14000)return lost();tell('final',{n:round.mine})},450);return}}
  results()

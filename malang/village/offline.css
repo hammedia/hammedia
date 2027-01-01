@@ -1,0 +1,13 @@
+#offlinePanel{margin:0 auto 10px;text-align:center;color:#794125;font-size:13px;line-height:1.45}
+#offlinePanel button{border-radius:18px;padding:7px 14px;min-height:38px;background:#fffdf5;color:#256555;border:1px solid #80b79d;box-shadow:none;font:inherit;font-weight:750;margin:0 5px 0 0;width:auto}
+#offlinePanel button:disabled{opacity:.78}
+#offlinePanel details{display:inline;vertical-align:middle}
+#offlinePanel summary{display:inline-block;padding:8px 5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-weight:650}
+#offlinePanel p{margin:4px auto;max-width:32em;text-align:left}
+#offlineHint:not(:empty){display:block;font-weight:650;padding:3px}
+#offlinePanel[data-state="ready"] #offlineHint{display:inline;color:#236349}
+#fair #offlinePanel,#fair #offlinePanel[data-state="ready"] #offlineHint{color:#fff2c8}
+#fair:not([data-mode="home"]) #offlinePanel,body:has(.route) #offlinePanel,#offlinePanel [hidden]{display:none}
+@media(max-width:719px){
+  .shell:has(.choose-panel) #offlinePanel{order:-1;margin:0 auto 6px}
+}
