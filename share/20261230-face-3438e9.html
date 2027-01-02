@@ -229,14 +229,14 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
 }
 .made{margin:14px 0 2px;text-align:center}
 .made a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;font-size:12.5px;font-weight:700;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
-.togame{display:flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 10px;padding:4px 12px;border:1.5px solid var(--ink);border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:14px;text-align:center;line-height:1.25}
+.togame{display:flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 10px;padding:4px 12px;border:1px solid rgba(34,28,20,.32);border-radius:12px 15px 11px 16px / 15px 11px 16px 12px;background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:700;font-size:13px;text-align:center;line-height:1.25;opacity:.82}
 </style>
 </head>
 <body>
 <div id="app">
 
 <section class="screen on" id="s-start" aria-label="시작">
-  <a class="togame" id="to-game-top" data-room="saju">둘이 하는 사주 게임은 여기 · 둘이 넣는 2027 열두 달</a>
+  <a class="togame" id="to-game-top" data-room="saju">둘이 하는 사주 게임도 있음 · 둘이 넣는 2027 열두 달 →</a>
   <div class="hero">
     <span class="seal yr">觀相</span>
     <h1>사진 한 장으로<br><b>관상</b> 재기</h1>
@@ -251,7 +251,7 @@ details.how p{margin:0 0 10px;font-size:12px;color:var(--ink2);word-break:keep-a
   <ul class="tips"><li><i>하나</i><span>정면 얼굴. 카메라는 눈높이에, 밝은 곳에서.</span></li><li><i>둘</i><span>머리카락이 이마와 눈썹을 가리지 않게. 안경은 괜찮음.</span></li><li><i>셋</i><span>무표정으로, 팔을 뻗어 조금 떨어져서. 웃거나 바짝 찍으면 입꼬리와 코가 다르게 재짐.</span></li><li><i>넷</i><span>본인 사진이나 허락받은 사람 사진만.</span></li></ul>
   <div id="notice"></div>
   <div class="err" id="err" role="alert"></div>
-  <label class="btn" id="pick" for="file">얼굴 사진 고르기 · 찍기</label>
+  <label class="btn" id="pick" for="file">얼굴 사진 고르기 · 찍기<small style="display:block;font-size:12px;font-weight:500;opacity:.82;margin-top:2px;letter-spacing:0">사진은 폰 밖으로 안 나감</small></label>
   <input class="vh" type="file" id="file" accept="image/*" aria-label="얼굴 사진 고르기 · 찍기">
   <div class="load" id="load" role="status"></div>
   <div class="keep">사진은 이 폰 안에서만 재고 어디에도 보내지 않음.<small>저장도 안 함. 화면을 닫으면 사라짐. 생일도 이 화면 안에서만 계산함.</small></div>

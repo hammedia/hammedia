@@ -557,7 +557,7 @@ details.all summary{min-height:48px;display:flex;align-items:center;font-family:
   <div class="bar">
     <div class="now" id="now"></div>
     <div class="sc" id="sc">맞힌 달 0</div>
-    <button type="button" class="snd" id="snd" aria-pressed="true">소리 켜짐</button>
+    <button type="button" class="snd" id="snd" aria-pressed="false">소리 꺼짐</button>
   </div>
   <div class="board" id="board"></div>
   <p class="legend"><b>칸의 낱말은 그 달의 내 모습</b><span>좋은 달: 설렘·인복·순풍·대박</span><span>조심할 달: 변동·예민</span><span>평소의 달: 지갑·일복·입맛·충전·내 멋</span></p>
@@ -1758,8 +1758,8 @@ var HMHAND = (function () {
   function actorHTML(s) { return '<div class="bob"><div class="flip">' + charSVG(s) + '</div></div>'; }
 
   // ---------- 소리 (WebAudio 합성, 누른 뒤에만)
-  var ac = null, soundOn = true;
-  try { if (localStorage.getItem('duo2027-sound') === '0') soundOn = false; } catch (e) {}
+  var ac = null, soundOn = false; // 기본은 끔. 전자음이라 손님이 직접 켰을 때만 남(1/2)
+  try { if (localStorage.getItem('duo2027-sound') === '1') soundOn = true; } catch (e) {}
   function audioKick() {
     if (!soundOn) return;
     try {
